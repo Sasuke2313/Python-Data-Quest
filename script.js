@@ -68,8 +68,11 @@ papel:{nombre:'📄 Papel',base:'#fdf6e3',linea:'rgba(0,100,200,.25)'},
 estrellas:{nombre:'✨ Estrellas',base:'#0b0033',linea:'rgba(255,255,255,.8)'},
 cancha:{nombre:'⚽ Cancha',base:'#2e7d32',linea:'rgba(255,255,255,.5)'}
 };
+// Devuelve tema elegido
 function tema(){return TEMAS[progreso.tema]||TEMAS.clasico;}
+// Devuelve fondo elegido
 function fondo(){return FONDOS[progreso.fondo]||FONDOS.cuadricula;}
+// Llena selectores tema fondo
 function llenarSelectores(){
 const st=$('selTema'),sf=$('selFondo');st.innerHTML='';sf.innerHTML='';
 Object.keys(TEMAS).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=TEMAS[k].nombre;st.appendChild(o);});
@@ -80,6 +83,7 @@ sf.onchange=()=>{progreso.fondo=sf.value;guardar();dibujar();};
 }
 
 let audioCtx=null;
+// Reproduce un tono
 function tono(freq,dur,tipo,cuando){
 try{
 if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
@@ -91,8 +95,11 @@ o.connect(g);g.connect(audioCtx.destination);
 o.start(audioCtx.currentTime+(cuando||0));o.stop(audioCtx.currentTime+(cuando||0)+dur);
 }catch(e){}
 }
+// Sonido al comer
 function sonidoComer(){tono(880,.05);}
+// Sonido de error
 function sonidoError(){tono(160,.12,'sawtooth');}
+// Sonido de acierto
 function sonidoAcierto(){[659,880].forEach((f,i)=>tono(f,.07,'square',i*.06));}
 
 let progreso=JSON.parse(localStorage.getItem('pdq_progreso')||'{"hechos":[],"nivel":0,"ejercicio":0,"tema":"clasico","fondo":"cuadricula"}');
@@ -111,6 +118,7 @@ if(!auth)return alert('Espera 2 seg...');
 if(usuario){if(confirm('¿Cerrar sesión?'))auth.signOut();return;}
 auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>alert(e.message));
 };
+// Guarda progreso local nube
 function guardar(){
 localStorage.setItem('pdq_progreso',JSON.stringify(progreso));
 if(usuario&&db)db.collection('progreso').doc(usuario.uid).set({pythonDataQuest:progreso},{merge:true}).catch(()=>{});
@@ -118,10 +126,12 @@ if(usuario&&db)db.collection('progreso').doc(usuario.uid).set({pythonDataQuest:p
 
 const cv=$('juego'),ctx=cv.getContext('2d'),COLS=16,FILAS=12,CELDA=40;
 let serpiente,dir,dirNueva,comidas,indice,vidas,timer,ejercicio,pausado=false;
+// Busca celda sin ocupar
 function celdaLibre(){
 while(true){const c={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*FILAS)};
 if(!serpiente.some(s=>s.x===c.x&&s.y===c.y)&&!comidas.some(s=>s.x===c.x&&s.y===c.y))return c;}
 }
+// Prepara ejercicio actual
 function iniciarEjercicio(){
 if(progreso.ejercicio>=NIVELES[progreso.nivel].ejercicios.length)progreso.ejercicio=0;
 ejercicio=NIVELES[progreso.nivel].ejercicios[progreso.ejercicio];
@@ -144,18 +154,21 @@ $('btnPausa').textContent=pausado?'▶':'⏸';
 pintarNiveles();
 clearInterval(timer);timer=setInterval(mover,220);dibujar();
 }
+// Junta pedazos comidos
 function codigoArmado(){
 return ejercicio.tokens.slice(0,indice)
 .map(t=>t==='⏎'?'\n':t==='⇥'?'    ':t).join(' ')
 .replace(/ ([(),:\[\]])/g,'$1').replace(/([(]) /g,'$1').replace(/\n /g,'\n');
 }
+// Actualiza caja y HUD
 function pintarCaja(){
 const caja=$('cajaCodigo');
 caja.textContent=(codigoArmado()||'# tu código se arma aquí').replace(/\n/g,' ⏎ ');
 caja.scrollLeft=caja.scrollWidth;
 $('vidas').textContent='❤️'.repeat(vidas);
-$('siguiente').textContent=indice<ejercicio.tokens.length?'Siguiente: '+ejercicio.tokens[indice]:'¡Completo! ▶';
+$('siguiente').textContent=indice<ejercicio.tokens.length?'Siguiente: '+ejercicio.tokens[indice]:'¡Completo! Ejecutando...';
 }
+// Mueve serpiente un paso
 function mover(){
 if(pausado)return;
 dir=dirNueva;
@@ -168,13 +181,15 @@ serpiente=[{x:8,y:6},{x:7,y:6},{x:6,y:6}];dir=dirNueva={x:1,y:0};dibujar();retur
 serpiente.unshift(cabeza);
 const i=comidas.findIndex(c=>c.x===cabeza.x&&c.y===cabeza.y);
 if(i>=0){
-if(comidas[i].orden===indice){indice++;comidas.splice(i,1);sonidoComer();}
+if(comidas[i].orden===indice){indice++;comidas.splice(i,1);sonidoComer();
+if(indice>=ejercicio.tokens.length)setTimeout(ejecutar,350);}
 else{vidas--;sonidoError();const c=celdaLibre();comidas[i].x=c.x;comidas[i].y=c.y;
 if(vidas<=0){alert('Ese pedazo no iba. Otra vez.');iniciarEjercicio();return;}}
 pintarCaja();
 }else serpiente.pop();
 dibujar();
 }
+// Dibuja fondo del tablero
 function dibujarFondo(){
 const f=fondo();
 ctx.fillStyle=f.base;ctx.fillRect(0,0,cv.width,cv.height);
@@ -194,6 +209,7 @@ ctx.beginPath();ctx.arc(cv.width/2,cv.height/2,70,0,7);ctx.stroke();
 ctx.beginPath();ctx.moveTo(cv.width/2,0);ctx.lineTo(cv.width/2,cv.height);ctx.stroke();
 }
 }
+// Dibuja serpiente y pedazos
 function dibujar(){
 dibujarFondo();
 ctx.font='bold 15px Arial';ctx.textAlign='center';
@@ -210,6 +226,7 @@ const ex=s.x*CELDA+CELDA/2+dir.x*8,ey=s.y*CELDA+CELDA/2+dir.y*8;
 [[-8,-8],[8,8]].forEach(o=>{ctx.beginPath();ctx.arc(ex+(dir.y?o[0]:0),ey+(dir.x?o[1]:0),4,0,7);ctx.fill();});}
 });
 }
+// Pausa o reanuda juego
 function alternarPausa(){
 pausado=!pausado;
 $('btnPausa').textContent=pausado?'▶':'⏸';
@@ -219,6 +236,7 @@ ctx.fillText('PAUSA',cv.width/2,cv.height/2);}
 }
 $('btnPausa').onclick=alternarPausa;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!pausado)alternarPausa();});
+// Cambia dirección serpiente
 function girar(x,y){if(dir.x!==-x||dir.y!==-y)dirNueva={x,y};}
 document.addEventListener('keydown',e=>{
 if(e.target.tagName==='TEXTAREA'){
@@ -246,6 +264,7 @@ document.querySelectorAll('#controles button').forEach(b=>b.onclick=()=>{
 ({up:()=>girar(0,-1),down:()=>girar(0,1),left:()=>girar(-1,0),right:()=>girar(1,0)})[b.dataset.dir]();
 });
 let pyodide=null;
+// Corre código en Python
 async function ejecutar(){
 if(ejercicio.solo){$('salida').textContent='Este es solo tipeo, pica REVISAR.';return;}
 if(indice<ejercicio.tokens.length){$('salida').textContent='Te faltan pedazos. Sigue comiendo.';return;}
@@ -264,7 +283,7 @@ $('txtTipeo').value='';$('txtTipeo').focus();
 }else{sonidoError();$('salida').textContent+='\n❌ Se esperaba: '+ejercicio.espera;}
 }catch(err){sonidoError();$('salida').textContent='❌ '+err.message.split('\n').slice(-2).join('\n');}
 }
-$('btnEjecutar').onclick=ejecutar;
+// Quita espacios para comparar
 function normalizar(s){return s.replace(/\s+/g,' ').replace(/ ([(),:\[\]])/g,'$1').trim();}
 $('btnRevisar').onclick=()=>{
 if(normalizar($('txtTipeo').value)!==normalizar(codigoArmado())){
@@ -279,6 +298,7 @@ alert('¡Nivel pasado! 🐍');
 }
 guardar();iniciarEjercicio();
 };
+// Dibuja botones de niveles
 function pintarNiveles(){
 $('niveles').innerHTML='';
 NIVELES.forEach((n,i)=>{
