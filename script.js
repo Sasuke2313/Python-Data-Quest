@@ -128,8 +128,10 @@ const cv=$('juego'),ctx=cv.getContext('2d'),COLS=16,FILAS=12,CELDA=40;
 let serpiente,dir,dirNueva,comidas,indice,vidas,timer,ejercicio,pausado=false;
 // Busca celda sin ocupar
 function celdaLibre(){
+const prohibidas=new Set();
+for(let i=0;i<=4;i++)prohibidas.add((serpiente[0].x+dir.x*i)+','+(serpiente[0].y+dir.y*i));
 while(true){const c={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*FILAS)};
-if(!serpiente.some(s=>s.x===c.x&&s.y===c.y)&&!comidas.some(s=>s.x===c.x&&s.y===c.y))return c;}
+if(!serpiente.some(s=>s.x===c.x&&s.y===c.y)&&!comidas.some(s=>s.x===c.x&&s.y===c.y)&&!prohibidas.has(c.x+','+c.y))return c;}
 }
 // Prepara ejercicio actual
 function iniciarEjercicio(){
@@ -142,7 +144,7 @@ $('mision').textContent='🎯 '+ejercicio.mision;
 $('salida').textContent='';
 if(ejercicio.solo){
 indice=ejercicio.tokens.length;pausado=true;
-$('tipeo').style.display='block';$('txtTipeo').value='';
+$('tipeo').style.display='flex';$('txtTipeo').value='';$('txtTipeo').focus();
 $('cajaCodigo').textContent='# sin ayuda, tiéalo de cero';
 $('vidas').textContent='✍️';$('siguiente').textContent='Solo tipeo';
 }else{
@@ -248,7 +250,7 @@ if(k==='arrowup'||k==='w'){girar(0,-1);e.preventDefault();}
 if(k==='arrowdown'||k==='s'){girar(0,1);e.preventDefault();}
 if(k==='arrowleft'||k==='a'){girar(-1,0);e.preventDefault();}
 if(k==='arrowright'||k==='d'){girar(1,0);e.preventDefault();}
-if(k===' '){alternarPausa();e.preventDefault();}
+if(k===' '||k==='p'){alternarPausa();e.preventDefault();}
 if(k==='enter')ejecutar();
 });
 let toque=null;
@@ -278,7 +280,7 @@ if(salida.trim()===ejercicio.espera){
 sonidoAcierto();
 $('salida').textContent+='\n✅ ¡Correcto! Ahora tiéalo tú.';
 pausado=true;$('btnPausa').textContent='▶';
-$('tipeo').style.display='block';
+$('tipeo').style.display='flex';
 $('txtTipeo').value='';$('txtTipeo').focus();
 }else{sonidoError();$('salida').textContent+='\n❌ Se esperaba: '+ejercicio.espera;}
 }catch(err){sonidoError();$('salida').textContent='❌ '+err.message.split('\n').slice(-2).join('\n');}
