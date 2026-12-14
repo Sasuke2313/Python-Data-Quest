@@ -1,30 +1,66 @@
-// PYTHON DATA QUEST - 5 niveles
-// Base: progreso y Firebase de SQL Journey, vidas y niveles cortos de Inkto.
-// Jueguito, tipeo, jueguito, tipeo. Enter ejecuta en Python real (Pyodide).
+// PYTHON DATA QUEST - 5 niveles engordados: guiado, mezclado y solo
 const $=id=>document.getElementById(id);
+const E=(mision,tokens,espera,solo)=>({mision,tokens,espera,solo:!!solo});
 const NIVELES=[
 {nombre:'1. Hola Mundo',ejercicios:[
-{mision:'Imprime Hola Mundo',tokens:['print','(',"'Hola Mundo'",')'],espera:'Hola Mundo'},
-{mision:'Imprime un número, sin comillas',tokens:['print','(','2026',')'],espera:'2026'}]},
+E('Imprime Hola Mundo',['print','(',"'Hola Mundo'",')'],'Hola Mundo'),
+E('Imprime ventas, con comillas',['print','(',"'ventas'",')'],'ventas'),
+E('Imprime un número, sin comillas',['print','(','2026',')'],'2026'),
+E('Imprime otro número',['print','(','100',')'],'100'),
+E('Imprime tu carrera',['print','(',"'Economia'",')'],'Economia'),
+E('Suma dentro del print',['print','(','100','+','200',')'],'300'),
+E('SOLO: imprime Python',['print','(',"'Python'",')'],'Python',true)]},
 {nombre:'2. Variables',ejercicios:[
-{mision:'Guarda x = 5 e imprímela',tokens:['x','=','5','⏎','print','(','x',')'],espera:'5'},
-{mision:'Precio por cantidad',tokens:['precio','=','50','⏎','cantidad','=','3','⏎','print','(','precio','*','cantidad',')'],espera:'150'}]},
+E('Guarda x = 5 e imprímela',['x','=','5','⏎','print','(','x',')'],'5'),
+E('Guarda ventas = 100 e imprímelas',['ventas','=','100','⏎','print','(','ventas',')'],'100'),
+E('Precio por cantidad',['precio','=','50','⏎','cantidad','=','3','⏎','print','(','precio','*','cantidad',')'],'150'),
+E('Mezcla: imprime texto y variable no, nomás la variable',['pais','=','Mexico','⏎','print','(','pais',')'],'Mexico'),
+E('Resta con variables',['ventas','=','200','⏎','gastos','=','80','⏎','print','(','ventas','-','gastos',')'],'120'),
+E('Cambia el valor: x vale 5 y luego 9',['x','=','5','⏎','x','=','9','⏎','print','(','x',')'],'9'),
+E('SOLO: guarda total = 300 e imprímelo',['total','=','300','⏎','print','(','total',')'],'300',true)]},
 {nombre:'3. Listas',ejercicios:[
-{mision:'Crea la lista ventas e imprímela',tokens:['ventas','=','[','100',',','200',']','⏎','print','(','ventas',')'],espera:'[100, 200]'},
-{mision:'Imprime el primer elemento',tokens:['ventas','=','[','100',',','200',']','⏎','print','(','ventas','[','0',']',')'],espera:'100'}]},
+E('Crea la lista ventas e imprímela',['ventas','=','[','100',',','200',']','⏎','print','(','ventas',')'],'[100, 200]'),
+E('Imprime el primer elemento',['ventas','=','[','100',',','200',']','⏎','print','(','ventas','[','0',']',')'],'100'),
+E('Imprime el segundo elemento',['ventas','=','[','100',',','200',']','⏎','print','(','ventas','[','1',']',')'],'200'),
+E('Cuántos elementos hay: len',['ventas','=','[','100',',','200',',','300',']','⏎','print','(','len','(','ventas',')',')'],'3'),
+E('Suma de la lista: sum',['ventas','=','[','100',',','200',']','⏎','print','(','sum','(','ventas',')',')'],'300'),
+E('Lista de países',['paises','=','[',"'Mexico'",',',"'Peru'",']','⏎','print','(','paises',')'],"['Mexico', 'Peru']"),
+E('SOLO: lista precios 10 y 20, imprímela',['precios','=','[','10',',','20',']','⏎','print','(','precios',')'],'[10, 20]',true)]},
 {nombre:'4. Condicional',ejercicios:[
-{mision:'Si ventas > 100 imprime bien',tokens:['ventas','=','150','⏎','if','ventas','>','100',':','⏎','⇥','print','(',"'bien'",')'],espera:'bien'}]},
+E('Si ventas > 100 imprime bien',['ventas','=','150','⏎','if','ventas','>','100',':','⏎','⇥','print','(',"'bien'",')'],'bien'),
+E('Si precio < 50 imprime barato',['precio','=','30','⏎','if','precio','<','50',':','⏎','⇥','print','(',"'barato'",')'],'barato'),
+E('Si x == 5 imprime cinco',['x','=','5','⏎','if','x','==','5',':','⏎','⇥','print','(',"'cinco'",')'],'cinco'),
+E('Mezcla: primer elemento mayor que 50',['ventas','=','[','100',',','200',']','⏎','if','ventas','[','0',']','>','50',':','⏎','⇥','print','(',"'alto'",')'],'alto'),
+E('Si total >= 300 imprime meta',['total','=','300','⏎','if','total','>=','300',':','⏎','⇥','print','(',"'meta'",')'],'meta'),
+E('Si ventas < 100 imprime bajo, ojo, no va a imprimir nada si no se cumple, pon ventas en 80',['ventas','=','80','⏎','if','ventas','<','100',':','⏎','⇥','print','(',"'bajo'",')'],'bajo'),
+E('SOLO: si edad > 18 imprime mayor',['edad','=','20','⏎','if','edad','>','18',':','⏎','⇥','print','(',"'mayor'",')'],'mayor',true)]},
 {nombre:'5. Ciclo',ejercicios:[
-{mision:'Recorre la lista e imprime cada venta',tokens:['ventas','=','[','100',',','200',']','⏎','for','v','in','ventas',':','⏎','⇥','print','(','v',')'],espera:'100\n200'}]}
+E('Recorre la lista e imprime cada venta',['ventas','=','[','100',',','200',']','⏎','for','v','in','ventas',':','⏎','⇥','print','(','v',')'],'100\n200'),
+E('Cuenta del 0 al 2 con range',['for','i','in','range','(','3',')',':','⏎','⇥','print','(','i',')'],'0\n1\n2'),
+E('Recorre países',['paises','=','[',"'Mexico'",',',"'Peru'",']','⏎','for','p','in','paises',':','⏎','⇥','print','(','p',')'],'Mexico\nPeru'),
+E('Mezcla: imprime cada precio por 2',['precios','=','[','10',',','20',']','⏎','for','p','in','precios',':','⏎','⇥','print','(','p','*','2',')'],'20\n40'),
+E('Range del 1 al 3',['for','i','in','range','(','1',',','4',')',':','⏎','⇥','print','(','i',')'],'1\n2\n3'),
+E('Recorre tres ventas',['ventas','=','[','10',',','20',',','30',']','⏎','for','v','in','ventas',':','⏎','⇥','print','(','v',')'],'10\n20\n30'),
+E('SOLO: recorre [5, 6] e imprime cada uno',['numeros','=','[','5',',','6',']','⏎','for','n','in','numeros',':','⏎','⇥','print','(','n',')'],'5\n6',true)]}
 ];
 
-// Temas estilo slither.io
+// 15 temas estilo slither.io
 const TEMAS={
 clasico:{nombre:'🟡 Clásico',tablero:'#1a1a2e',colores:['#ffd600'],ojos:'red',siguiente:'#00e5ff'},
 python:{nombre:'🐍 Python',tablero:'#10243e',colores:['#ffd43b','#306998'],ojos:'#fff',siguiente:'#ffd43b'},
 arcoiris:{nombre:'🌈 Arcoíris',tablero:'#111111',colores:['#ff1744','#ff9100','#ffea00','#00e676','#2979ff','#d500f9'],ojos:'#000',siguiente:'#ffffff'},
 caramelo:{nombre:'🍬 Caramelo',tablero:'#fff0f6',colores:['#ff8fab','#8affd1','#c8a2ff'],ojos:'#333',siguiente:'#ff4081'},
-nokia:{nombre:'📟 Nokia',tablero:'#9bbc0f',colores:['#0f380f'],ojos:'#9bbc0f',siguiente:'#306230'}
+nokia:{nombre:'📟 Nokia',tablero:'#9bbc0f',colores:['#0f380f'],ojos:'#9bbc0f',siguiente:'#306230'},
+neon:{nombre:'💜 Neón',tablero:'#0d0221',colores:['#00f5d4','#f15bb5','#fee440'],ojos:'#000',siguiente:'#00f5d4'},
+galaxia:{nombre:'🌌 Galaxia',tablero:'#0b0033',colores:['#7b2ff7','#f107a3','#4cc9f0'],ojos:'#fff',siguiente:'#4cc9f0'},
+lava:{nombre:'🌋 Lava',tablero:'#1a0505',colores:['#ff3d00','#ff9100','#ffd600'],ojos:'#000',siguiente:'#ff9100'},
+hielo:{nombre:'🧊 Hielo',tablero:'#e0f7fa',colores:['#00acc1','#80deea','#ffffff'],ojos:'#004d40',siguiente:'#00838f'},
+bosque:{nombre:'🌲 Bosque',tablero:'#102a12',colores:['#66bb6a','#aed581','#33691e'],ojos:'#000',siguiente:'#c0ca33'},
+desierto:{nombre:'🏜️ Desierto',tablero:'#f4e1b6',colores:['#d84315','#ffb74d','#8d6e63'],ojos:'#000',siguiente:'#bf360c'},
+atardecer:{nombre:'🌇 Atardecer',tablero:'#2d1b4e',colores:['#ff7043','#ffca28','#ab47bc'],ojos:'#000',siguiente:'#ffca28'},
+chicle:{nombre:'🫧 Chicle',tablero:'#2a0a2e',colores:['#ff69b4','#ffb6c1','#ff1493'],ojos:'#fff',siguiente:'#ffb6c1'},
+oro:{nombre:'👑 Oro',tablero:'#1c1600',colores:['#ffd700','#b8860b','#fff8dc'],ojos:'#000',siguiente:'#ffd700'},
+fantasma:{nombre:'👻 Fantasma',tablero:'#263238',colores:['#eceff1','#b0bec5','#78909c'],ojos:'#000',siguiente:'#eceff1'}
 };
 function tema(){return TEMAS[progreso.tema]||TEMAS.clasico;}
 function pintarTemas(){
@@ -37,7 +73,6 @@ $('temas').appendChild(b);
 });
 }
 
-// Progreso local + Firebase, mismo proyecto que SQL Journey, campo aparte
 let progreso=JSON.parse(localStorage.getItem('pdq_progreso')||'{"hechos":[],"nivel":0,"ejercicio":0,"tema":"clasico"}');
 const firebaseConfig={apiKey:"AIzaSyDLoXuNOGleHk6xwMpGMAkzBIL3H6qS6oc",authDomain:"sql-journey-7b207.firebaseapp.com",projectId:"sql-journey-7b207",storageBucket:"sql-journey-7b207.firebasestorage.app",messagingSenderId:"871790996919",appId:"1:871790996919:web:97392da49ca11b9e60cc32"};
 let auth=null,db=null,usuario=null;
@@ -59,7 +94,6 @@ localStorage.setItem('pdq_progreso',JSON.stringify(progreso));
 if(usuario&&db)db.collection('progreso').doc(usuario.uid).set({pythonDataQuest:progreso},{merge:true}).catch(()=>{});
 }
 
-// Serpiente con canvas, sin PNG
 const cv=$('juego'),ctx=cv.getContext('2d'),COLS=16,FILAS=12,CELDA=40;
 let serpiente,dir,dirNueva,comidas,indice,vidas,timer,ejercicio,pausado=false;
 function celdaLibre(){
@@ -67,14 +101,25 @@ while(true){const c={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()
 if(!serpiente.some(s=>s.x===c.x&&s.y===c.y)&&!comidas.some(s=>s.x===c.x&&s.y===c.y))return c;}
 }
 function iniciarEjercicio(){
+if(progreso.ejercicio>=NIVELES[progreso.nivel].ejercicios.length)progreso.ejercicio=0;
 ejercicio=NIVELES[progreso.nivel].ejercicios[progreso.ejercicio];
 serpiente=[{x:8,y:6},{x:7,y:6},{x:6,y:6}];dir=dirNueva={x:1,y:0};
-indice=0;vidas=3;pausado=false;$('btnPausa').textContent='⏸️ PAUSA';
-$('tipeo').style.display='none';comidas=[];
-ejercicio.tokens.forEach((t,i)=>{const c=celdaLibre();comidas.push({x:c.x,y:c.y,token:t,orden:i});});
-$('tituloNivel').textContent=NIVELES[progreso.nivel].nombre;
+vidas=3;comidas=[];
+$('tituloNivel').textContent=NIVELES[progreso.nivel].nombre+' ('+(progreso.ejercicio+1)+'/'+NIVELES[progreso.nivel].ejercicios.length+')';
 $('mision').textContent='🎯 '+ejercicio.mision;
-$('salida').textContent='';pintarCaja();pintarNiveles();
+$('salida').textContent='';
+if(ejercicio.solo){
+indice=ejercicio.tokens.length;pausado=true;
+$('tipeo').style.display='block';$('txtTipeo').value='';
+$('cajaCodigo').textContent='# sin ayuda, tiéalo de cero';
+$('vidas').textContent='✍️';$('siguiente').textContent='Solo tipeo';
+}else{
+indice=0;pausado=false;$('tipeo').style.display='none';
+ejercicio.tokens.forEach((t,i)=>{const c=celdaLibre();comidas.push({x:c.x,y:c.y,token:t,orden:i});});
+pintarCaja();
+}
+$('btnPausa').textContent=pausado?'▶️ SEGUIR':'⏸️ PAUSA';
+pintarNiveles();
 clearInterval(timer);timer=setInterval(mover,220);dibujar();
 }
 function codigoArmado(){
@@ -85,7 +130,7 @@ return ejercicio.tokens.slice(0,indice)
 function pintarCaja(){
 $('cajaCodigo').textContent=codigoArmado()||'# tu código se arma aquí';
 $('vidas').textContent='❤️'.repeat(vidas);
-$('siguiente').textContent=indice<ejercicio.tokens.length?'Siguiente: '+ejercicio.tokens[indice]:'¡Completo! Enter ▶️';
+$('siguiente').textContent=indice<ejercicio.tokens.length?'Siguiente: '+ejercicio.tokens[indice]:'¡Completo! Ejecutar ▶️';
 }
 function mover(){
 if(pausado)return;
@@ -122,8 +167,6 @@ const ex=s.x*CELDA+CELDA/2+dir.x*8,ey=s.y*CELDA+CELDA/2+dir.y*8;
 [[-8,-8],[8,8]].forEach(o=>{ctx.beginPath();ctx.arc(ex+(dir.y?o[0]:0),ey+(dir.x?o[1]:0),4,0,7);ctx.fill();});}
 });
 }
-
-// Pausa: botón, espacio, y sola si te sales de la pestaña
 function alternarPausa(){
 pausado=!pausado;
 $('btnPausa').textContent=pausado?'▶️ SEGUIR':'⏸️ PAUSA';
@@ -133,8 +176,6 @@ ctx.fillText('PAUSA',cv.width/2,cv.height/2);}
 }
 $('btnPausa').onclick=alternarPausa;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!pausado)alternarPausa();});
-
-// Flechas, WASD, deslizar y botones
 function girar(x,y){if(dir.x!==-x||dir.y!==-y)dirNueva={x,y};}
 document.addEventListener('keydown',e=>{
 if(e.target.tagName==='TEXTAREA')return;
@@ -158,10 +199,9 @@ toque=e.touches[0];
 document.querySelectorAll('#controles button').forEach(b=>b.onclick=()=>{
 ({up:()=>girar(0,-1),down:()=>girar(0,1),left:()=>girar(-1,0),right:()=>girar(1,0)})[b.dataset.dir]();
 });
-
-// Python de verdad, y luego a tipear
 let pyodide=null;
 async function ejecutar(){
+if(ejercicio.solo){$('salida').textContent='Este es solo tipeo, pica REVISAR.';return;}
 if(indice<ejercicio.tokens.length){$('salida').textContent='Te faltan pedazos. Sigue comiendo.';return;}
 $('salida').textContent='Cargando Python...';
 if(!pyodide)pyodide=await loadPyodide();
@@ -180,7 +220,7 @@ $('btnEjecutar').onclick=ejecutar;
 function normalizar(s){return s.replace(/\s+/g,' ').replace(/ ([(),:\[\]])/g,'$1').trim();}
 $('btnRevisar').onclick=()=>{
 if(normalizar($('txtTipeo').value)!==normalizar(codigoArmado())){
-$('salida').textContent='❌ Casi. Compáralo con la caja de arriba.';return;
+$('salida').textContent='❌ Casi. Compáralo con la caja de abajo.';return;
 }
 progreso.ejercicio++;
 if(progreso.ejercicio>=NIVELES[progreso.nivel].ejercicios.length){
