@@ -13,10 +13,12 @@
 <body>
 <header>
 <h1>🐍 PYTHON DATA QUEST</h1>
-<p>Cómete el código en orden y ejecútalo de verdad.</p>
 <button id="btnLogin">🔑 ENTRAR CON GOOGLE</button>
 <div id="niveles"></div>
-<div id="temas"></div>
+<div id="selectores">
+<select id="selTema" title="Tema de la serpiente"></select>
+<select id="selFondo" title="Fondo del tablero"></select>
+</div>
 </header>
 <main>
 <h2 id="tituloNivel"></h2>
@@ -41,10 +43,8 @@
 </footer>
 <div id="barraFlotante">
 <pre id="cajaCodigo"># tu código se arma aquí</pre>
-<div id="botonesFlotantes">
-<button id="btnEjecutar">▶️ EJECUTAR</button>
-<button id="btnPausa">⏸️ PAUSA</button>
-</div>
+<button id="btnEjecutar" class="redondo" title="Ejecutar">▶</button>
+<button id="btnPausa" class="redondo" title="Pausa">⏸</button>
 </div>
 <script src="script.js"></script>
 </body>
