@@ -1,0 +1,14 @@
+*{box-sizing:border-box}
+body{margin:0;background:#111;color:#eee;font-family:Arial,sans-serif;text-align:center}
+h1{color:#ffd600;margin:6px}
+button{background:#222;color:#ffd600;border:2px solid #ffd600;border-radius:10px;padding:10px 14px;font-weight:bold;cursor:pointer}
+button:active{background:#ffd600;color:#000}
+#niveles{display:flex;gap:6px;justify-content:center;margin:10px}
+#niveles button.hecho{background:#1b5e20;color:#fff;border-color:#4caf50}
+#niveles button.activo{background:#ffd600;color:#000}
+#juego{background:#1a1a2e;border:3px solid #ffd600;border-radius:12px;max-width:96vw;height:auto;touch-action:none}
+#hud{display:flex;justify-content:space-between;max-width:640px;margin:6px auto;padding:0 6px}
+#cajaCodigo,#salida{background:#000;color:#7CFC00;text-align:left;max-width:640px;margin:10px auto;padding:12px;border-radius:10px;min-height:56px;white-space:pre-wrap;font-size:16px}
+#salida{color:#00e5ff}
+#controles button{font-size:22px;margin:3px;padding:8px 18px}
+@media(min-width:800px){#controles{display:none}}
