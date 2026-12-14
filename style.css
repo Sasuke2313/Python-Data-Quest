@@ -15,7 +15,8 @@ button:active{background:#ffd600;color:#000}
 #mision{margin:4px}
 #salida{background:#000;color:#00e5ff;text-align:left;max-width:640px;margin:8px auto;padding:10px;border-radius:10px;min-height:44px;white-space:pre-wrap;font-size:15px}
 #controles button{font-size:20px;margin:3px;padding:6px 16px}
-#tipeo{max-width:640px;margin:8px auto}
+#tipeo{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center}
+#tipeo .caja{background:#1a1a2e;border:3px solid #ffd600;border-radius:16px;padding:16px;width:min(92vw,460px)}
 #txtTipeo{width:96%;background:#000;color:#7CFC00;font-size:16px;border:2px solid #ffd600;border-radius:10px;padding:10px;font-family:monospace}
 footer{color:#888;font-size:12px;padding:12px}
 #barraFlotante{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;z-index:50;width:min(96vw,640px);background:rgba(0,0,0,.92);border:2px solid #ffd600;border-radius:14px;padding:5px;display:flex;align-items:center;gap:6px}
