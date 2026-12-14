@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Python Data Quest</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+</head>
+<body>
+<header>
+<h1>🐍 PYTHON DATA QUEST</h1>
+<p>Cómete el código en orden y ejecútalo de verdad.</p>
+<button id="btnLogin">🔑 ENTRAR CON GOOGLE</button>
+<div id="niveles"></div>
+</header>
+<main>
+<h2 id="tituloNivel"></h2>
+<p id="mision"></p>
+<div id="hud"><span id="vidas"></span><span id="siguiente"></span></div>
+<canvas id="juego" width="640" height="480"></canvas>
+<div id="controles">
+<button data-dir="up">⬆️</button>
+<div><button data-dir="left">⬅️</button><button data-dir="down">⬇️</button><button data-dir="right">➡️</button></div>
+</div>
+<pre id="cajaCodigo"># tu código se arma aquí</pre>
+<button id="btnEjecutar">▶️ EJECUTAR (Enter)</button>
+<button id="btnPista">💡 PISTA</button>
+<pre id="salida"></pre>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
