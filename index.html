@@ -16,6 +16,7 @@
 <p>Cómete el código en orden y ejecútalo de verdad.</p>
 <button id="btnLogin">🔑 ENTRAR CON GOOGLE</button>
 <div id="niveles"></div>
+<div id="temas"></div>
 </header>
 <main>
 <h2 id="tituloNivel"></h2>
@@ -28,9 +29,19 @@
 </div>
 <pre id="cajaCodigo"># tu código se arma aquí</pre>
 <button id="btnEjecutar">▶️ EJECUTAR (Enter)</button>
-<button id="btnPista">💡 PISTA</button>
+<button id="btnPausa">⏸️ PAUSA</button>
+<div id="tipeo" style="display:none">
+<p>✍️ Ahora tiéalo tú, igualito:</p>
+<textarea id="txtTipeo" rows="4" placeholder="escribe el código aquí"></textarea>
+<br>
+<button id="btnRevisar">REVISAR</button>
+</div>
 <pre id="salida"></pre>
 </main>
+<footer>
+<p>Python Data Quest · Hecho por Cristian Lagunes</p>
+<p>Licencia CC BY-NC 4.0</p>
+</footer>
 <script src="script.js"></script>
 </body>
 </html>
