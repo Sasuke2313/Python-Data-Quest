@@ -20,7 +20,10 @@
 <button id="btnLogin">🔑 ENTRAR CON GOOGLE</button>
 <div id="menu">
 <button id="btnMapa">🗺️ MAPA</button>
-<button id="btnTienda">🛒 TIENDA · 🪙 <span id="saldo">0</span></button>
+<button id="btnTerrario">🌿 TERRARIO</button>
+<button id="btnPresa">🎯 PRESA</button>
+<button id="btnJungla">🌴 JUNGLA</button>
+<button id="btnTienda">🛒 · 🪙 <span id="saldo">0</span></button>
 </div>
 </header>
 <main>
@@ -57,6 +60,7 @@
 <div class="caja">
 <div id="iconoBienvenida">🐍</div>
 <h2>PYTHON DATA QUEST</h2>
+<p id="especie">Eres una pitón bola de 1.2 m</p>
 <p id="textoBienvenida">Come el código en orden, ejecútalo y tiéalo tú.</p>
 <p class="poderes">🐼 vida extra · ∂ tiempo lento<br>🏦 el banco te rescata</p>
 <p id="estadoBienvenida">🐍 Cargando Python...</p>
@@ -69,6 +73,38 @@
 <button class="cerrar" data-cierra="mapa">✕</button>
 <h2>🗺️ Mapa</h2>
 <div id="mundos"></div>
+</div>
+</div>
+
+<div id="terrario">
+<div class="caja">
+<button class="cerrar" data-cierra="terrario">✕</button>
+<h2>🌿 Terrario</h2>
+<p class="nota">Tu espacio libre. Escribe el código que quieras, sin misión ni castigo.</p>
+<select id="selDataset"></select>
+<textarea id="codigoTerrario" rows="6">import pandas as pd
+df = pd.read_csv('ventas.csv')
+print(df)</textarea>
+<br>
+<button id="btnEjecutarTerrario">▶ EJECUTAR</button>
+<pre id="salidaTerrario"></pre>
+</div>
+</div>
+
+<div id="presa">
+<div class="caja">
+<button class="cerrar" data-cierra="presa">✕</button>
+<h2>🎯 Presa del día</h2>
+<div id="presaInfo"></div>
+<button id="btnEmpezarPresa">🎯 A CAZAR</button>
+</div>
+</div>
+
+<div id="jungla">
+<div class="caja">
+<button class="cerrar" data-cierra="jungla">✕</button>
+<h2>🌴 La Jungla</h2>
+<div id="junglaInfo"></div>
 </div>
 </div>
 
