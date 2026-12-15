@@ -1,5 +1,6 @@
 // PYTHON DATA QUEST - 10 niveles: Python base + pandas
 // + potenciadores: panda, estrella, escudo + Python precargado
+// + serpiente tubo amarillo como el ícono
 const $=id=>document.getElementById(id);
 const E=(mision,tokens,espera,solo)=>({mision,tokens,espera,solo:!!solo});
 const NIVELES=[
@@ -280,15 +281,46 @@ poderes.forEach(p=>{
 if(p.expira-Date.now()<2000&&Math.floor(Date.now()/250)%2)return;
 ctx.fillText(p.tipo==='panda'?'🐼':'⭐',p.x*CELDA+CELDA/2,p.y*CELDA+30);
 });
-serpiente.forEach((s,i)=>{
-ctx.fillStyle=tema().colores[i%tema().colores.length];
-ctx.beginPath();ctx.roundRect(s.x*CELDA+3,s.y*CELDA+3,CELDA-6,CELDA-6,12);ctx.fill();
-if(i===0){ctx.fillStyle=tema().ojos;
-const ex=s.x*CELDA+CELDA/2+dir.x*8,ey=s.y*CELDA+CELDA/2+dir.y*8;
-[[-8,-8],[8,8]].forEach(o=>{ctx.beginPath();ctx.arc(ex+(dir.y?o[0]:0),ey+(dir.x?o[1]:0),4,0,7);ctx.fill();});
-if(escudoActivo){ctx.strokeStyle='#4fc3f7';ctx.lineWidth=3;
-ctx.beginPath();ctx.arc(s.x*CELDA+20,s.y*CELDA+20,22,0,7);ctx.stroke();}}
+dibujarSerpiente();
+}
+// Serpiente como la del ícono: tubo continuo, franjas naranjas,
+// cabeza grande, ojos rojos y cejas bajas. La lógica sigue por cuadros.
+function dibujarSerpiente(){
+const p=serpiente.map(s=>({x:s.x*CELDA+20,y:s.y*CELDA+20}));
+ctx.lineCap='round';ctx.lineJoin='round';
+// sombra
+ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=30;
+ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q.x,q.y+4):ctx.moveTo(q.x,q.y+4));ctx.stroke();
+// cuerpo, de la cola a la cabeza, afinándose hacia la cola
+for(let i=p.length-1;i>0;i--){
+ctx.strokeStyle=i%3===0?'#ff9100':tema().colores[0];
+ctx.lineWidth=30-(i/p.length)*12;
+ctx.beginPath();ctx.moveTo(p[i].x,p[i].y);ctx.lineTo(p[i-1].x,p[i-1].y);ctx.stroke();
+}
+// brillo 3D
+ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=8;
+ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q.x-5,q.y-7):ctx.moveTo(q.x-5,q.y-7));ctx.stroke();
+// cabeza grande
+const c=p[0];
+ctx.fillStyle=tema().colores[0];
+ctx.beginPath();ctx.arc(c.x,c.y,19,0,7);ctx.fill();
+ctx.fillStyle='rgba(255,255,255,.4)';
+ctx.beginPath();ctx.ellipse(c.x-6,c.y-9,8,5,-.6,0,7);ctx.fill();
+// ojos rojos no tan amigables
+const px=dir.y,py=dir.x;
+[-1,1].forEach(lado=>{
+const ex=c.x+dir.x*6+px*8*lado,ey=c.y+dir.y*6+py*8*lado;
+ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex,ey,6,0,7);ctx.fill();
+ctx.fillStyle='red';ctx.beginPath();ctx.arc(ex+dir.x*2,ey+dir.y*2,3.5,0,7);ctx.fill();
+ctx.strokeStyle='#5d4037';ctx.lineWidth=3;
+ctx.beginPath();ctx.moveTo(ex-px*5*lado-dir.x*4,ey-py*5*lado-dir.y*4);
+ctx.lineTo(ex+px*4*lado+dir.x*3,ey+py*4*lado+dir.y*3);ctx.stroke();
 });
+// sonrisa de cazadora
+ctx.strokeStyle='#5d4037';ctx.lineWidth=3;
+ctx.beginPath();ctx.arc(c.x+dir.x*10,c.y+dir.y*10,7,0,7);ctx.stroke();
+if(escudoActivo){ctx.strokeStyle='#4fc3f7';ctx.lineWidth=3;
+ctx.beginPath();ctx.arc(c.x,c.y,24,0,7);ctx.stroke();}
 }
 function alternarPausa(){
 pausado=!pausado;
