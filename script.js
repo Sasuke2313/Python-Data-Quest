@@ -548,7 +548,6 @@ dibujar();
 // Azar fijo para fondos
 function azarFijo(i){const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x);}
 // Pinta fondo del tablero
-// Pinta fondo del tablero
 function dibujarFondo(){
 const f=fondo(),tipo=progreso.fondo||'cuadricula';
 ctx.fillStyle=f.base;ctx.fillRect(0,0,cv.width,cv.height);
@@ -620,6 +619,7 @@ ctx.fillRect(x,y,i%4===0?7:5,i%4===0?7:5);
 }
 ctx.fillStyle='rgba(0,0,0,.22)';
 for(let y=0;y<cv.height;y+=4)ctx.fillRect(0,y,cv.width,1.6);
+}
 }
 // Dibuja todo el tablero
 function dibujar(){
