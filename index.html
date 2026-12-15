@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0a2013">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -142,13 +142,15 @@ print(df)</textarea>
 </div>
 
 <script>
+window.__pdqArranco=false;
 setTimeout(()=>{
 const b=document.getElementById('estadoBienvenida');
-if(typeof loadPyodide==='undefined')
-b.textContent='❌ Pyodide ni siquiera bajó del CDN';
-},5000);
+if(!window.__pdqArranco||typeof loadPyodide==='undefined')
+b.textContent='🔎 script corrió: '+(window.__pdqArranco?'sí':'NO')
++' · loadPyodide: '+typeof loadPyodide;
+},8000);
 </script>
-<script src="script.js?v=7"></script>
+<script src="script.js?v=8"></script>
 <script>
 // Service worker apagado mientras probamos
 // if ('serviceWorker' in navigator) {
