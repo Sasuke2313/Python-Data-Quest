@@ -1,6 +1,4 @@
-// PYTHON DATA QUEST - 50 niveles, 5 mundos
-// El Nido, pandas, La Madriguera, El Banyán, El Mekong
-// Construidos: 1-25. Terrario, Presa, Jungla, tienda, Tu historia
+window.__pdqArranco=true;
 const $=id=>document.getElementById(id);
 window.addEventListener('error',e=>{
 const b=document.getElementById('estadoBienvenida');
