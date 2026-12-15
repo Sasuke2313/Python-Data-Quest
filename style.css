@@ -4,7 +4,8 @@ header{padding:4px 0}
 h1{color:#ffd600;margin:4px;font-size:20px}
 button{background:#222;color:#ffd600;border:2px solid #ffd600;border-radius:10px;padding:8px 12px;font-weight:bold;cursor:pointer}
 button:active{background:#ffd600;color:#000}
-#menu{display:flex;gap:6px;justify-content:center;margin:6px}
+#menu{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:6px}
+#menu button{padding:7px 9px;font-size:13px}
 #juego{background:#1a1a2e;border:3px solid #ffd600;border-radius:12px;width:min(640px,96vw);height:auto;touch-action:none}
 #hud{display:flex;justify-content:space-between;max-width:640px;margin:4px auto;padding:0 6px;font-size:14px}
 #escudo{font-weight:bold}
@@ -25,29 +26,43 @@ footer{color:#888;font-size:12px;padding:12px}
 @keyframes parpadeo{from{opacity:.4}to{opacity:1}}
 button.redondo{width:34px;height:34px;border-radius:50%;padding:0;font-size:14px;flex:none}
 
-/* Paneles encima del juego: bienvenida, mapa y tienda */
-#bienvenida,#mapa,#tienda{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center}
+/* Paneles encima del juego */
+#bienvenida,#mapa,#tienda,#terrario,#presa,#jungla{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center}
 #bienvenida{display:flex;z-index:80}
-#bienvenida .caja,#mapa .caja,#tienda .caja{position:relative;background:#1a1a2e;border:3px solid #ffd600;border-radius:16px;padding:18px;width:min(94vw,480px);max-height:92vh;overflow-y:auto}
+#bienvenida .caja,#mapa .caja,#tienda .caja,#terrario .caja,#presa .caja,#jungla .caja{position:relative;background:#1a1a2e;border:3px solid #ffd600;border-radius:16px;padding:18px;width:min(94vw,480px);max-height:92vh;overflow-y:auto}
 #iconoBienvenida{font-size:64px;line-height:1}
 #bienvenida h2{color:#ffd600;margin:6px;font-size:24px}
+#especie{color:#7CFC00;font-weight:bold;margin:2px}
 #bienvenida .poderes{color:#ccc;font-size:14px;line-height:1.6}
 #estadoBienvenida{color:#ffd600;font-size:14px;animation:parpadeo 1s infinite alternate}
 #estadoBienvenida.listo{color:#7CFC00;animation:none}
 #btnJugar{font-size:20px;padding:12px 36px;background:#ffd600;color:#000}
 button.cerrar{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;padding:0}
-#mapa h2,#tienda h2{color:#ffd600;margin:4px}
+#mapa h2,#tienda h2,#terrario h2,#presa h2,#jungla h2{color:#ffd600;margin:4px}
 #tienda h3{color:#ffd600;text-align:left;margin:14px 0 6px}
-#tienda .nota{color:#aaa;font-size:13px;margin:2px}
+.nota{color:#aaa;font-size:13px;margin:2px}
 
-/* Mapa: mundos con camino serpenteante */
+/* Mapa: mundos y especies con camino serpenteante */
 .mundo{margin:14px 0}
-.mundo h3{color:#eee;text-align:left;margin:6px 2px}
+.mundo h3{color:#ffd600;text-align:left;margin:6px 2px}
+.mundo h4{color:#eee;text-align:left;margin:12px 2px 2px}
 .camino .fila{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;position:relative}
 .camino .fila::before{content:'';position:absolute;left:34px;right:34px;top:50%;border-top:4px dotted #555;z-index:0}
 button.nodo{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;padding:0;font-size:17px;background:#333;color:#999;border:3px solid #555}
 button.nodo.hecho{background:#1b5e20;color:#fff;border-color:#4caf50}
 button.nodo.actual{background:#ffd600;color:#000;border-color:#fff;width:56px;height:56px;font-size:20px;box-shadow:0 0 14px #ffd600}
+
+/* Terrario: código libre */
+#selDataset{background:#222;color:#ffd600;border:2px solid #ffd600;border-radius:10px;padding:8px;font-weight:bold;width:96%;margin:8px 0}
+#codigoTerrario{width:96%;background:#000;color:#7CFC00;font-size:15px;border:2px solid #ffd600;border-radius:10px;padding:10px;font-family:monospace;text-align:left}
+#salidaTerrario{background:#000;color:#00e5ff;text-align:left;margin:8px 0;padding:10px;border-radius:10px;min-height:44px;white-space:pre-wrap;font-size:14px;overflow-x:auto}
+#salidaTerrario:empty{display:none}
+
+/* Presa y Jungla */
+#presaInfo,#junglaInfo{color:#eee;line-height:1.6;margin:10px 0}
+#presaInfo .dataset{font-family:monospace;color:#7CFC00;font-size:18px}
+#btnEmpezarPresa{font-size:18px;padding:12px 30px;background:#ffd600;color:#000}
+#btnEmpezarPresa:disabled{opacity:.4}
 
 /* Tienda: lista de temas y fondos */
 .producto{display:flex;align-items:center;gap:10px;background:#111;border:2px solid #444;border-radius:12px;padding:8px;margin:6px 0;text-align:left}
