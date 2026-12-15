@@ -1,6 +1,6 @@
 // PYTHON DATA QUEST - 10 niveles: Python base + pandas
-// + potenciadores: panda, estrella, escudo + Python precargado
-// + serpiente de cuadros pegados, ojos dos bolas rojas
+// + panda, derivada, banco + bienvenida + mapa por mundos
+// + tokens y tienda de temas y fondos + modo sin conexión
 const $=id=>document.getElementById(id);
 const E=(mision,tokens,espera,solo)=>({mision,tokens,espera,solo:!!solo});
 const NIVELES=[
@@ -75,41 +75,38 @@ E('México o Perú, con |',['import','pandas','as','pd','⏎','df','=','pd','.',
 E('Ventas entre 100 y 200',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','len','(','df','[','(','df','.','ventas','>=','100',')','&','(','df','.','ventas','<=','200',')',']',')',')'],'3'),
 E('SOLO: México y ventas > 100, cuántas',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','len','(','df','[','(','df','.','pais','==',"'Mexico'",')','&','(','df','.','ventas','>','100',')',']',')',')'],'1',true)]}
 ];
+// Mundos del mapa: desde y hasta son índices de NIVELES
+const MUNDOS=[
+{nombre:'🐍 Mundo 1 · Python base',desde:0,hasta:4},
+{nombre:'🐼 Mundo 2 · pandas',desde:5,hasta:9}
+];
 
 const TEMAS={
-clasico:{nombre:'🟡 Clásico',colores:['#ffd600'],ojos:'red',siguiente:'#00e5ff'},
-python:{nombre:'🐍 Python',colores:['#ffd43b','#306998'],ojos:'#fff',siguiente:'#ffd43b'},
-arcoiris:{nombre:'🌈 Arcoíris',colores:['#ff1744','#ff9100','#ffea00','#00e676','#2979ff','#d500f9'],ojos:'#000',siguiente:'#ffffff'},
-caramelo:{nombre:'🍬 Caramelo',colores:['#ff8fab','#8affd1','#c8a2ff'],ojos:'#333',siguiente:'#ff4081'},
-nokia:{nombre:'📟 Nokia',colores:['#0f380f'],ojos:'#9bbc0f',siguiente:'#306230'},
-neon:{nombre:'💜 Neón',colores:['#00f5d4','#f15bb5','#fee440'],ojos:'#000',siguiente:'#00f5d4'},
-galaxia:{nombre:'🌌 Galaxia',colores:['#7b2ff7','#f107a3','#4cc9f0'],ojos:'#fff',siguiente:'#4cc9f0'},
-lava:{nombre:'🌋 Lava',colores:['#ff3d00','#ff9100','#ffd600'],ojos:'#000',siguiente:'#ff9100'},
-hielo:{nombre:'🧊 Hielo',colores:['#00acc1','#80deea','#ffffff'],ojos:'#004d40',siguiente:'#00838f'},
-bosque:{nombre:'🌲 Bosque',colores:['#66bb6a','#aed581','#33691e'],ojos:'#000',siguiente:'#c0ca33'},
-desierto:{nombre:'🏜️ Desierto',colores:['#d84315','#ffb74d','#8d6e63'],ojos:'#000',siguiente:'#bf360c'},
-atardecer:{nombre:'🌇 Atardecer',colores:['#ff7043','#ffca28','#ab47bc'],ojos:'#000',siguiente:'#ffca28'},
-chicle:{nombre:'🫧 Chicle',colores:['#ff69b4','#ffb6c1','#ff1493'],ojos:'#fff',siguiente:'#ffb6c1'},
-oro:{nombre:'👑 Oro',colores:['#ffd700','#b8860b','#fff8dc'],ojos:'#000',siguiente:'#ffd700'},
-fantasma:{nombre:'👻 Fantasma',colores:['#eceff1','#b0bec5','#78909c'],ojos:'#000',siguiente:'#eceff1'}
+clasico:{nombre:'🟡 Clásico',precio:0,colores:['#ffd600'],ojos:'red',siguiente:'#00e5ff'},
+python:{nombre:'🐍 Python',precio:5,colores:['#ffd43b','#306998'],ojos:'#fff',siguiente:'#ffd43b'},
+caramelo:{nombre:'🍬 Caramelo',precio:8,colores:['#ff8fab','#8affd1','#c8a2ff'],ojos:'#333',siguiente:'#ff4081'},
+chicle:{nombre:'🫧 Chicle',precio:10,colores:['#ff69b4','#ffb6c1','#ff1493'],ojos:'#fff',siguiente:'#ffb6c1'},
+bosque:{nombre:'🌲 Bosque',precio:12,colores:['#66bb6a','#aed581','#33691e'],ojos:'#000',siguiente:'#c0ca33'},
+hielo:{nombre:'🧊 Hielo',precio:15,colores:['#00acc1','#80deea','#ffffff'],ojos:'#004d40',siguiente:'#00838f'},
+desierto:{nombre:'🏜️ Desierto',precio:15,colores:['#d84315','#ffb74d','#8d6e63'],ojos:'#000',siguiente:'#bf360c'},
+atardecer:{nombre:'🌇 Atardecer',precio:18,colores:['#ff7043','#ffca28','#ab47bc'],ojos:'#000',siguiente:'#ffca28'},
+nokia:{nombre:'📟 Nokia',precio:20,colores:['#0f380f'],ojos:'#9bbc0f',siguiente:'#306230'},
+arcoiris:{nombre:'🌈 Arcoíris',precio:25,colores:['#ff1744','#ff9100','#ffea00','#00e676','#2979ff','#d500f9'],ojos:'#000',siguiente:'#ffffff'},
+neon:{nombre:'💜 Neón',precio:25,colores:['#00f5d4','#f15bb5','#fee440'],ojos:'#000',siguiente:'#00f5d4'},
+lava:{nombre:'🌋 Lava',precio:30,colores:['#ff3d00','#ff9100','#ffd600'],ojos:'#000',siguiente:'#ff9100'},
+galaxia:{nombre:'🌌 Galaxia',precio:35,colores:['#7b2ff7','#f107a3','#4cc9f0'],ojos:'#fff',siguiente:'#4cc9f0'},
+oro:{nombre:'👑 Oro',precio:45,colores:['#ffd700','#b8860b','#fff8dc'],ojos:'#000',siguiente:'#ffd700'},
+fantasma:{nombre:'👻 Fantasma',precio:60,colores:['#eceff1','#b0bec5','#78909c'],ojos:'#000',siguiente:'#eceff1'}
 };
 const FONDOS={
-cuadricula:{nombre:'▦ Cuadrícula',base:'#1a1a2e',linea:'rgba(255,255,255,.12)'},
-puntos:{nombre:'⠿ Puntos',base:'#111111',linea:'rgba(255,255,255,.35)'},
-papel:{nombre:'📄 Papel',base:'#fdf6e3',linea:'rgba(0,100,200,.25)'},
-estrellas:{nombre:'✨ Estrellas',base:'#0b0033',linea:'rgba(255,255,255,.8)'},
-cancha:{nombre:'⚽ Cancha',base:'#2e7d32',linea:'rgba(255,255,255,.5)'}
+cuadricula:{nombre:'▦ Cuadrícula',precio:0,base:'#1a1a2e',linea:'rgba(255,255,255,.12)'},
+puntos:{nombre:'⠿ Puntos',precio:5,base:'#111111',linea:'rgba(255,255,255,.35)'},
+papel:{nombre:'📄 Papel',precio:8,base:'#fdf6e3',linea:'rgba(0,100,200,.25)'},
+estrellas:{nombre:'✨ Estrellas',precio:12,base:'#0b0033',linea:'rgba(255,255,255,.8)'},
+cancha:{nombre:'⚽ Cancha',precio:15,base:'#2e7d32',linea:'rgba(255,255,255,.5)'}
 };
 function tema(){return TEMAS[progreso.tema]||TEMAS.clasico;}
 function fondo(){return FONDOS[progreso.fondo]||FONDOS.cuadricula;}
-function llenarSelectores(){
-const st=$('selTema'),sf=$('selFondo');st.innerHTML='';sf.innerHTML='';
-Object.keys(TEMAS).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=TEMAS[k].nombre;st.appendChild(o);});
-Object.keys(FONDOS).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=FONDOS[k].nombre;sf.appendChild(o);});
-st.value=progreso.tema||'clasico';sf.value=progreso.fondo||'cuadricula';
-st.onchange=()=>{progreso.tema=st.value;guardar();dibujar();};
-sf.onchange=()=>{progreso.fondo=sf.value;guardar();dibujar();};
-}
 
 let audioCtx=null;
 function tono(freq,dur,tipo,cuando){
@@ -128,18 +125,29 @@ function sonidoError(){tono(160,.12,'sawtooth');}
 function sonidoAcierto(){[659,880].forEach((f,i)=>tono(f,.07,'square',i*.06));}
 function sonidoPoder(){[523,659,784,1046].forEach((f,i)=>tono(f,.08,'square',i*.07));}
 
-let progreso=JSON.parse(localStorage.getItem('pdq_progreso')||'{"hechos":[],"nivel":0,"ejercicio":0,"tema":"clasico","fondo":"cuadricula"}');
+let progreso=JSON.parse(localStorage.getItem('pdq_progreso')||'{}');
+function aplicarDefaults(){
+progreso=Object.assign({hechos:[],nivel:0,ejercicio:0,tema:'clasico',fondo:'cuadricula',
+tokens:0,compradosTema:['clasico'],compradosFondo:['cuadricula'],pagados:[]},progreso);
+// Si ya traías un tema puesto de antes de la tienda, se te respeta
+if(!progreso.compradosTema.includes(progreso.tema))progreso.compradosTema.push(progreso.tema);
+if(!progreso.compradosFondo.includes(progreso.fondo))progreso.compradosFondo.push(progreso.fondo);
+}
+aplicarDefaults();
 const firebaseConfig={apiKey:"AIzaSyDLoXuNOGleHk6xwMpGMAkzBIL3H6qS6oc",authDomain:"sql-journey-7b207.firebaseapp.com",projectId:"sql-journey-7b207",storageBucket:"sql-journey-7b207.firebasestorage.app",messagingSenderId:"871790996919",appId:"1:871790996919:web:97392da49ca11b9e60cc32"};
 let auth=null,db=null,usuario=null;
 try{
 firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();
 auth.onAuthStateChanged(async u=>{
-usuario=u;$('btnLogin').textContent=u?'✅ '+u.displayName.split(' ')[0]:'🔑 ENTRAR CON GOOGLE';
+usuario=u;
+if(navigator.onLine)$('btnLogin').textContent=u?'✅ '+u.displayName.split(' ')[0]:'🔑 ENTRAR CON GOOGLE';
 if(u){const d=await db.collection('progreso').doc(u.uid).get();
-if(d.exists&&d.data().pythonDataQuest){progreso=d.data().pythonDataQuest;llenarSelectores();iniciarEjercicio();}}
+if(d.exists&&d.data().pythonDataQuest){progreso=d.data().pythonDataQuest;aplicarDefaults();
+pintarSaldo();pintarBienvenida();iniciarEjercicio();}}
 });
 }catch(e){}
 $('btnLogin').onclick=()=>{
+if(!navigator.onLine)return alert('Sin conexión. Tu progreso se guarda en el celular.');
 if(!auth)return alert('Espera 2 seg...');
 if(usuario){if(confirm('¿Cerrar sesión?'))auth.signOut();return;}
 auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>alert(e.message));
@@ -154,12 +162,17 @@ const pyodideListo=loadPyodide().then(p=>{
 pyodide=p;
 const e=$('estadoPython');e.textContent='🐍 Python listo';e.classList.add('listo');
 setTimeout(()=>e.style.display='none',3000);
-}).catch(()=>{$('estadoPython').textContent='🐍 Python no cargó';});
+const b=$('estadoBienvenida');b.textContent='🐍 Python listo';b.classList.add('listo');
+}).catch(()=>{
+$('estadoPython').textContent='🐍 Python no cargó';
+$('estadoBienvenida').textContent='🐍 Python no cargó, revisa tu conexión';
+});
 
 const cv=$('juego'),ctx=cv.getContext('2d'),COLS=16,FILAS=12,CELDA=40;
-let serpiente,dir,dirNueva,comidas,indice,vidas,timer,ejercicio,pausado=false;
-let poderes=[],pasos=0,pandaEnPaso=-1,estrellaEnPaso=-1;
+let serpiente,dir,dirNueva,comidas,indice,vidas,timer,ejercicio,pausado=true;
+let poderes=[],pasos=0,pandaEnPaso=-1,derivadaEnPaso=-1;
 let escudoActivo=false,escudoPendiente=false,lentoHasta=0;
+let empezado=false,mensajePendiente='';
 function celdaLibre(){
 const prohibidas=new Set();
 for(let i=0;i<=4;i++)prohibidas.add((serpiente[0].x+dir.x*i)+','+(serpiente[0].y+dir.y*i));
@@ -170,6 +183,16 @@ function reiniciarTimer(){
 clearInterval(timer);
 timer=setInterval(mover,Date.now()<lentoHasta?440:220);
 }
+function pintarBienvenida(){
+if(progreso.hechos.length||progreso.nivel>0||progreso.ejercicio>0)
+$('textoBienvenida').textContent='Vas en el nivel '+NIVELES[progreso.nivel].nombre+
+' · 🪙 '+progreso.tokens+' tokens';
+}
+$('btnJugar').onclick=()=>{
+empezado=true;$('bienvenida').style.display='none';
+if(!ejercicio.solo){pausado=false;$('btnPausa').textContent='⏸';}
+else $('txtTipeo').focus();
+};
 function iniciarEjercicio(){
 if(progreso.ejercicio>=NIVELES[progreso.nivel].ejercicios.length)progreso.ejercicio=0;
 ejercicio=NIVELES[progreso.nivel].ejercicios[progreso.ejercicio];
@@ -178,23 +201,24 @@ vidas=3;comidas=[];poderes=[];pasos=0;lentoHasta=0;
 escudoActivo=escudoPendiente;escudoPendiente=false;
 pandaEnPaso=15+Math.floor(Math.random()*45);
 const dado=1+Math.floor(Math.random()*20);
-estrellaEnPaso=dado>=10?15+Math.floor(Math.random()*45):-1;
+derivadaEnPaso=dado>=10?15+Math.floor(Math.random()*45):-1;
 $('tituloNivel').textContent=NIVELES[progreso.nivel].nombre+' ('+(progreso.ejercicio+1)+'/'+NIVELES[progreso.nivel].ejercicios.length+')';
 $('mision').textContent='🎯 '+ejercicio.mision;
-$('salida').textContent='';
+$('salida').textContent=mensajePendiente;mensajePendiente='';
 if(ejercicio.solo){
 indice=ejercicio.tokens.length;pausado=true;
-$('tipeo').style.display='flex';$('txtTipeo').value='';$('txtTipeo').focus();
+$('tipeo').style.display='flex';$('txtTipeo').value='';
+if(empezado)$('txtTipeo').focus();
 $('cajaCodigo').textContent='# sin ayuda, tiéalo de cero';
+$('codigoGuia').textContent='';
 $('vidas').textContent='✍️';$('siguiente').textContent='Solo tipeo';
-$('escudo').textContent=escudoActivo?'🛡️':'';
+$('escudo').textContent=escudoActivo?'🏦':'';
 }else{
-indice=0;pausado=false;$('tipeo').style.display='none';
+indice=0;pausado=!empezado;$('tipeo').style.display='none';
 ejercicio.tokens.forEach((t,i)=>{const c=celdaLibre();comidas.push({x:c.x,y:c.y,token:t,orden:i});});
 pintarCaja();
 }
 $('btnPausa').textContent=pausado?'▶':'⏸';
-pintarNiveles();
 reiniciarTimer();dibujar();
 }
 function codigoArmado(){
@@ -207,12 +231,12 @@ const caja=$('cajaCodigo');
 caja.textContent=(codigoArmado()||'# tu código se arma aquí').replace(/\n/g,' ⏎ ');
 caja.scrollLeft=caja.scrollWidth;
 $('vidas').textContent='❤️'.repeat(vidas);
-$('escudo').textContent=escudoActivo?'🛡️ escudo':'';
+$('escudo').textContent=escudoActivo?'🏦 banco':'';
 $('siguiente').textContent=indice<ejercicio.tokens.length?'Siguiente: '+ejercicio.tokens[indice]:'¡Completo! Ejecutando...';
 }
 function perderVida(){
 if(escudoActivo){escudoActivo=false;sonidoPoder();
-$('salida').textContent='🛡️ ¡El escudo te salvó!';pintarCaja();return false;}
+$('salida').textContent='🏦 ¡El banco te rescató!';pintarCaja();return false;}
 vidas--;sonidoError();pintarCaja();
 return vidas<=0;
 }
@@ -220,7 +244,7 @@ function mover(){
 if(pausado)return;
 dir=dirNueva;pasos++;
 if(pasos===pandaEnPaso){const c=celdaLibre();poderes.push({x:c.x,y:c.y,tipo:'panda',expira:Date.now()+8000});}
-if(pasos===estrellaEnPaso){const c=celdaLibre();poderes.push({x:c.x,y:c.y,tipo:'estrella',expira:Date.now()+8000});}
+if(pasos===derivadaEnPaso){const c=celdaLibre();poderes.push({x:c.x,y:c.y,tipo:'derivada',expira:Date.now()+8000});}
 poderes=poderes.filter(p=>Date.now()<p.expira);
 if(lentoHasta&&Date.now()>=lentoHasta){lentoHasta=0;reiniciarTimer();}
 const cabeza={x:serpiente[0].x+dir.x,y:serpiente[0].y+dir.y};
@@ -234,8 +258,8 @@ const ip=poderes.findIndex(p=>p.x===cabeza.x&&p.y===cabeza.y);
 if(ip>=0){
 const p=poderes.splice(ip,1)[0];sonidoPoder();crecio=true;
 if(p.tipo==='panda'){vidas++;$('salida').textContent='🐼 ¡Panda! +1 vida';}
-if(p.tipo==='estrella'){lentoHasta=Date.now()+10000;reiniciarTimer();
-$('salida').textContent='⭐ ¡Estrella! Tiempo lento 10 seg';}
+if(p.tipo==='derivada'){lentoHasta=Date.now()+10000;reiniciarTimer();
+$('salida').textContent='∂ ¡Derivada! Bajó la tasa de cambio: tiempo lento 10 seg';}
 pintarCaja();
 }
 const i=comidas.findIndex(c=>c.x===cabeza.x&&c.y===cabeza.y);
@@ -276,10 +300,11 @@ ctx.fillStyle=c.orden===indice?tema().siguiente:'#888';
 ctx.beginPath();ctx.roundRect(c.x*CELDA+2,c.y*CELDA+8,CELDA-4,24,8);ctx.fill();
 ctx.fillStyle='#000';ctx.fillText(c.token,c.x*CELDA+CELDA/2,c.y*CELDA+25);
 });
-ctx.font='26px Arial';
 poderes.forEach(p=>{
 if(p.expira-Date.now()<2000&&Math.floor(Date.now()/250)%2)return;
-ctx.fillText(p.tipo==='panda'?'🐼':'⭐',p.x*CELDA+CELDA/2,p.y*CELDA+30);
+if(p.tipo==='panda'){ctx.font='26px Arial';ctx.fillText('🐼',p.x*CELDA+CELDA/2,p.y*CELDA+30);}
+else{ctx.font='bold 34px Arial';ctx.fillStyle='#ffd600';
+ctx.fillText('∂',p.x*CELDA+CELDA/2,p.y*CELDA+32);}
 });
 dibujarSerpiente();
 }
@@ -308,6 +333,7 @@ if(escudoActivo){ctx.strokeStyle='#4fc3f7';ctx.lineWidth=3;
 ctx.beginPath();ctx.arc(cx,cy,24,0,7);ctx.stroke();}
 }
 function alternarPausa(){
+if(!empezado)return;
 pausado=!pausado;
 $('btnPausa').textContent=pausado?'▶':'⏸';
 if(pausado){dibujar();ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(0,0,cv.width,cv.height);
@@ -315,7 +341,7 @@ ctx.fillStyle='#ffd600';ctx.font='bold 40px Arial';ctx.textAlign='center';
 ctx.fillText('PAUSA',cv.width/2,cv.height/2);}
 }
 $('btnPausa').onclick=alternarPausa;
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&!pausado)alternarPausa();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&empezado&&!pausado)alternarPausa();});
 function girar(x,y){if(dir.x!==-x||dir.y!==-y)dirNueva={x,y};}
 document.addEventListener('keydown',e=>{
 if(e.target.tagName==='TEXTAREA'){
@@ -367,6 +393,7 @@ if(salida.trim()===ejercicio.espera){
 sonidoAcierto();
 $('salida').textContent+='\n✅ ¡Correcto! Ahora tiéalo tú.';
 pausado=true;$('btnPausa').textContent='▶';
+$('codigoGuia').textContent=codigoArmado();
 $('tipeo').style.display='flex';
 $('txtTipeo').value='';$('txtTipeo').focus();
 }else{sonidoError();$('salida').textContent+='\n❌ Se esperaba: '+ejercicio.espera;}
@@ -375,27 +402,108 @@ $('txtTipeo').value='';$('txtTipeo').focus();
 function normalizar(s){return s.replace(/\s+/g,'');}
 $('btnRevisar').onclick=()=>{
 if(normalizar($('txtTipeo').value)!==normalizar(codigoArmado())){
-sonidoError();$('salida').textContent='❌ Casi. Compáralo con la caja de abajo.';return;
+sonidoError();$('salida').textContent='❌ Casi. Compáralo con el código de arriba.';return;
 }
 sonidoAcierto();
 escudoPendiente=vidas>=1;
+// Tokens: 1 por ejercicio, 2 el SOLO, nomás la primera vez
+let ganados=0;
+const clave=progreso.nivel+'-'+progreso.ejercicio;
+if(!progreso.pagados.includes(clave)){
+progreso.pagados.push(clave);
+ganados=ejercicio.solo?2:1;
+}
 progreso.ejercicio++;
 if(progreso.ejercicio>=NIVELES[progreso.nivel].ejercicios.length){
-if(!progreso.hechos.includes(progreso.nivel))progreso.hechos.push(progreso.nivel);
+if(!progreso.hechos.includes(progreso.nivel)){progreso.hechos.push(progreso.nivel);ganados+=3;}
 progreso.nivel=Math.min(progreso.nivel+1,NIVELES.length-1);progreso.ejercicio=0;
-alert('¡Nivel pasado! 🐍');
+alert('¡Nivel pasado! 🐍'+(ganados?'\n🪙 +'+ganados+' tokens':''));
+ganados=0;
 }
+if(ganados)mensajePendiente='🪙 +'+ganados+(ganados>1?' tokens':' token');
+progreso.tokens+=ganados;
+pintarSaldo();
 guardar();iniciarEjercicio();
 };
-function pintarNiveles(){
-$('niveles').innerHTML='';
-NIVELES.forEach((n,i)=>{
-const b=document.createElement('button');b.textContent=i+1;
-if(progreso.hechos.includes(i))b.className='hecho';
-if(i===progreso.nivel)b.className+=' activo';
-b.onclick=()=>{progreso.nivel=i;progreso.ejercicio=0;guardar();iniciarEjercicio();};
-$('niveles').appendChild(b);
+
+// Mapa por mundos con camino serpenteante
+function pintarMapa(){
+const cont=$('mundos');cont.innerHTML='';
+MUNDOS.forEach(m=>{
+const div=document.createElement('div');div.className='mundo';
+const h=document.createElement('h3');h.textContent=m.nombre;div.appendChild(h);
+const camino=document.createElement('div');camino.className='camino';
+const niveles=[];
+for(let i=m.desde;i<=m.hasta&&i<NIVELES.length;i++)niveles.push(i);
+for(let f=0;f<niveles.length;f+=5){
+let fila=niveles.slice(f,f+5);
+if((f/5)%2===1)fila=fila.reverse(); // la vuelta de la serpiente
+const divFila=document.createElement('div');divFila.className='fila';
+fila.forEach(i=>{
+const b=document.createElement('button');
+b.className='nodo'+(progreso.hechos.includes(i)?' hecho':'')+(i===progreso.nivel?' actual':'');
+b.textContent=i+1;b.title=NIVELES[i].nombre;
+b.onclick=()=>{progreso.nivel=i;progreso.ejercicio=0;guardar();
+cerrarPanel('mapa');iniciarEjercicio();};
+divFila.appendChild(b);
+});
+camino.appendChild(divFila);
+}
+div.appendChild(camino);cont.appendChild(div);
 });
 }
-llenarSelectores();
+
+// Tienda de temas y fondos
+function pintarSaldo(){
+$('saldo').textContent=progreso.tokens;
+$('saldoTienda').textContent=progreso.tokens;
+}
+function pintarTienda(){
+pintarSaldo();
+const lista=(contenedor,datos,comprados,puesto,poner)=>{
+const cont=$(contenedor);cont.innerHTML='';
+Object.keys(datos).forEach(k=>{
+const d=datos[k],tuyo=comprados.includes(k),esPuesto=puesto===k;
+const div=document.createElement('div');
+div.className='producto'+(esPuesto?' puesto':'');
+const muestra=document.createElement('div');muestra.className='muestra';
+(d.colores||[d.base]).slice(0,4).forEach(c=>{
+const s=document.createElement('span');s.style.background=c;muestra.appendChild(s);
+});
+const nombre=document.createElement('div');nombre.className='nombre';nombre.textContent=d.nombre;
+const b=document.createElement('button');
+b.textContent=esPuesto?'Puesto ✓':tuyo?'Poner':'🪙 '+d.precio;
+b.disabled=esPuesto||(!tuyo&&progreso.tokens<d.precio);
+b.onclick=()=>{
+if(!tuyo){progreso.tokens-=d.precio;comprados.push(k);sonidoPoder();}
+poner(k);guardar();pintarTienda();dibujar();
+};
+div.append(muestra,nombre,b);cont.appendChild(div);
+});
+};
+lista('tiendaTemas',TEMAS,progreso.compradosTema,progreso.tema,k=>progreso.tema=k);
+lista('tiendaFondos',FONDOS,progreso.compradosFondo,progreso.fondo,k=>progreso.fondo=k);
+}
+
+// Abrir y cerrar paneles, el juego se pausa mientras tanto
+let pausadoPorPanel=false;
+function abrirPanel(id){
+if(id==='mapa')pintarMapa();
+if(id==='tienda')pintarTienda();
+$(id).style.display='flex';
+if(empezado&&!pausado){pausado=true;pausadoPorPanel=true;$('btnPausa').textContent='▶';}
+}
+function cerrarPanel(id){
+$(id).style.display='none';
+if(pausadoPorPanel&&!ejercicio.solo&&$('tipeo').style.display!=='flex'){
+pausado=false;$('btnPausa').textContent='⏸';
+}
+pausadoPorPanel=false;
+}
+$('btnMapa').onclick=()=>abrirPanel('mapa');
+$('btnTienda').onclick=()=>abrirPanel('tienda');
+document.querySelectorAll('button.cerrar').forEach(b=>b.onclick=()=>cerrarPanel(b.dataset.cierra));
+
+pintarSaldo();
+pintarBienvenida();
 iniciarEjercicio();
