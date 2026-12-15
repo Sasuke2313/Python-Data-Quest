@@ -15,7 +15,9 @@ button:active{background:#ffd600;color:#000}
 #hud{display:flex;justify-content:space-between;max-width:640px;margin:4px auto;padding:0 6px;font-size:14px}
 #escudo{font-weight:bold}
 #tituloNivel{margin:10px auto 0;max-width:640px;width:96vw;font-size:17px;color:#000;background:#ffd600;border:3px solid #ffd600;border-bottom:none;border-radius:12px 12px 0 0;padding:7px 10px}
-#mision{margin:0 auto 8px;max-width:640px;width:96vw;background:rgba(4,18,10,.85);border:3px solid #ffd600;border-top:none;border-radius:0 0 12px 12px;padding:8px 10px;font-size:16px}
+#mision{margin:0 auto;max-width:640px;width:96vw;background:rgba(4,18,10,.85);border:3px solid #ffd600;border-top:none;border-bottom:none;padding:8px 10px 2px;font-size:16px}
+#explicacion{margin:0 auto 8px;max-width:640px;width:96vw;background:rgba(4,18,10,.85);border:3px solid #ffd600;border-top:none;border-radius:0 0 12px 12px;padding:2px 10px 8px;font-size:14px;color:#b7e4c7}
+#explicacion:empty{display:none}
 #salida{background:rgba(0,0,0,.55);color:#00e5ff;text-align:left;max-width:640px;margin:8px auto;padding:10px;border-radius:10px;min-height:44px;white-space:pre-wrap;font-size:15px}
 #controles button{font-size:20px;margin:3px;padding:6px 16px}
 #tipeo{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center}
@@ -32,10 +34,11 @@ footer{color:#9db8a6;font-size:12px;padding:12px}
 button.redondo{width:34px;height:34px;border-radius:50%;padding:0;font-size:14px;flex:none}
 
 /* Paneles encima del juego */
-#bienvenida,#mapa,#tienda,#terrario,#presa,#jungla,#historia{position:fixed;inset:0;z-index:70;background:rgba(3,12,7,.85);display:none;align-items:center;justify-content:center}
+#bienvenida,#mapa,#tienda,#terrario,#presa,#jungla,#historia,#miHistoria{position:fixed;inset:0;z-index:70;background:rgba(3,12,7,.85);display:none;align-items:center;justify-content:center}
 #bienvenida{display:flex;z-index:80}
 #historia{z-index:75;background:rgba(3,12,7,.92)}
-#bienvenida .caja,#mapa .caja,#tienda .caja,#terrario .caja,#presa .caja,#jungla .caja,#historia .caja{position:relative;background:linear-gradient(180deg,#173d27,#0d2417);border:3px solid #ffd600;border-radius:16px;padding:18px;width:min(94vw,480px);max-height:92vh;overflow-y:auto;box-shadow:0 0 32px rgba(124,252,0,.18)}
+#miHistoria{z-index:76}
+#bienvenida .caja,#mapa .caja,#tienda .caja,#terrario .caja,#presa .caja,#jungla .caja,#historia .caja,#miHistoria .caja{position:relative;background:linear-gradient(180deg,#173d27,#0d2417);border:3px solid #ffd600;border-radius:16px;padding:18px;width:min(94vw,480px);max-height:92vh;overflow-y:auto;box-shadow:0 0 32px rgba(124,252,0,.18)}
 #iconoBienvenida{font-size:64px;line-height:1}
 #bienvenida h2{color:#ffd600;margin:6px;font-size:24px}
 #especie{color:#7CFC00;font-weight:bold;margin:2px}
@@ -49,9 +52,18 @@ button.redondo{width:34px;height:34px;border-radius:50%;padding:0;font-size:14px
 #textoHistoria{color:#eee;line-height:1.7;text-align:left;font-size:16px}
 #btnSaltar{font-size:17px;padding:11px 30px;background:#ffd600;color:#000;margin-top:10px}
 button.cerrar{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;padding:0}
-#mapa h2,#tienda h2,#terrario h2,#presa h2,#jungla h2{color:#ffd600;margin:4px}
+#mapa h2,#tienda h2,#terrario h2,#presa h2,#jungla h2,#miHistoria h2{color:#ffd600;margin:4px}
 #tienda h3{color:#ffd600;text-align:left;margin:14px 0 6px}
 .nota{color:#b7c9bc;font-size:13px;margin:2px}
+#btnMiHistoria{width:96%;margin:8px 0 2px;font-size:15px}
+
+/* Tu historia: números y línea de tiempo */
+#miHistoriaInfo{text-align:left;line-height:1.7}
+#miHistoriaInfo .dato{display:flex;justify-content:space-between;background:rgba(0,0,0,.35);border:2px solid #4a6b54;border-radius:10px;padding:6px 10px;margin:6px 0}
+#miHistoriaInfo .dato b{color:#ffd600}
+#miHistoriaInfo h3{color:#ffd600;margin:14px 0 4px}
+#miHistoriaInfo .momento{border-left:4px dotted #ffd600;padding:2px 0 2px 12px;margin:8px 0 8px 6px}
+#miHistoriaInfo .momento small{color:#9db8a6;display:block}
 
 /* Mapa: mundos y especies con camino serpenteante */
 .mundo{margin:14px 0}
@@ -66,11 +78,17 @@ button.nodo.hecho{background:#1b5e20;color:#fff;border-color:#4caf50}
 button.nodo.actual{background:#ffd600;color:#000;border-color:#fff;width:56px;height:56px;font-size:20px;box-shadow:0 0 14px #ffd600}
 button.nodo:disabled{cursor:default}
 
-/* Terrario: código libre */
+/* Terrario: código libre, ejemplos y reto */
 #selDataset{background:#0a2013;color:#ffd600;border:2px solid #ffd600;border-radius:10px;padding:8px;font-weight:bold;width:96%;margin:8px 0}
+#ejemplosTerrario{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:0 0 8px}
+#ejemplosTerrario button{font-size:12px;padding:6px 9px;border-color:#4a6b54;color:#b7e4c7}
 #codigoTerrario{width:96%;background:#000;color:#7CFC00;font-size:15px;border:2px solid #ffd600;border-radius:10px;padding:10px;font-family:monospace;text-align:left}
 #salidaTerrario{background:#000;color:#00e5ff;text-align:left;margin:8px 0;padding:10px;border-radius:10px;min-height:44px;white-space:pre-wrap;font-size:14px;overflow-x:auto}
 #salidaTerrario:empty{display:none}
+#retoTerrario{background:rgba(0,0,0,.35);border:2px dashed #ffd600;border-radius:12px;padding:10px;margin:10px 0;text-align:left;line-height:1.6}
+#retoTerrario:empty{display:none}
+#retoTerrario b{color:#ffd600}
+#retoTerrario button{margin-top:6px}
 
 /* Presa y Jungla */
 #presaInfo,#junglaInfo{color:#eee;line-height:1.6;margin:10px 0}
