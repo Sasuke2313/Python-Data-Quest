@@ -1,6 +1,6 @@
 // PYTHON DATA QUEST - 50 niveles, 5 mundos
 // El Nido, pandas, La Madriguera, El Banyán, El Mekong
-// Construidos: 1-25. Terrario, Presa del día, La Jungla, tienda
+// Construidos: 1-25. Terrario, Presa, Jungla, tienda, Tu historia
 const $=id=>document.getElementById(id);
 const E=(mision,tokens,espera,solo)=>({mision,tokens,espera,solo:!!solo});
 const IMP=['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎'];
@@ -166,6 +166,34 @@ E('Sin huecos, cuántas quedan',['import','pandas','as','pd','⏎','df','=','pd'
 E('Limpio completo: suma ventas',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'sucio.csv'",')','⏎','print','(','df','.','dropna','(',')','.','drop_duplicates','(',')','[',"'ventas'",']','.','sum','(',')',')'],'550.0'),
 E('SOLO: limpia y suma ventas',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'sucio.csv'",')','⏎','print','(','df','.','dropna','(',')','.','drop_duplicates','(',')','[',"'ventas'",']','.','sum','(',')',')'],'550.0',true)]}
 ];
+// Explicaciones de chamba: una línea por ejercicio, qué te pediría un jefe.
+const EXPL=[
+['print muestra resultados en pantalla, es tu forma de ver qué hizo el código.','Las comillas dicen: esto es texto, no un número ni una orden.','Sin comillas es número y Python puede operar con él.','Otro número, misma idea: lo que no lleva comillas se calcula.','Texto guardado tal cual, así se escriben nombres y etiquetas.','Python calcula antes de imprimir, como una calculadora.','Sin ayuda: texto entre comillas dentro del print.'],
+['Una variable es una caja con nombre: guardas un dato y lo reutilizas.','En chamba guardarías ventas, precios, totales, con nombre claro.','Así se calcula un ingreso: precio por cantidad, sin calculadora.','Las variables también guardan texto, como un país o un cliente.','Utilidad es ventas menos gastos: esto ya es tu primera cuenta de negocio.','Puedes reasignar: la caja guarda el último valor que le metas.','Sin ayuda: guarda, luego imprime la caja.'],
+['Una lista guarda muchos datos en orden, como una columna de Excel.','Python cuenta desde 0: el primer elemento es el [0].','El [1] es el segundo. Este detalle tumba a medio mundo en entrevistas.','len cuenta elementos: ¿cuántos registros traigo?','sum suma la lista entera sin que sumes a mano.','Las listas también guardan texto: países, clientes, productos.','Sin ayuda: corchetes, comas, y a imprimir.'],
+['if decide: si se cumple la condición, hace algo. Así se ponen alertas.','Comparar contra un umbral es lo que hace un reporte diario.','Ojo: == compara, = guarda. Confundirlos es error clásico.','Mezclas lista con condición: revisar el primer dato contra una meta.','>= es mayor o igual: la meta se cumple también empatando.','Detectar ventas bajas a tiempo es literalmente una chamba.','Sin ayuda: condición, dos puntos, sangría.'],
+['for repite una orden por cada elemento: adiós copiar y pegar.','range(3) cuenta 0, 1, 2. Sirve pa repetir algo n veces.','Recorrer nombres es lo mismo que recorrer ventas.','Dentro del ciclo puedes operar cada elemento, como subir precios 100%.','range(1,4) empieza en 1 y se detiene antes del 4.','Tres ventas, tres vueltas, cero esfuerzo extra.','Sin ayuda: for, variable, in, lista, dos puntos.'],
+['pandas es la herramienta de tablas en Python. Se importa como pd, siempre.','read_csv abre el archivo que te mandó tu jefe. len dice cuántas filas trae.','Antes de trabajar, revisa qué columnas trae el archivo. Nunca asumas.','Sumar una columna entera: esto en Excel es una fórmula, aquí es una línea.','Sin ayuda: importar, leer, contar filas. El ritual de cada mañana.'],
+['head te enseña las primeras filas pa ver si el archivo viene bien.','tail es el final del archivo, ahí se esconden los totales raros.','shape es filas por columnas: el tamaño real de tu base.','max encuentra la venta más alta sin ordenar nada.','Sin ayuda: shape, con paréntesis.'],
+['dtype dice qué tipo de dato es la columna. Si ventas sale object, viene sucia.','object es texto. Los nombres de país siempre son object.','isna marca huecos. Contarlos es el primer paso de limpiar.','mean es el promedio de la columna, directo.','Sin ayuda: columna, punto, mean.'],
+['Filtrar es quedarte solo con las filas que cumplen algo, como en Excel pero en código.','Filtras México y sumas: la pregunta más común de cualquier jefe.','iloc[0] agarra la primera fila del resultado.','Filtrar por monto: ventas grandes, clientes VIP, lo que te pidan.','Sin ayuda: filtro entre corchetes y luego sum.'],
+['& es Y: las dos condiciones al mismo tiempo. Cada una va entre paréntesis.','México y ventas altas: segmentar así es trabajo diario de analista.','| es O: México o Perú, cualquiera de los dos entra.','Entre 100 y 200 se escribe con dos condiciones unidas por &.','Sin ayuda: paréntesis, &, paréntesis.'],
+['groupby junta las filas por país y suma cada montón. Esto es LA herramienta.','size cuenta cuántas filas hay por grupo: registros por país.','Promedio por grupo: ¿qué país vende mejor en promedio?','El máximo por grupo: la mejor venta de cada país.','Sin ayuda: groupby, columna, sum.'],
+['sort_values ordena la tabla. La primera fila es la venta menor.','ascending=False ordena al revés: arriba queda el mayor, como un top.','También ordena texto, alfabéticamente.','La última fila ordenada es el máximo, otra forma de llegar.','Sin ayuda: sort_values con ascending=False.'],
+['Los archivos reales traen huecos. Primero se cuentan, luego se decide.','dropna quita filas incompletas. Úsalo cuando el hueco no se puede inventar.','fillna rellena el hueco, aquí con 0: como decir no vendió nada.','Rellenar con 200 es suponer un valor típico. La decisión es tuya, no del código.','Sin ayuda: dropna y len pa contar las que quedan.'],
+['Crear columnas es calcular: doble, impuesto, margen, lo que pida el reporte.','Sumar 10 a toda la columna de una vez, sin ciclo.','Dividir entre 2 toda la columna: porcentajes y mitades así se hacen.','Contar columnas confirma que tu columna nueva sí se creó.','Sin ayuda: df[corchete] igual a la operación.'],
+['value_counts cuenta cuántas veces sale cada valor: el resumen más pedido.','nunique dice cuántos valores distintos hay: ¿cuántos países traigo?','La mediana resiste valores extremos mejor que el promedio.','agg aplica una función de resumen por nombre, útil con varias a la vez.','Sin ayuda: value_counts y el valor entre corchetes.'],
+['merge une dos tablas por una columna común, como el BUSCARV pero bien.','Ya unidas, cada venta trae su capital. Así se enriquecen datos.','La unión suma columnas: ventas más capital.','Contar distintos después de unir confirma que no se duplicó nada raro.','Sin ayuda: merge con on igual a la columna común.'],
+['pivot_table es la tabla dinámica de Excel, en código y reproducible.','El mismo pivote con promedio en vez de suma.','Una fila por país: el resumen que va en la presentación.','Leer un valor del pivote es corchete y corchete.','Sin ayuda: index, values, aggfunc.'],
+['Las fechas llegan como texto. to_datetime las convierte pa poder operarlas.','Ya convertida, .dt.month saca el mes de cada fecha.','Y .dt.year saca el año. Así se agrupa por periodo.','Ventas por mes: la gráfica que todo jefe pide cada cierre.','Sin ayuda: convertir primero, luego .dt.month.'],
+['.str.upper pasa texto a mayúsculas: limpiar nombres inconsistentes.','contains busca texto dentro de texto: ¿cuántos traen ex?','len sobre texto cuenta letras, útil pa detectar claves mal capturadas.','lower a minúsculas: homogeneizar antes de agrupar.','Sin ayuda: .str.upper y iloc.'],
+['apply aplica una función a cada valor. lambda es una función chiquita al vuelo.','apply(len) mide cada texto sin escribir ciclo.','map hace lo mismo sobre una columna: transformar valor por valor.','Cuando la operación no es simple, lambda la resuelve.','Sin ayuda: apply, lambda, x, dos puntos.'],
+['duplicated marca repetidos. En bases reales siempre hay.','drop_duplicates con subset deja un renglón por país.','Filas idénticas completas: el duplicado más descarado.','Quitar duplicados antes de sumar evita contar doble.','Sin ayuda: duplicated y sum pa contarlos.'],
+['astype convierte tipos: ventas a decimal pa operar sin sorpresas.','A texto cuando el número es clave o código, no cantidad.','Convertir a entero antes de sumar deja el resultado limpio.','Confirmar el tipo después de convertir es hábito de gente cuidadosa.','Sin ayuda: astype(float) y dtype.'],
+['rolling es ventana móvil: promedio de los últimos 2, como en series de tiempo.','Suma móvil: tendencia sin ruido de un solo día.','cumsum es acumulado: cuánto llevamos en el año, renglón por renglón.','pct_change es crecimiento porcentual, el pan del economista.','Sin ayuda: cumsum y la última fila.'],
+['to_csv guarda tu tabla limpia. index=False pa no guardar numeritos de más.','Guardar y volver a leer confirma que el archivo quedó bien.','Las columnas guardadas son las que recibirá quien siga.','La suma después de guardar debe coincidir: control de calidad.','Sin ayuda: to_csv, read_csv, len.'],
+['Proyecto final: un dataset sucio como los de verdad. Primero, su tamaño.','Contar huecos antes de tocar nada.','Quitar huecos y ver cuántas filas sobreviven.','Limpiar completo y sumar: esto es una prueba técnica de contratación.','Sin ayuda: dropna, drop_duplicates, sum. Ya eres de los que saben.']
+];
 const MUNDOS=[
 {nombre:'🥚 Mundo 1 · El Nido',secciones:[{nombre:'Python base',desde:0,hasta:4}]},
 {nombre:'🐼 Mundo 2 · pandas',secciones:[
@@ -263,10 +291,13 @@ function sonidoPoder(){[523,659,784,1046].forEach((f,i)=>tono(f,.08,'square',i*.
 let progreso=JSON.parse(localStorage.getItem('pdq_progreso')||'{}');
 function aplicarDefaults(){
 progreso=Object.assign({hechos:[],nivel:0,ejercicio:0,tema:'clasico',fondo:'cuadricula',tokens:0,compradosTema:['clasico'],compradosFondo:['cuadricula'],pagados:[],datasets:[],presaCapturada:''},progreso);
+// Contadores de Tu historia: arrancan hoy, lo anterior no se puede inventar.
+progreso.stats=Object.assign({tipeados:0,presasIntentadas:0,presasCapturadas:0,tokensGanados:0,desde:new Date().toISOString().slice(0,10),mundos:{},retosHechos:[]},progreso.stats||{});
 if(!progreso.compradosTema.includes(progreso.tema))progreso.compradosTema.push(progreso.tema);
 if(!progreso.compradosFondo.includes(progreso.fondo))progreso.compradosFondo.push(progreso.fondo);
 }
 aplicarDefaults();
+function ganarTokens(n){progreso.tokens+=n;progreso.stats.tokensGanados+=n;}
 const firebaseConfig={apiKey:"AIzaSyDLoXuNOGleHk6xwMpGMAkzBIL3H6qS6oc",authDomain:"sql-journey-7b207.firebaseapp.com",projectId:"sql-journey-7b207",storageBucket:"sql-journey-7b207.firebasestorage.app",messagingSenderId:"871790996919",appId:"1:871790996919:web:97392da49ca11b9e60cc32"};
 let auth=null,db=null,usuario=null;
 try{
@@ -288,8 +319,6 @@ function guardar(){
 localStorage.setItem('pdq_progreso',JSON.stringify(progreso));
 if(usuario&&db)db.collection('progreso').doc(usuario.uid).set({pythonDataQuest:progreso},{merge:true}).catch(()=>{});
 }
-// Si ya vas en pandas, la bienvenida espera pandas también.
-// Si vas en El Nido, entras rápido y pandas se precarga de fondo.
 const necesitaPandas=()=>progreso.nivel>=5||progreso.hechos.length>=5;
 let pyodide=null;
 const pyodideListo=loadPyodide(necesitaPandas()?{packages:['pandas']}:{}).then(async p=>{
@@ -335,6 +364,11 @@ let poderes=[],pasos=0,pandaEnPaso=-1,derivadaEnPaso=-1;
 let escudoActivo=false,escudoPendiente=false,lentoHasta=0;
 let empezado=false,mensajePendiente='',presa=null,rondaConError=false;
 let historiaYaMostrada=-1;
+// Vidas por mundo: Nido 3, pandas 5, Madriguera y Banyán 4, Mekong 5.
+function vidasDelMundo(){
+const n=progreso.nivel;
+return n<5?3:n<25?5:n<45?4:5;
+}
 function quizaHistoria(){
 if(presa||!empezado||progreso.ejercicio!==0)return;
 const h=HISTORIAS[progreso.nivel];
@@ -374,13 +408,14 @@ if(progreso.ejercicio>=NIVELES[progreso.nivel].ejercicios.length)progreso.ejerci
 ejercicio=NIVELES[progreso.nivel].ejercicios[progreso.ejercicio];
 }
 serpiente=[{x:8,y:6},{x:7,y:6},{x:6,y:6}];dir=dirNueva={x:1,y:0};
-vidas=3;comidas=[];poderes=[];pasos=0;lentoHasta=0;rondaConError=false;
+vidas=vidasDelMundo();comidas=[];poderes=[];pasos=0;lentoHasta=0;rondaConError=false;
 escudoActivo=escudoPendiente;escudoPendiente=false;
 pandaEnPaso=15+Math.floor(Math.random()*45);
 const dado=1+Math.floor(Math.random()*20);
 derivadaEnPaso=dado>=10?15+Math.floor(Math.random()*45):-1;
 $('tituloNivel').textContent=presa?'🎯 Presa del día · ronda '+(presa.ronda+1)+'/5 · aciertos '+presa.aciertos:NIVELES[progreso.nivel].nombre+' ('+(progreso.ejercicio+1)+'/'+NIVELES[progreso.nivel].ejercicios.length+')';
 $('mision').textContent='🎯 '+ejercicio.mision;
+$('explicacion').textContent=presa?'':('💼 '+((EXPL[progreso.nivel]||[])[progreso.ejercicio]||''));
 $('salida').textContent=mensajePendiente;mensajePendiente='';
 if(ejercicio.solo){
 indice=ejercicio.tokens.length;pausado=true;
@@ -610,6 +645,7 @@ if(normalizar($('txtTipeo').value)!==normalizar(codigoArmado())){
 sonidoError();rondaConError=true;$('salida').textContent='❌ Casi. Compáralo con el código de arriba.';return;
 }
 sonidoAcierto();$('tipeo').style.display='none';
+progreso.stats.tipeados++;
 if(presa){terminarRonda(!rondaConError);return;}
 escudoPendiente=vidas>=1;
 let ganados=0;
@@ -617,13 +653,17 @@ const clave=progreso.nivel+'-'+progreso.ejercicio;
 if(!progreso.pagados.includes(clave)){progreso.pagados.push(clave);ganados=ejercicio.solo?2:1;}
 progreso.ejercicio++;
 if(progreso.ejercicio>=NIVELES[progreso.nivel].ejercicios.length){
-if(!progreso.hechos.includes(progreso.nivel)){progreso.hechos.push(progreso.nivel);ganados+=3;}
+if(!progreso.hechos.includes(progreso.nivel)){
+progreso.hechos.push(progreso.nivel);ganados+=3;
+// Fecha en que salió de cada mundo, pa Tu historia.
+const finMundo={4:'Saliste de El Nido 🥚',9:'Dejaste de ser mapache 🦝',16:'Te volviste panda gigante 🐼',24:'Terminaste pandas, eres reticulada 🐍'};
+if(finMundo[progreso.nivel])progreso.stats.mundos[finMundo[progreso.nivel]]=new Date().toISOString().slice(0,10);
+}
 progreso.nivel=Math.min(progreso.nivel+1,NIVELES.length-1);progreso.ejercicio=0;
 alert('¡Nivel pasado! 🐍'+(ganados?'\n🪙 +'+ganados+' tokens':'')+'\n'+especie());
-ganados=0;
 }
 if(ganados)mensajePendiente='🪙 +'+ganados+(ganados>1?' tokens':' token');
-progreso.tokens+=ganados;
+ganarTokens(ganados);
 pintarSaldo();pintarBienvenida();guardar();iniciarEjercicio();
 };
 function pintarPresa(){
@@ -639,6 +679,7 @@ niveles.forEach(n=>NIVELES[n].ejercicios.forEach(e=>{if(!e.solo)bolsa.push(e);})
 bolsa.sort(()=>Math.random()-.5);
 presa={ronda:0,aciertos:0,ejercicios:bolsa.slice(0,5)};
 ejercicio=presa.ejercicios[0];
+progreso.stats.presasIntentadas++;guardar();
 cerrarPanel('presa');iniciarEjercicio();
 };
 function terminarRonda(acierto){
@@ -653,20 +694,73 @@ const hoy=presaDeHoy(),aciertos=presa.aciertos,capturo=aciertos>=4;
 presa=null;
 if(capturo){
 progreso.presaCapturada=hoy.fecha;
+progreso.stats.presasCapturadas++;
 if(!progreso.datasets.includes(hoy.dataset.archivo))progreso.datasets.push(hoy.dataset.archivo);
-progreso.tokens+=10;
+ganarTokens(10);
 alert('🎯 ¡Capturaste '+hoy.dataset.archivo+'!\n🪙 +10 tokens\nYa vive en tu Terrario 🌿');
 }else alert('💨 Se te escapó por hoy.\nAciertos: '+aciertos+' de 5. Mañana hay otra presa.');
 pintarSaldo();pintarBienvenida();guardar();iniciarEjercicio();
 }
+// Terrario dinamizado: ejemplos que se insertan y reto por dataset.
+function datosDeArchivo(archivo){
+if(archivo==='ventas.csv')return {nombre:'pais',numero:'ventas',filas:[['Mexico',100],['Peru',200],['Mexico',300],['Chile',150]]};
+const d=DATASETS.find(x=>x.archivo===archivo);
+if(!d)return null;
+const csv=csvDataset(d,12345).trim().split('\n').slice(1);
+return {nombre:d.nombre,numero:d.numero,filas:csv.map(l=>{const p=l.split(',');return [p[0],+p[1]];})};
+}
+function retoActual(){
+const archivo=$('selDataset').value,info=datosDeArchivo(archivo);
+if(!info)return null;
+const tipo=new Date().getDate()%3;
+const nums=info.filas.map(f=>f[1]);
+if(tipo===0)return {clave:archivo+'-max',pregunta:'¿Cuál es el '+info.numero+' más alto de '+archivo+'?',respuesta:String(Math.max(...nums))};
+if(tipo===1)return {clave:archivo+'-min',pregunta:'¿Cuál es el '+info.numero+' más bajo de '+archivo+'?',respuesta:String(Math.min(...nums))};
+const prom=nums.reduce((a,b)=>a+b,0)/nums.length;
+return {clave:archivo+'-prom',pregunta:'¿Cuál es el promedio de '+info.numero+' en '+archivo+'?',respuesta:String(Math.round(prom*100)/100)};
+}
 function pintarTerrario(){
-const sel=$('selDataset');sel.innerHTML='';
+const sel=$('selDataset'),previo=sel.value;sel.innerHTML='';
 ['ventas.csv',...progreso.datasets].forEach(a=>{
 const o=document.createElement('option');o.value=a;o.textContent=a;sel.appendChild(o);
 });
+if(previo&&[...sel.options].some(o=>o.value===previo))sel.value=previo;
+const cont=$('ejemplosTerrario');cont.innerHTML='';
+const ejemplos=[
+['👀 Ver primeras filas',"print(df.head())"],
+['🧾 ¿Qué columnas trae?',"print(list(df.columns))"],
+['📊 Resumen rápido',"print(df.describe())"],
+['🏆 El valor más alto',"print(df.iloc[:, 1].max())"],
+['🧮 Agrupar y sumar',"print(df.groupby(df.columns[0])[df.columns[1]].sum())"]
+];
+ejemplos.forEach(([etiqueta,linea])=>{
+const b=document.createElement('button');b.textContent=etiqueta;
+b.onclick=()=>{
+const base="import pandas as pd\ndf = pd.read_csv('"+sel.value+"')\n";
+$('codigoTerrario').value=base+linea;
+};
+cont.appendChild(b);
+});
+pintarReto();
+}
+function pintarReto(){
+const reto=retoActual(),cont=$('retoTerrario');
+if(!reto){cont.innerHTML='';return;}
+const hecho=progreso.stats.retosHechos.includes(reto.clave);
+cont.innerHTML='<b>🎯 Reto del terrario</b><br>'+reto.pregunta+'<br>'+(hecho?'✅ Ya lo resolviste. Mañana hay otro.':'Escribe tu código, ejecútalo, y si la salida trae la respuesta paga 🪙 3.')+(hecho?'':'<br><button id="btnRevisarReto">REVISAR RETO</button>');
+if(!hecho)$('btnRevisarReto').onclick=()=>{
+const salida=$('salidaTerrario').textContent;
+if(salida.split(/\s+/).includes(reto.respuesta)){
+progreso.stats.retosHechos.push(reto.clave);
+ganarTokens(3);sonidoPoder();pintarSaldo();guardar();pintarReto();
+alert('🎯 ¡Reto resuelto! La respuesta era '+reto.respuesta+'\n🪙 +3 tokens');
+}else{sonidoError();alert('Todavía no. La salida no trae la respuesta, sigue jugando con el dataset.');}
+};
 }
 $('selDataset').onchange=()=>{
 $('codigoTerrario').value="import pandas as pd\ndf = pd.read_csv('"+$('selDataset').value+"')\nprint(df)";
+$('salidaTerrario').textContent='';
+pintarReto();
 };
 $('btnEjecutarTerrario').onclick=async()=>{
 const salida=$('salidaTerrario');salida.textContent='🐍 Ejecutando...';
@@ -679,6 +773,28 @@ try{tabla=await pyodide.runPythonAsync("'df' in globals() and df.to_string() or 
 salida.textContent=(texto||'(no imprimió nada)')+(tabla?'\n'+tabla:'');
 }catch(err){salida.textContent='❌ '+err.message.split('\n').slice(-3).join('\n');}
 };
+// Tu historia: números reales y línea de tiempo, sin diploma.
+function pintarMiHistoria(){
+const s=progreso.stats;
+const dato=(etiqueta,valor)=>'<div class="dato"><span>'+etiqueta+'</span><b>'+valor+'</b></div>';
+let html=dato('🐍 Especie',especie().replace('Eres una ',''))
++dato('🎯 Niveles pasados',progreso.hechos.length+' de 50')
++dato('✍️ Ejercicios tipeados de memoria',s.tipeados)
++dato('🎯 Presas capturadas',s.presasCapturadas+' de '+s.presasIntentadas+' intentadas')
++dato('🌿 Datasets en tu Terrario',progreso.datasets.length)
++dato('🪙 Tokens ganados en total',s.tokensGanados)
++dato('📅 Jugando desde',s.desde);
+html+='<h3>🛤️ Tu camino</h3>';
+html+='<div class="momento">Saliste del huevo en El Nido 🥚<small>'+s.desde+'</small></div>';
+Object.keys(s.mundos).forEach(m=>{
+html+='<div class="momento">'+m+'<small>'+s.mundos[m]+'</small></div>';
+});
+progreso.datasets.forEach(a=>{
+html+='<div class="momento">Capturaste '+a+' 🎯</div>';
+});
+if(!progreso.hechos.length)html+='<p class="nota">Apenas empieza tu historia. Pasa el nivel 1 y esto se llena solo.</p>';
+$('miHistoriaInfo').innerHTML=html;
+}
 function pintarJungla(){
 const abierta=progreso.hechos.includes(9);
 $('junglaInfo').innerHTML=abierta?'🌴 Ya puedes entrar a La Jungla.<br>La cacería contra la máquina llega en la siguiente ronda, pitón de la India.':'🔒 La Jungla está cerrada.<br>Termina el nivel 10, Filtrar doble, pa entrar a cazar contra la máquina.<br>Te faltan '+(10-progreso.hechos.filter(n=>n<10).length)+' niveles.';
@@ -749,6 +865,7 @@ lista('tiendaFondos',FONDOS,progreso.compradosFondo,progreso.fondo,k=>progreso.f
 let pausadoPorPanel=false;
 function abrirPanel(id){
 if(id==='mapa')pintarMapa();
+if(id==='miHistoria')pintarMiHistoria();
 if(id==='tienda')pintarTienda();
 if(id==='terrario')pintarTerrario();
 if(id==='presa')pintarPresa();
@@ -762,6 +879,7 @@ if(pausadoPorPanel&&!ejercicio.solo&&$('tipeo').style.display!=='flex'){pausado=
 pausadoPorPanel=false;
 }
 $('btnMapa').onclick=()=>abrirPanel('mapa');
+$('btnMiHistoria').onclick=()=>abrirPanel('miHistoria');
 $('btnTerrario').onclick=()=>abrirPanel('terrario');
 $('btnPresa').onclick=()=>abrirPanel('presa');
 $('btnJungla').onclick=()=>abrirPanel('jungla');
