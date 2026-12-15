@@ -1,4 +1,5 @@
 // PYTHON DATA QUEST - 5 niveles engordados: guiado, mezclado y solo
+// + potenciadores: panda, estrella, escudo + Python precargado
 const $=id=>document.getElementById(id);
 const E=(mision,tokens,espera,solo)=>({mision,tokens,espera,solo:!!solo});
 const NIVELES=[
@@ -68,11 +69,8 @@ papel:{nombre:'📄 Papel',base:'#fdf6e3',linea:'rgba(0,100,200,.25)'},
 estrellas:{nombre:'✨ Estrellas',base:'#0b0033',linea:'rgba(255,255,255,.8)'},
 cancha:{nombre:'⚽ Cancha',base:'#2e7d32',linea:'rgba(255,255,255,.5)'}
 };
-// Devuelve tema elegido
 function tema(){return TEMAS[progreso.tema]||TEMAS.clasico;}
-// Devuelve fondo elegido
 function fondo(){return FONDOS[progreso.fondo]||FONDOS.cuadricula;}
-// Llena selectores tema fondo
 function llenarSelectores(){
 const st=$('selTema'),sf=$('selFondo');st.innerHTML='';sf.innerHTML='';
 Object.keys(TEMAS).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=TEMAS[k].nombre;st.appendChild(o);});
@@ -83,7 +81,6 @@ sf.onchange=()=>{progreso.fondo=sf.value;guardar();dibujar();};
 }
 
 let audioCtx=null;
-// Reproduce un tono
 function tono(freq,dur,tipo,cuando){
 try{
 if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
@@ -95,12 +92,10 @@ o.connect(g);g.connect(audioCtx.destination);
 o.start(audioCtx.currentTime+(cuando||0));o.stop(audioCtx.currentTime+(cuando||0)+dur);
 }catch(e){}
 }
-// Sonido al comer
 function sonidoComer(){tono(880,.05);}
-// Sonido de error
 function sonidoError(){tono(160,.12,'sawtooth');}
-// Sonido de acierto
 function sonidoAcierto(){[659,880].forEach((f,i)=>tono(f,.07,'square',i*.06));}
+function sonidoPoder(){[523,659,784,1046].forEach((f,i)=>tono(f,.08,'square',i*.07));}
 
 let progreso=JSON.parse(localStorage.getItem('pdq_progreso')||'{"hechos":[],"nivel":0,"ejercicio":0,"tema":"clasico","fondo":"cuadricula"}');
 const firebaseConfig={apiKey:"AIzaSyDLoXuNOGleHk6xwMpGMAkzBIL3H6qS6oc",authDomain:"sql-journey-7b207.firebaseapp.com",projectId:"sql-journey-7b207",storageBucket:"sql-journey-7b207.firebasestorage.app",messagingSenderId:"871790996919",appId:"1:871790996919:web:97392da49ca11b9e60cc32"};
@@ -118,27 +113,46 @@ if(!auth)return alert('Espera 2 seg...');
 if(usuario){if(confirm('¿Cerrar sesión?'))auth.signOut();return;}
 auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>alert(e.message));
 };
-// Guarda progreso local nube
 function guardar(){
 localStorage.setItem('pdq_progreso',JSON.stringify(progreso));
 if(usuario&&db)db.collection('progreso').doc(usuario.uid).set({pythonDataQuest:progreso},{merge:true}).catch(()=>{});
 }
 
+// Python se descarga desde que abres el juego, en segundo plano
+let pyodide=null;
+const pyodideListo=loadPyodide().then(p=>{
+pyodide=p;
+const e=$('estadoPython');e.textContent='🐍 Python listo';e.classList.add('listo');
+setTimeout(()=>e.style.display='none',3000);
+}).catch(()=>{$('estadoPython').textContent='🐍 Python no cargó';});
+
 const cv=$('juego'),ctx=cv.getContext('2d'),COLS=16,FILAS=12,CELDA=40;
 let serpiente,dir,dirNueva,comidas,indice,vidas,timer,ejercicio,pausado=false;
-// Busca celda sin ocupar
+// Potenciadores
+let poderes=[],pasos=0,pandaEnPaso=-1,estrellaEnPaso=-1;
+let escudoActivo=false,escudoPendiente=false,lentoHasta=0;
 function celdaLibre(){
 const prohibidas=new Set();
 for(let i=0;i<=4;i++)prohibidas.add((serpiente[0].x+dir.x*i)+','+(serpiente[0].y+dir.y*i));
 while(true){const c={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*FILAS)};
-if(!serpiente.some(s=>s.x===c.x&&s.y===c.y)&&!comidas.some(s=>s.x===c.x&&s.y===c.y)&&!prohibidas.has(c.x+','+c.y))return c;}
+if(!serpiente.some(s=>s.x===c.x&&s.y===c.y)&&!comidas.some(s=>s.x===c.x&&s.y===c.y)&&!poderes.some(s=>s.x===c.x&&s.y===c.y)&&!prohibidas.has(c.x+','+c.y))return c;}
 }
-// Prepara ejercicio actual
+function reiniciarTimer(){
+clearInterval(timer);
+timer=setInterval(mover,Date.now()<lentoHasta?440:220);
+}
 function iniciarEjercicio(){
 if(progreso.ejercicio>=NIVELES[progreso.nivel].ejercicios.length)progreso.ejercicio=0;
 ejercicio=NIVELES[progreso.nivel].ejercicios[progreso.ejercicio];
 serpiente=[{x:8,y:6},{x:7,y:6},{x:6,y:6}];dir=dirNueva={x:1,y:0};
-vidas=3;comidas=[];
+vidas=3;comidas=[];poderes=[];pasos=0;lentoHasta=0;
+// El escudo ganado en el ejercicio anterior entra guardado a este
+escudoActivo=escudoPendiente;escudoPendiente=false;
+// Panda: una vez por ejercicio, en un momento al azar
+pandaEnPaso=15+Math.floor(Math.random()*45);
+// Estrella: dado de 20, sale si cae del 10 al 20
+const dado=1+Math.floor(Math.random()*20);
+estrellaEnPaso=dado>=10?15+Math.floor(Math.random()*45):-1;
 $('tituloNivel').textContent=NIVELES[progreso.nivel].nombre+' ('+(progreso.ejercicio+1)+'/'+NIVELES[progreso.nivel].ejercicios.length+')';
 $('mision').textContent='🎯 '+ejercicio.mision;
 $('salida').textContent='';
@@ -147,6 +161,7 @@ indice=ejercicio.tokens.length;pausado=true;
 $('tipeo').style.display='flex';$('txtTipeo').value='';$('txtTipeo').focus();
 $('cajaCodigo').textContent='# sin ayuda, tiéalo de cero';
 $('vidas').textContent='✍️';$('siguiente').textContent='Solo tipeo';
+$('escudo').textContent=escudoActivo?'🛡️':'';
 }else{
 indice=0;pausado=false;$('tipeo').style.display='none';
 ejercicio.tokens.forEach((t,i)=>{const c=celdaLibre();comidas.push({x:c.x,y:c.y,token:t,orden:i});});
@@ -154,44 +169,63 @@ pintarCaja();
 }
 $('btnPausa').textContent=pausado?'▶':'⏸';
 pintarNiveles();
-clearInterval(timer);timer=setInterval(mover,220);dibujar();
+reiniciarTimer();dibujar();
 }
-// Junta pedazos comidos
 function codigoArmado(){
 return ejercicio.tokens.slice(0,indice)
 .map(t=>t==='⏎'?'\n':t==='⇥'?'    ':t).join(' ')
 .replace(/ ([(),:\[\]])/g,'$1').replace(/([(]) /g,'$1').replace(/\n /g,'\n');
 }
-// Actualiza caja y HUD
 function pintarCaja(){
 const caja=$('cajaCodigo');
 caja.textContent=(codigoArmado()||'# tu código se arma aquí').replace(/\n/g,' ⏎ ');
 caja.scrollLeft=caja.scrollWidth;
 $('vidas').textContent='❤️'.repeat(vidas);
+$('escudo').textContent=escudoActivo?'🛡️ escudo':'';
 $('siguiente').textContent=indice<ejercicio.tokens.length?'Siguiente: '+ejercicio.tokens[indice]:'¡Completo! Ejecutando...';
 }
-// Mueve serpiente un paso
+// Quita una vida, o gasta el escudo si lo traes. Devuelve true si se acabó.
+function perderVida(){
+if(escudoActivo){escudoActivo=false;sonidoPoder();
+$('salida').textContent='🛡️ ¡El escudo te salvó!';pintarCaja();return false;}
+vidas--;sonidoError();pintarCaja();
+return vidas<=0;
+}
 function mover(){
 if(pausado)return;
-dir=dirNueva;
+dir=dirNueva;pasos++;
+// Aparecen los potenciadores en su momento
+if(pasos===pandaEnPaso){const c=celdaLibre();poderes.push({x:c.x,y:c.y,tipo:'panda',expira:Date.now()+8000});}
+if(pasos===estrellaEnPaso){const c=celdaLibre();poderes.push({x:c.x,y:c.y,tipo:'estrella',expira:Date.now()+8000});}
+poderes=poderes.filter(p=>Date.now()<p.expira);
+if(lentoHasta&&Date.now()>=lentoHasta){lentoHasta=0;reiniciarTimer();}
 const cabeza={x:serpiente[0].x+dir.x,y:serpiente[0].y+dir.y};
 if(cabeza.x<0||cabeza.y<0||cabeza.x>=COLS||cabeza.y>=FILAS||serpiente.some(s=>s.x===cabeza.x&&s.y===cabeza.y)){
-vidas--;sonidoError();pintarCaja();
-if(vidas<=0){alert('Te estrellaste. Otra vez.');iniciarEjercicio();return;}
+if(perderVida()){alert('Te estrellaste. Otra vez.');iniciarEjercicio();return;}
 serpiente=[{x:8,y:6},{x:7,y:6},{x:6,y:6}];dir=dirNueva={x:1,y:0};dibujar();return;
 }
 serpiente.unshift(cabeza);
+let crecio=false;
+// ¿Comió un potenciador?
+const ip=poderes.findIndex(p=>p.x===cabeza.x&&p.y===cabeza.y);
+if(ip>=0){
+const p=poderes.splice(ip,1)[0];sonidoPoder();crecio=true;
+if(p.tipo==='panda'){vidas++;$('salida').textContent='🐼 ¡Panda! +1 vida';}
+if(p.tipo==='estrella'){lentoHasta=Date.now()+10000;reiniciarTimer();
+$('salida').textContent='⭐ ¡Estrella! Tiempo lento 10 seg';}
+pintarCaja();
+}
 const i=comidas.findIndex(c=>c.x===cabeza.x&&c.y===cabeza.y);
 if(i>=0){
-if(comidas[i].orden===indice){indice++;comidas.splice(i,1);sonidoComer();
+if(comidas[i].orden===indice){indice++;comidas.splice(i,1);sonidoComer();crecio=true;
 if(indice>=ejercicio.tokens.length)setTimeout(ejecutar,350);}
-else{vidas--;sonidoError();const c=celdaLibre();comidas[i].x=c.x;comidas[i].y=c.y;
-if(vidas<=0){alert('Ese pedazo no iba. Otra vez.');iniciarEjercicio();return;}}
+else{const c=celdaLibre();comidas[i].x=c.x;comidas[i].y=c.y;
+if(perderVida()){alert('Ese pedazo no iba. Otra vez.');iniciarEjercicio();return;}}
 pintarCaja();
-}else serpiente.pop();
+}
+if(!crecio)serpiente.pop();
 dibujar();
 }
-// Dibuja fondo del tablero
 function dibujarFondo(){
 const f=fondo();
 ctx.fillStyle=f.base;ctx.fillRect(0,0,cv.width,cv.height);
@@ -211,7 +245,6 @@ ctx.beginPath();ctx.arc(cv.width/2,cv.height/2,70,0,7);ctx.stroke();
 ctx.beginPath();ctx.moveTo(cv.width/2,0);ctx.lineTo(cv.width/2,cv.height);ctx.stroke();
 }
 }
-// Dibuja serpiente y pedazos
 function dibujar(){
 dibujarFondo();
 ctx.font='bold 15px Arial';ctx.textAlign='center';
@@ -220,15 +253,22 @@ ctx.fillStyle=c.orden===indice?tema().siguiente:'#888';
 ctx.beginPath();ctx.roundRect(c.x*CELDA+2,c.y*CELDA+8,CELDA-4,24,8);ctx.fill();
 ctx.fillStyle='#000';ctx.fillText(c.token,c.x*CELDA+CELDA/2,c.y*CELDA+25);
 });
+// Potenciadores: parpadean cuando les quedan menos de 2 segundos
+ctx.font='26px Arial';
+poderes.forEach(p=>{
+if(p.expira-Date.now()<2000&&Math.floor(Date.now()/250)%2)return;
+ctx.fillText(p.tipo==='panda'?'🐼':'⭐',p.x*CELDA+CELDA/2,p.y*CELDA+30);
+});
 serpiente.forEach((s,i)=>{
 ctx.fillStyle=tema().colores[i%tema().colores.length];
 ctx.beginPath();ctx.roundRect(s.x*CELDA+3,s.y*CELDA+3,CELDA-6,CELDA-6,12);ctx.fill();
 if(i===0){ctx.fillStyle=tema().ojos;
 const ex=s.x*CELDA+CELDA/2+dir.x*8,ey=s.y*CELDA+CELDA/2+dir.y*8;
-[[-8,-8],[8,8]].forEach(o=>{ctx.beginPath();ctx.arc(ex+(dir.y?o[0]:0),ey+(dir.x?o[1]:0),4,0,7);ctx.fill();});}
+[[-8,-8],[8,8]].forEach(o=>{ctx.beginPath();ctx.arc(ex+(dir.y?o[0]:0),ey+(dir.x?o[1]:0),4,0,7);ctx.fill();});
+if(escudoActivo){ctx.strokeStyle='#4fc3f7';ctx.lineWidth=3;
+ctx.beginPath();ctx.arc(s.x*CELDA+20,s.y*CELDA+20,22,0,7);ctx.stroke();}}
 });
 }
-// Pausa o reanuda juego
 function alternarPausa(){
 pausado=!pausado;
 $('btnPausa').textContent=pausado?'▶':'⏸';
@@ -238,7 +278,6 @@ ctx.fillText('PAUSA',cv.width/2,cv.height/2);}
 }
 $('btnPausa').onclick=alternarPausa;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!pausado)alternarPausa();});
-// Cambia dirección serpiente
 function girar(x,y){if(dir.x!==-x||dir.y!==-y)dirNueva={x,y};}
 document.addEventListener('keydown',e=>{
 if(e.target.tagName==='TEXTAREA'){
@@ -265,13 +304,10 @@ toque=e.touches[0];
 document.querySelectorAll('#controles button').forEach(b=>b.onclick=()=>{
 ({up:()=>girar(0,-1),down:()=>girar(0,1),left:()=>girar(-1,0),right:()=>girar(1,0)})[b.dataset.dir]();
 });
-let pyodide=null;
-// Corre código en Python
 async function ejecutar(){
 if(ejercicio.solo){$('salida').textContent='Este es solo tipeo, pica REVISAR.';return;}
 if(indice<ejercicio.tokens.length){$('salida').textContent='Te faltan pedazos. Sigue comiendo.';return;}
-$('salida').textContent='Cargando Python...';
-if(!pyodide)pyodide=await loadPyodide();
+if(!pyodide){$('salida').textContent='Cargando Python...';await pyodideListo;}
 let salida='';pyodide.setStdout({batched:s=>salida+=s+'\n'});
 try{
 await pyodide.runPythonAsync(codigoArmado());
@@ -285,13 +321,14 @@ $('txtTipeo').value='';$('txtTipeo').focus();
 }else{sonidoError();$('salida').textContent+='\n❌ Se esperaba: '+ejercicio.espera;}
 }catch(err){sonidoError();$('salida').textContent='❌ '+err.message.split('\n').slice(-2).join('\n');}
 }
-// Quita espacios para comparar
 function normalizar(s){return s.replace(/\s+/g,' ').replace(/ ([(),:\[\]])/g,'$1').trim();}
 $('btnRevisar').onclick=()=>{
 if(normalizar($('txtTipeo').value)!==normalizar(codigoArmado())){
 sonidoError();$('salida').textContent='❌ Casi. Compáralo con la caja de abajo.';return;
 }
 sonidoAcierto();
+// Si terminaste con al menos una vida, el siguiente ejercicio trae escudo
+escudoPendiente=vidas>=1;
 progreso.ejercicio++;
 if(progreso.ejercicio>=NIVELES[progreso.nivel].ejercicios.length){
 if(!progreso.hechos.includes(progreso.nivel))progreso.hechos.push(progreso.nivel);
@@ -300,7 +337,6 @@ alert('¡Nivel pasado! 🐍');
 }
 guardar();iniciarEjercicio();
 };
-// Dibuja botones de niveles
 function pintarNiveles(){
 $('niveles').innerHTML='';
 NIVELES.forEach((n,i)=>{
