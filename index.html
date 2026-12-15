@@ -29,6 +29,7 @@
 <main>
 <h2 id="tituloNivel"></h2>
 <p id="mision"></p>
+<p id="explicacion"></p>
 <div id="hud"><span id="vidas"></span><span id="escudo"></span><span id="siguiente"></span></div>
 <canvas id="juego" width="640" height="480"></canvas>
 <div id="controles">
@@ -81,7 +82,16 @@
 <div class="caja">
 <button class="cerrar" data-cierra="mapa">✕</button>
 <h2>🗺️ Mapa</h2>
+<button id="btnMiHistoria">📜 TU HISTORIA</button>
 <div id="mundos"></div>
+</div>
+</div>
+
+<div id="miHistoria">
+<div class="caja">
+<button class="cerrar" data-cierra="miHistoria">✕</button>
+<h2>📜 Tu historia</h2>
+<div id="miHistoriaInfo"></div>
 </div>
 </div>
 
@@ -91,12 +101,14 @@
 <h2>🌿 Terrario</h2>
 <p class="nota">Tu espacio libre. Escribe el código que quieras, sin misión ni castigo.</p>
 <select id="selDataset"></select>
+<div id="ejemplosTerrario"></div>
 <textarea id="codigoTerrario" rows="6">import pandas as pd
 df = pd.read_csv('ventas.csv')
 print(df)</textarea>
 <br>
 <button id="btnEjecutarTerrario">▶ EJECUTAR</button>
 <pre id="salidaTerrario"></pre>
+<div id="retoTerrario"></div>
 </div>
 </div>
 
