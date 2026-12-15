@@ -540,7 +540,79 @@ dibujar();
 // Azar fijo para fondos
 function azarFijo(i){const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x);}
 // Pinta fondo del tablero
-// (dibujarFondo va intacta aquí)
+// Pinta fondo del tablero
+function dibujarFondo(){
+const f=fondo(),tipo=progreso.fondo||'cuadricula';
+ctx.fillStyle=f.base;ctx.fillRect(0,0,cv.width,cv.height);
+ctx.strokeStyle=f.linea;ctx.fillStyle=f.linea;ctx.lineWidth=1;
+if(tipo==='cuadricula'||tipo==='papel'){
+for(let x=0;x<=COLS;x++){ctx.beginPath();ctx.moveTo(x*CELDA,0);ctx.lineTo(x*CELDA,cv.height);ctx.stroke();}
+for(let y=0;y<=FILAS;y++){ctx.beginPath();ctx.moveTo(0,y*CELDA);ctx.lineTo(cv.width,y*CELDA);ctx.stroke();}
+}else if(tipo==='puntos'){
+for(let x=0;x<COLS;x++)for(let y=0;y<FILAS;y++){ctx.beginPath();ctx.arc(x*CELDA+20,y*CELDA+20,2,0,7);ctx.fill();}
+}else if(tipo==='estrellas'){
+const g=ctx.createLinearGradient(0,0,0,cv.height);
+g.addColorStop(0,'#05001a');g.addColorStop(.7,'#1b0640');g.addColorStop(1,'#2a0a4a');
+ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height);
+for(let i=0;i<90;i++){
+const t=azarFijo(i),x=t*cv.width,y=t*cv.height*.7+(azarFijo(i+500)-.5)*90;
+ctx.fillStyle='rgba(200,180,255,'+(.12+azarFijo(i+900)*.25)+')';
+ctx.beginPath();ctx.arc(x,y,1.4,0,7);ctx.fill();
+}
+for(let i=0;i<110;i++){
+const x=azarFijo(i+2000)*cv.width,y=azarFijo(i+3000)*cv.height*.88;
+const grande=i%22===0,mediana=i%5===0;
+ctx.fillStyle='rgba(255,255,255,'+(grande?1:mediana?.85:.45)+')';
+ctx.beginPath();ctx.arc(x,y,grande?2.4:mediana?1.6:1,0,7);ctx.fill();
+if(grande){ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x-7,y);ctx.lineTo(x+7,y);ctx.moveTo(x,y-7);ctx.lineTo(x,y+7);ctx.stroke();}
+}
+ctx.fillStyle='#fff3b0';ctx.beginPath();ctx.arc(cv.width-58,52,24,0,7);ctx.fill();
+ctx.fillStyle='#0d0230';ctx.beginPath();ctx.arc(cv.width-44,44,21,0,7);ctx.fill();
+ctx.fillStyle='#030d06';
+for(let i=0;i<9;i++){const x=i*80-20,r=42+azarFijo(i+7000)*30;ctx.beginPath();ctx.arc(x,cv.height+6,r,Math.PI,0);ctx.fill();}
+ctx.fillRect(0,cv.height-14,cv.width,14);
+}else if(tipo==='cancha'){
+for(let x=0;x<COLS;x+=2){ctx.fillStyle='rgba(255,255,255,.06)';ctx.fillRect(x*CELDA,0,CELDA,cv.height);}
+ctx.strokeStyle=f.linea;ctx.lineWidth=3;
+ctx.beginPath();ctx.arc(cv.width/2,cv.height/2,70,0,7);ctx.stroke();
+ctx.beginPath();ctx.moveTo(cv.width/2,0);ctx.lineTo(cv.width/2,cv.height);ctx.stroke();
+}else if(tipo==='selva'){
+const g=ctx.createLinearGradient(0,0,0,cv.height);
+g.addColorStop(0,'#14532d');g.addColorStop(1,'#071a0e');
+ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height);
+ctx.fillStyle='rgba(255,240,170,.07)';
+[[60,90],[210,70],[390,110],[540,60]].forEach(([x,ancho])=>{
+ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+ancho,0);ctx.lineTo(x+ancho-150,cv.height);ctx.lineTo(x-150,cv.height);ctx.closePath();ctx.fill();
+});
+const hoja=(x,y,angulo,largo,color)=>{
+ctx.save();ctx.translate(x,y);ctx.rotate(angulo);ctx.fillStyle=color;
+ctx.beginPath();ctx.ellipse(largo/2,0,largo/2,largo/6,0,0,7);ctx.fill();
+ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=2;
+ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(largo,0);ctx.stroke();ctx.restore();
+};
+hoja(-10,-6,.5,190,'rgba(34,120,60,.55)');
+hoja(-16,50,.95,150,'rgba(22,90,45,.55)');
+hoja(cv.width+10,-6,Math.PI-.5,190,'rgba(34,120,60,.55)');
+hoja(cv.width+16,60,Math.PI-.95,150,'rgba(22,90,45,.55)');
+hoja(-10,cv.height+8,-.5,170,'rgba(18,75,38,.6)');
+hoja(cv.width+10,cv.height+8,Math.PI+.5,170,'rgba(18,75,38,.6)');
+ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=1;
+for(let x=0;x<=COLS;x++){ctx.beginPath();ctx.moveTo(x*CELDA,0);ctx.lineTo(x*CELDA,cv.height);ctx.stroke();}
+for(let y=0;y<=FILAS;y++){ctx.beginPath();ctx.moveTo(0,y*CELDA);ctx.lineTo(cv.width,y*CELDA);ctx.stroke();}
+}else if(tipo==='arcade'){
+ctx.fillStyle='#1a001f';ctx.fillRect(0,0,cv.width,cv.height);
+ctx.strokeStyle='rgba(255,0,229,.22)';ctx.lineWidth=1;
+for(let x=0;x<=COLS;x++){ctx.beginPath();ctx.moveTo(x*CELDA,0);ctx.lineTo(x*CELDA,cv.height);ctx.stroke();}
+for(let y=0;y<=FILAS;y++){ctx.beginPath();ctx.moveTo(0,y*CELDA);ctx.lineTo(cv.width,y*CELDA);ctx.stroke();}
+for(let i=0;i<60;i++){
+const x=Math.floor(azarFijo(i+11000)*COLS)*CELDA+14;
+const y=Math.floor(azarFijo(i+12000)*FILAS)*CELDA+14;
+ctx.fillStyle=i%4===0?'rgba(255,140,240,.8)':'rgba(255,0,229,.35)';
+ctx.fillRect(x,y,i%4===0?7:5,i%4===0?7:5);
+}
+ctx.fillStyle='rgba(0,0,0,.22)';
+for(let y=0;y<cv.height;y+=4)ctx.fillRect(0,y,cv.width,1.6);
+}
 // Dibuja todo el tablero
 function dibujar(){
 dibujarFondo();
