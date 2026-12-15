@@ -350,22 +350,28 @@ function guardar(){
 localStorage.setItem('pdq_progreso',JSON.stringify(progreso));
 if(usuario&&db)db.collection('progreso').doc(usuario.uid).set({pythonDataQuest:progreso},{merge:true}).catch(()=>{});
 }
-const necesitaPandas=()=>progreso.nivel>=5||progreso.hechos.length>=5;
+// Solo si nivel actual
+const necesitaPandas=()=>progreso.nivel>=5;
 let pyodide=null;
-const pyodideListo=loadPyodide(necesitaPandas()?{packages:['pandas']}:{}).then(async p=>{
+// Carga Python con límite
+const pyodideListo=Promise.race([
+loadPyodide(),
+new Promise((_,rechaza)=>setTimeout(()=>rechaza(new Error('tardó más de 40 segundos')),40000))
+]).then(async p=>{
 pyodide=p;
 const e=$('estadoPython');e.textContent='🐍 Python listo';e.classList.add('listo');
 setTimeout(()=>e.style.display='none',3000);
 if(necesitaPandas()){
 $('estadoBienvenida').textContent='🐼 Cargando pandas...';
-await cargarPandas(true);
+try{await cargarPandas(true);}catch(e){}
 }
 const b=$('estadoBienvenida');b.textContent='🐍 Todo listo';b.classList.add('listo');
 $('btnJugar').disabled=false;
 if(!necesitaPandas())setTimeout(()=>cargarPandas(true),1500);
-}).catch(()=>{
+}).catch(err=>{
 $('estadoPython').textContent='🐍 Python no cargó';
-$('estadoBienvenida').textContent='🐍 Python no cargó, revisa tu conexión';
+$('estadoBienvenida').textContent='🐍 No cargó: '+err.message+' · toca pa reintentar';
+$('estadoBienvenida').onclick=()=>location.reload();
 });
 // Carga pandas y archivos
 async function cargarPandas(silencioso){
