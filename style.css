@@ -11,6 +11,7 @@ button:active{background:#ffd600;color:#000}
 #selectores select{background:#222;color:#ffd600;border:2px solid #ffd600;border-radius:10px;padding:6px;font-weight:bold;max-width:46vw}
 #juego{background:#1a1a2e;border:3px solid #ffd600;border-radius:12px;width:min(640px,96vw);height:auto;touch-action:none}
 #hud{display:flex;justify-content:space-between;max-width:640px;margin:4px auto;padding:0 6px;font-size:14px}
+#escudo{font-weight:bold}
 #tituloNivel{margin:6px;font-size:18px}
 #mision{margin:4px}
 #salida{background:#000;color:#00e5ff;text-align:left;max-width:640px;margin:8px auto;padding:10px;border-radius:10px;min-height:44px;white-space:pre-wrap;font-size:15px}
@@ -21,5 +22,8 @@ button:active{background:#ffd600;color:#000}
 footer{color:#888;font-size:12px;padding:12px}
 #barraFlotante{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;z-index:50;width:min(96vw,640px);background:rgba(0,0,0,.92);border:2px solid #ffd600;border-radius:14px;padding:5px;display:flex;align-items:center;gap:6px}
 #cajaCodigo{flex:1;background:#000;color:#7CFC00;text-align:left;margin:0;padding:6px 8px;border-radius:8px;font-size:11px;white-space:nowrap;overflow-x:auto;overflow-y:hidden}
+#estadoPython{flex:none;font-size:11px;color:#ffd600;white-space:nowrap;animation:parpadeo 1s infinite alternate}
+#estadoPython.listo{color:#7CFC00;animation:none}
+@keyframes parpadeo{from{opacity:.4}to{opacity:1}}
 button.redondo{width:34px;height:34px;border-radius:50%;padding:0;font-size:14px;flex:none}
 @media(min-width:800px){#controles{display:none}}
