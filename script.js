@@ -148,7 +148,6 @@ localStorage.setItem('pdq_progreso',JSON.stringify(progreso));
 if(usuario&&db)db.collection('progreso').doc(usuario.uid).set({pythonDataQuest:progreso},{merge:true}).catch(()=>{});
 }
 
-// Python se descarga desde que abres el juego, en segundo plano
 let pyodide=null;
 const pyodideListo=loadPyodide().then(p=>{
 pyodide=p;
@@ -302,10 +301,8 @@ $('btnPausa').onclick=alternarPausa;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!pausado)alternarPausa();});
 function girar(x,y){if(dir.x!==-x||dir.y!==-y)dirNueva={x,y};}
 document.addEventListener('keydown',e=>{
-if(e.target.tagName==='TEXTAREA'){
-if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('btnRevisar').click();}
-return;
-}
+// En la caja de tipeo, Enter baja de línea normal
+if(e.target.tagName==='TEXTAREA')return;
 const k=e.key.toLowerCase();
 if(k==='arrowup'||k==='w'){girar(0,-1);e.preventDefault();}
 if(k==='arrowdown'||k==='s'){girar(0,1);e.preventDefault();}
@@ -330,7 +327,6 @@ async function ejecutar(){
 if(ejercicio.solo){$('salida').textContent='Este es solo tipeo, pica REVISAR.';return;}
 if(indice<ejercicio.tokens.length){$('salida').textContent='Te faltan pedazos. Sigue comiendo.';return;}
 if(!pyodide){$('salida').textContent='Cargando Python...';await pyodideListo;}
-// Pandas se carga nomás al llegar a su mundo, y creamos el csv
 if(progreso.nivel>=5&&!pyodide._pandas){
 $('salida').textContent='🐼 Cargando pandas...';
 await pyodide.loadPackage('pandas');
@@ -340,7 +336,6 @@ pyodide._pandas=true;
 let salida='';pyodide.setStdout({batched:s=>salida+=s+'\n'});
 try{
 await pyodide.runPythonAsync(codigoArmado());
-// La tabla se pinta aparte, no cuenta pa revisar el acierto
 let tabla='';
 try{tabla=await pyodide.runPythonAsync("'df' in globals() and df.to_string() or ''");}catch(e){}
 $('salida').textContent=(salida||'(no imprimió nada)')+(tabla?'\n'+tabla+'\n':'');
@@ -353,7 +348,8 @@ $('txtTipeo').value='';$('txtTipeo').focus();
 }else{sonidoError();$('salida').textContent+='\n❌ Se esperaba: '+ejercicio.espera;}
 }catch(err){sonidoError();$('salida').textContent='❌ '+err.message.split('\n').slice(-2).join('\n');}
 }
-function normalizar(s){return s.replace(/\s+/g,' ').replace(/ ([(),:\[\]])/g,'$1').trim();}
+// Compara sin espacios: ventas=[100,200] vale igual que ventas = [ 100, 200 ]
+function normalizar(s){return s.replace(/\s+/g,'');}
 $('btnRevisar').onclick=()=>{
 if(normalizar($('txtTipeo').value)!==normalizar(codigoArmado())){
 sonidoError();$('salida').textContent='❌ Casi. Compáralo con la caja de abajo.';return;
