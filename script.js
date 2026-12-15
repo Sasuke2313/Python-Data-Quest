@@ -1,4 +1,4 @@
-// PYTHON DATA QUEST - 5 niveles engordados: guiado, mezclado y solo
+// PYTHON DATA QUEST - 10 niveles: Python base + pandas
 // + potenciadores: panda, estrella, escudo + Python precargado
 const $=id=>document.getElementById(id);
 const E=(mision,tokens,espera,solo)=>({mision,tokens,espera,solo:!!solo});
@@ -42,7 +42,37 @@ E('Recorre países',['paises','=','[',"'Mexico'",',',"'Peru'",']','⏎','for','p
 E('Mezcla: imprime cada precio por 2',['precios','=','[','10',',','20',']','⏎','for','p','in','precios',':','⏎','⇥','print','(','p','*','2',')'],'20\n40'),
 E('Range del 1 al 3',['for','i','in','range','(','1',',','4',')',':','⏎','⇥','print','(','i',')'],'1\n2\n3'),
 E('Recorre tres ventas',['ventas','=','[','10',',','20',',','30',']','⏎','for','v','in','ventas',':','⏎','⇥','print','(','v',')'],'10\n20\n30'),
-E('SOLO: recorre [5, 6] e imprime cada uno',['numeros','=','[','5',',','6',']','⏎','for','n','in','numeros',':','⏎','⇥','print','(','n',')'],'5\n6',true)]}
+E('SOLO: recorre [5, 6] e imprime cada uno',['numeros','=','[','5',',','6',']','⏎','for','n','in','numeros',':','⏎','⇥','print','(','n',')'],'5\n6',true)]},
+{nombre:'6. Leer CSV',ejercicios:[
+E('Importa pandas como pd',['import','pandas','as','pd','⏎','print','(',"'listo'",')'],'listo'),
+E('Lee el archivo ventas.csv',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','len','(','df',')',')'],'4'),
+E('Cuántas columnas trae',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','list','(','df','.','columns',')',')'],"['pais', 'ventas']"),
+E('Suma todas las ventas',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','df','[',"'ventas'",']','.','sum','(',')',')'],'750'),
+E('SOLO: lee el csv e imprime cuántas filas',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','len','(','df',')',')'],'4',true)]},
+{nombre:'7. Ver datos',ejercicios:[
+E('Primeras 2 filas con head',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','len','(','df','.','head','(','2',')',')',')'],'2'),
+E('Última fila con tail',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','df','.','tail','(','1',')','[',"'pais'",']','.','iloc','[','0',']',')'],'Chile'),
+E('Tamaño de la tabla: shape',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','df','.','shape',')'],'(4, 2)'),
+E('La venta más alta',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','df','[',"'ventas'",']','.','max','(',')',')'],'300'),
+E('SOLO: imprime el shape',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','df','.','shape',')'],'(4, 2)',true)]},
+{nombre:'8. Ver info',ejercicios:[
+E('Tipo de la columna ventas',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','df','[',"'ventas'",']','.','dtype',')'],'int64'),
+E('Tipo de la columna pais',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','df','[',"'pais'",']','.','dtype',')'],'object'),
+E('Cuántos huecos hay',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','df','.','isna','(',')','.','sum','(',')','.','sum','(',')',')'],'0'),
+E('Promedio de ventas',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','df','[',"'ventas'",']','.','mean','(',')',')'],'187.5'),
+E('SOLO: imprime el promedio',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','df','[',"'ventas'",']','.','mean','(',')',')'],'187.5',true)]},
+{nombre:'9. Filtrar',ejercicios:[
+E('Solo México: cuántas filas',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','len','(','df','[','df','.','pais','==',"'Mexico'",']',')',')'],'2'),
+E('Ventas de México sumadas',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','df','[','df','.','pais','==',"'Mexico'",']','[',"'ventas'",']','.','sum','(',')',')'],'400'),
+E('Solo Perú',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','df','[','df','.','pais','==',"'Peru'",']','[',"'ventas'",']','.','iloc','[','0',']',')'],'200'),
+E('Ventas mayores a 150',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','len','(','df','[','df','.','ventas','>','150',']',')',')'],'2'),
+E('SOLO: suma de México',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','df','[','df','.','pais','==',"'Mexico'",']','[',"'ventas'",']','.','sum','(',')',')'],'400',true)]},
+{nombre:'10. Filtrar doble',ejercicios:[
+E('México y ventas > 100',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','len','(','df','[','(','df','.','pais','==',"'Mexico'",')','&','(','df','.','ventas','>','100',')',']',')',')'],'1'),
+E('Esa venta cuánto es',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','df','[','(','df','.','pais','==',"'Mexico'",')','&','(','df','.','ventas','>','100',')',']','[',"'ventas'",']','.','sum','(',')',')'],'300'),
+E('México o Perú, con |',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','len','(','df','[','(','df','.','pais','==',"'Mexico'",')','|','(','df','.','pais','==',"'Peru'",')',']',')',')'],'3'),
+E('Ventas entre 100 y 200',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','len','(','df','[','(','df','.','ventas','>=','100',')','&','(','df','.','ventas','<=','200',')',']',')',')'],'3'),
+E('SOLO: México y ventas > 100, cuántas',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎','print','(','len','(','df','[','(','df','.','pais','==',"'Mexico'",')','&','(','df','.','ventas','>','100',')',']',')',')'],'1',true)]}
 ];
 
 const TEMAS={
@@ -128,7 +158,6 @@ setTimeout(()=>e.style.display='none',3000);
 
 const cv=$('juego'),ctx=cv.getContext('2d'),COLS=16,FILAS=12,CELDA=40;
 let serpiente,dir,dirNueva,comidas,indice,vidas,timer,ejercicio,pausado=false;
-// Potenciadores
 let poderes=[],pasos=0,pandaEnPaso=-1,estrellaEnPaso=-1;
 let escudoActivo=false,escudoPendiente=false,lentoHasta=0;
 function celdaLibre(){
@@ -146,11 +175,8 @@ if(progreso.ejercicio>=NIVELES[progreso.nivel].ejercicios.length)progreso.ejerci
 ejercicio=NIVELES[progreso.nivel].ejercicios[progreso.ejercicio];
 serpiente=[{x:8,y:6},{x:7,y:6},{x:6,y:6}];dir=dirNueva={x:1,y:0};
 vidas=3;comidas=[];poderes=[];pasos=0;lentoHasta=0;
-// El escudo ganado en el ejercicio anterior entra guardado a este
 escudoActivo=escudoPendiente;escudoPendiente=false;
-// Panda: una vez por ejercicio, en un momento al azar
 pandaEnPaso=15+Math.floor(Math.random()*45);
-// Estrella: dado de 20, sale si cae del 10 al 20
 const dado=1+Math.floor(Math.random()*20);
 estrellaEnPaso=dado>=10?15+Math.floor(Math.random()*45):-1;
 $('tituloNivel').textContent=NIVELES[progreso.nivel].nombre+' ('+(progreso.ejercicio+1)+'/'+NIVELES[progreso.nivel].ejercicios.length+')';
@@ -184,7 +210,6 @@ $('vidas').textContent='❤️'.repeat(vidas);
 $('escudo').textContent=escudoActivo?'🛡️ escudo':'';
 $('siguiente').textContent=indice<ejercicio.tokens.length?'Siguiente: '+ejercicio.tokens[indice]:'¡Completo! Ejecutando...';
 }
-// Quita una vida, o gasta el escudo si lo traes. Devuelve true si se acabó.
 function perderVida(){
 if(escudoActivo){escudoActivo=false;sonidoPoder();
 $('salida').textContent='🛡️ ¡El escudo te salvó!';pintarCaja();return false;}
@@ -194,7 +219,6 @@ return vidas<=0;
 function mover(){
 if(pausado)return;
 dir=dirNueva;pasos++;
-// Aparecen los potenciadores en su momento
 if(pasos===pandaEnPaso){const c=celdaLibre();poderes.push({x:c.x,y:c.y,tipo:'panda',expira:Date.now()+8000});}
 if(pasos===estrellaEnPaso){const c=celdaLibre();poderes.push({x:c.x,y:c.y,tipo:'estrella',expira:Date.now()+8000});}
 poderes=poderes.filter(p=>Date.now()<p.expira);
@@ -206,7 +230,6 @@ serpiente=[{x:8,y:6},{x:7,y:6},{x:6,y:6}];dir=dirNueva={x:1,y:0};dibujar();retur
 }
 serpiente.unshift(cabeza);
 let crecio=false;
-// ¿Comió un potenciador?
 const ip=poderes.findIndex(p=>p.x===cabeza.x&&p.y===cabeza.y);
 if(ip>=0){
 const p=poderes.splice(ip,1)[0];sonidoPoder();crecio=true;
@@ -253,7 +276,6 @@ ctx.fillStyle=c.orden===indice?tema().siguiente:'#888';
 ctx.beginPath();ctx.roundRect(c.x*CELDA+2,c.y*CELDA+8,CELDA-4,24,8);ctx.fill();
 ctx.fillStyle='#000';ctx.fillText(c.token,c.x*CELDA+CELDA/2,c.y*CELDA+25);
 });
-// Potenciadores: parpadean cuando les quedan menos de 2 segundos
 ctx.font='26px Arial';
 poderes.forEach(p=>{
 if(p.expira-Date.now()<2000&&Math.floor(Date.now()/250)%2)return;
@@ -308,10 +330,20 @@ async function ejecutar(){
 if(ejercicio.solo){$('salida').textContent='Este es solo tipeo, pica REVISAR.';return;}
 if(indice<ejercicio.tokens.length){$('salida').textContent='Te faltan pedazos. Sigue comiendo.';return;}
 if(!pyodide){$('salida').textContent='Cargando Python...';await pyodideListo;}
+// Pandas se carga nomás al llegar a su mundo, y creamos el csv
+if(progreso.nivel>=5&&!pyodide._pandas){
+$('salida').textContent='🐼 Cargando pandas...';
+await pyodide.loadPackage('pandas');
+pyodide.FS.writeFile('ventas.csv','pais,ventas\nMexico,100\nPeru,200\nMexico,300\nChile,150\n');
+pyodide._pandas=true;
+}
 let salida='';pyodide.setStdout({batched:s=>salida+=s+'\n'});
 try{
 await pyodide.runPythonAsync(codigoArmado());
-$('salida').textContent=salida||'(no imprimió nada)';
+// La tabla se pinta aparte, no cuenta pa revisar el acierto
+let tabla='';
+try{tabla=await pyodide.runPythonAsync("'df' in globals() and df.to_string() or ''");}catch(e){}
+$('salida').textContent=(salida||'(no imprimió nada)')+(tabla?'\n'+tabla+'\n':'');
 if(salida.trim()===ejercicio.espera){
 sonidoAcierto();
 $('salida').textContent+='\n✅ ¡Correcto! Ahora tiéalo tú.';
@@ -327,7 +359,6 @@ if(normalizar($('txtTipeo').value)!==normalizar(codigoArmado())){
 sonidoError();$('salida').textContent='❌ Casi. Compáralo con la caja de abajo.';return;
 }
 sonidoAcierto();
-// Si terminaste con al menos una vida, el siguiente ejercicio trae escudo
 escudoPendiente=vidas>=1;
 progreso.ejercicio++;
 if(progreso.ejercicio>=NIVELES[progreso.nivel].ejercicios.length){
