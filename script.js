@@ -301,13 +301,20 @@ $('btnPausa').onclick=alternarPausa;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!pausado)alternarPausa();});
 function girar(x,y){if(dir.x!==-x||dir.y!==-y)dirNueva={x,y};}
 document.addEventListener('keydown',e=>{
-// En la caja de tipeo, Enter baja de línea normal
-if(e.target.tagName==='TEXTAREA')return;
+if(e.target.tagName==='TEXTAREA'){
+// Enter baja de línea. Espacio revisa nomás si el código ya está completo,
+// si no, se escribe como espacio normal (import pandas, Hola Mundo)
+if(e.key===' '&&normalizar($('txtTipeo').value)===normalizar(codigoArmado())){
+e.preventDefault();$('btnRevisar').click();
+}
+return;
+}
 const k=e.key.toLowerCase();
 if(k==='arrowup'||k==='w'){girar(0,-1);e.preventDefault();}
 if(k==='arrowdown'||k==='s'){girar(0,1);e.preventDefault();}
 if(k==='arrowleft'||k==='a'){girar(-1,0);e.preventDefault();}
 if(k==='arrowright'||k==='d'){girar(1,0);e.preventDefault();}
+// En el juego, espacio es pausa / play
 if(k===' '||k==='p'){alternarPausa();e.preventDefault();}
 if(k==='enter')ejecutar();
 });
@@ -348,7 +355,6 @@ $('txtTipeo').value='';$('txtTipeo').focus();
 }else{sonidoError();$('salida').textContent+='\n❌ Se esperaba: '+ejercicio.espera;}
 }catch(err){sonidoError();$('salida').textContent='❌ '+err.message.split('\n').slice(-2).join('\n');}
 }
-// Compara sin espacios: ventas=[100,200] vale igual que ventas = [ 100, 200 ]
 function normalizar(s){return s.replace(/\s+/g,'');}
 $('btnRevisar').onclick=()=>{
 if(normalizar($('txtTipeo').value)!==normalizar(codigoArmado())){
