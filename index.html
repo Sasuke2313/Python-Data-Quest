@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0a2013">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=7">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -141,11 +141,19 @@ print(df)</textarea>
 </div>
 </div>
 
-<script src="script.js"></script>
 <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
-}
+setTimeout(()=>{
+const b=document.getElementById('estadoBienvenida');
+if(typeof loadPyodide==='undefined')
+b.textContent='❌ Pyodide ni siquiera bajó del CDN';
+},5000);
+</script>
+<script src="script.js?v=7"></script>
+<script>
+// Service worker apagado mientras probamos
+// if ('serviceWorker' in navigator) {
+//   navigator.serviceWorker.register('sw.js');
+// }
 function pintarConexion(){
   if (!navigator.onLine) document.getElementById('btnLogin').textContent = '📴 SIN CONEXIÓN';
 }
