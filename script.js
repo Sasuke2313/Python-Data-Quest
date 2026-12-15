@@ -351,12 +351,16 @@ if(usuario&&db)db.collection('progreso').doc(usuario.uid).set({pythonDataQuest:p
 // Solo si nivel actual
 const necesitaPandas=()=>progreso.nivel>=5;
 let pyodide=null;
-// Carga Python con límite
-const pyodideListo=Promise.race([
-loadPyodide(),
-new Promise((_,rechaza)=>setTimeout(()=>rechaza(new Error('tardó más de 40 segundos')),40000))
-]).then(async p=>{
-pyodide=p;
+// Carga Python con límite y reintento
+async function cargarPython(){
+const limite=new Promise((_,r)=>setTimeout(()=>r(new Error('tardó más de 40 segundos')),40000));
+return Promise.race([
+loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'}),
+limite]);
+}
+const pyodideListo=(async()=>{
+try{pyodide=await cargarPython();}
+catch(e){pyodide=await cargarPython();}
 const e=$('estadoPython');e.textContent='🐍 Python listo';e.classList.add('listo');
 setTimeout(()=>e.style.display='none',3000);
 if(necesitaPandas()){
@@ -366,7 +370,7 @@ try{await cargarPandas(true);}catch(e){}
 const b=$('estadoBienvenida');b.textContent='🐍 Todo listo';b.classList.add('listo');
 $('btnJugar').disabled=false;
 if(!necesitaPandas())setTimeout(()=>cargarPandas(true),1500);
-}).catch(err=>{
+})().catch(err=>{
 $('estadoPython').textContent='🐍 Python no cargó';
 $('estadoBienvenida').textContent='🐍 No cargó: '+err.message+' · toca pa reintentar';
 $('estadoBienvenida').onclick=()=>location.reload();
