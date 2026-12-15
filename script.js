@@ -1,3 +1,6 @@
+// PYTHON DATA QUEST - 50 niveles, 5 mundos
+// El Nido, pandas, La Madriguera, El Banyán, El Mekong
+// Construidos: 1-25. Terrario, Presa del día, La Jungla, tienda
 const $=id=>document.getElementById(id);
 const E=(mision,tokens,espera,solo)=>({mision,tokens,espera,solo:!!solo});
 const IMP=['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎'];
@@ -164,12 +167,22 @@ E('Limpio completo: suma ventas',['import','pandas','as','pd','⏎','df','=','pd
 E('SOLO: limpia y suma ventas',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'sucio.csv'",')','⏎','print','(','df','.','dropna','(',')','.','drop_duplicates','(',')','[',"'ventas'",']','.','sum','(',')',')'],'550.0',true)]}
 ];
 const MUNDOS=[
-{nombre:'🐍 Mundo 1 · Python base',secciones:[{nombre:'',desde:0,hasta:4}]},
+{nombre:'🥚 Mundo 1 · El Nido',secciones:[{nombre:'Python base',desde:0,hasta:4}]},
 {nombre:'🐼 Mundo 2 · pandas',secciones:[
 {nombre:'🦝 Mapache',desde:5,hasta:9},
 {nombre:'🦊 Panda rojo',desde:10,hasta:16},
-{nombre:'🐼 Panda gigante',desde:17,hasta:24}]}
+{nombre:'🐼 Panda gigante',desde:17,hasta:24}]},
+{nombre:'🐀 Mundo 3 · La Madriguera',bloqueado:'numpy · próximamente',secciones:[{nombre:'',desde:25,hasta:34}]},
+{nombre:'🌳 Mundo 4 · El Banyán',bloqueado:'matplotlib · próximamente',secciones:[{nombre:'',desde:35,hasta:44}]},
+{nombre:'🌊 Mundo 5 · El Mekong',bloqueado:'SQL desde Python · próximamente',secciones:[{nombre:'',desde:45,hasta:49}]}
 ];
+const HISTORIAS={
+0:{icono:'🥚',titulo:'El Nido',texto:'Acabas de salir del huevo. Eres una pitón bola de 1.2 metros y el mundo está lleno de datos que nadie ha ordenado. Las pitones no persiguen: esperan, eligen y tragan entero. Tú vas a hacer lo mismo con el código. Come cada pedazo en orden, ejecútalo, y luego tiéalo de memoria, porque lo que no tragas no es tuyo.'},
+5:{icono:'🐼',titulo:'pandas',texto:'Saliste de El Nido. Aquí viven los pandas, y con ellos las tablas: ventas, precios, países, todo revuelto en archivos que las empresas guardan sin limpiar. Un economista sin pandas cuenta a mano. Tú vas a aprender a leer esas tablas, filtrarlas y resumirlas, empezando como mapache, que ni panda es, hasta volverte panda gigante.'},
+25:{icono:'🐀',titulo:'La Madriguera',texto:'Bajo tierra viven las ratas, cientos, iguales, en fila. Contarlas una por una es de humanos. Con numpy te las comes todas de una sentada: promedios, desviaciones y correlaciones sin perseguir a nadie.'},
+35:{icono:'🌳',titulo:'El Banyán',texto:'Sube. Desde las ramas se ve todo el claro y entiendes en un vistazo lo que en el suelo tardarías horas. Eso es graficar: convertir una tabla en algo que un jefe entiende en tres segundos.'},
+45:{icono:'🌊',titulo:'El Mekong',texto:'Llegaste al río grande. Por aquí bajan los datos de todas las bases, y quien sabe consultar en SQL elige su presa sin mojarse. Ya eres reticulada. A cazar.'}
+};
 const DATASETS=[
 {archivo:'precios_tortilla.csv',materia:'📈 Economía',nombre:'ciudad',numero:'precio',valores:['CDMX','Guadalajara','Monterrey','Puebla','Toluca','Merida'],min:18,max:32},
 {archivo:'inflacion.csv',materia:'📈 Economía',nombre:'mes',numero:'inflacion',valores:['ene','feb','mar','abr','may','jun'],min:3,max:8},
@@ -205,7 +218,7 @@ bosque:{nombre:'🌲 Bosque',precio:12,colores:['#66bb6a','#aed581','#33691e'],o
 hielo:{nombre:'🧊 Hielo',precio:15,colores:['#00acc1','#80deea','#ffffff'],ojos:'#004d40',siguiente:'#00838f'},
 desierto:{nombre:'🏜️ Desierto',precio:15,colores:['#d84315','#ffb74d','#8d6e63'],ojos:'#000',siguiente:'#bf360c'},
 atardecer:{nombre:'🌇 Atardecer',precio:18,colores:['#ff7043','#ffca28','#ab47bc'],ojos:'#000',siguiente:'#ffca28'},
-nokia:{nombre:'📟 Nokia',precio:20,colores:['#0f380f'],ojos:'#9bbc0f',siguiente:'#306230'},
+nokia:{nombre:'📟 Retro',precio:20,colores:['#0f380f'],ojos:'#9bbc0f',siguiente:'#306230'},
 arcoiris:{nombre:'🌈 Arcoíris',precio:25,colores:['#ff1744','#ff9100','#ffea00','#00e676','#2979ff','#d500f9'],ojos:'#000',siguiente:'#ffffff'},
 neon:{nombre:'💜 Neón',precio:25,colores:['#00f5d4','#f15bb5','#fee440'],ojos:'#000',siguiente:'#00f5d4'},
 lava:{nombre:'🌋 Lava',precio:30,colores:['#ff3d00','#ff9100','#ffd600'],ojos:'#000',siguiente:'#ff9100'},
@@ -275,20 +288,31 @@ function guardar(){
 localStorage.setItem('pdq_progreso',JSON.stringify(progreso));
 if(usuario&&db)db.collection('progreso').doc(usuario.uid).set({pythonDataQuest:progreso},{merge:true}).catch(()=>{});
 }
+// Si ya vas en pandas, la bienvenida espera pandas también.
+// Si vas en El Nido, entras rápido y pandas se precarga de fondo.
+const necesitaPandas=()=>progreso.nivel>=5||progreso.hechos.length>=5;
 let pyodide=null;
-const pyodideListo=loadPyodide().then(p=>{
+const pyodideListo=loadPyodide(necesitaPandas()?{packages:['pandas']}:{}).then(async p=>{
 pyodide=p;
 const e=$('estadoPython');e.textContent='🐍 Python listo';e.classList.add('listo');
 setTimeout(()=>e.style.display='none',3000);
-const b=$('estadoBienvenida');b.textContent='🐍 Python listo';b.classList.add('listo');
+if(necesitaPandas()){
+$('estadoBienvenida').textContent='🐼 Cargando pandas...';
+await cargarPandas(true);
+}
+const b=$('estadoBienvenida');b.textContent='🐍 Todo listo';b.classList.add('listo');
+$('btnJugar').disabled=false;
+if(!necesitaPandas())setTimeout(()=>cargarPandas(true),1500);
 }).catch(()=>{
 $('estadoPython').textContent='🐍 Python no cargó';
 $('estadoBienvenida').textContent='🐍 Python no cargó, revisa tu conexión';
 });
-async function cargarPandas(){
+async function cargarPandas(silencioso){
 if(!pyodide)await pyodideListo;
 if(pyodide._pandas)return;
-$('salida').textContent='🐼 Cargando pandas...';
+if(pyodide._cargandoPandas)return pyodide._cargandoPandas;
+if(!silencioso)$('salida').textContent='🐼 Cargando pandas...';
+pyodide._cargandoPandas=(async()=>{
 await pyodide.loadPackage('pandas');
 pyodide.FS.writeFile('ventas.csv','pais,ventas\nMexico,100\nPeru,200\nMexico,300\nChile,150\n');
 pyodide.FS.writeFile('nulos.csv','pais,ventas\nMexico,100\nPeru,\nMexico,300\nChile,150\n');
@@ -302,12 +326,30 @@ const d=DATASETS.find(x=>x.archivo===a);
 if(d)pyodide.FS.writeFile(a,csvDataset(d,12345));
 });
 pyodide._pandas=true;
+})();
+return pyodide._cargandoPandas;
 }
 const cv=$('juego'),ctx=cv.getContext('2d'),COLS=16,FILAS=12,CELDA=40;
 let serpiente,dir,dirNueva,comidas,indice,vidas,timer,ejercicio,pausado=true;
 let poderes=[],pasos=0,pandaEnPaso=-1,derivadaEnPaso=-1;
 let escudoActivo=false,escudoPendiente=false,lentoHasta=0;
 let empezado=false,mensajePendiente='',presa=null,rondaConError=false;
+let historiaYaMostrada=-1;
+function quizaHistoria(){
+if(presa||!empezado||progreso.ejercicio!==0)return;
+const h=HISTORIAS[progreso.nivel];
+if(!h||historiaYaMostrada===progreso.nivel)return;
+historiaYaMostrada=progreso.nivel;
+$('iconoHistoria').textContent=h.icono;
+$('tituloHistoria').textContent=h.titulo;
+$('textoHistoria').textContent=h.texto;
+$('historia').style.display='flex';
+pausado=true;$('btnPausa').textContent='▶';
+}
+$('btnSaltar').onclick=()=>{
+$('historia').style.display='none';
+if(!ejercicio.solo){pausado=false;$('btnPausa').textContent='⏸';}
+};
 function celdaLibre(){
 const prohibidas=new Set();
 for(let i=0;i<=4;i++)prohibidas.add((serpiente[0].x+dir.x*i)+','+(serpiente[0].y+dir.y*i));
@@ -324,6 +366,7 @@ $('btnJugar').onclick=()=>{
 empezado=true;$('bienvenida').style.display='none';
 if(!ejercicio.solo){pausado=false;$('btnPausa').textContent='⏸';}
 else $('txtTipeo').focus();
+quizaHistoria();
 };
 function iniciarEjercicio(){
 if(!presa){
@@ -353,7 +396,7 @@ ejercicio.tokens.forEach((t,i)=>{const c=celdaLibre();comidas.push({x:c.x,y:c.y,
 pintarCaja();
 }
 $('btnPausa').textContent=pausado?'▶':'⏸';
-reiniciarTimer();dibujar();
+reiniciarTimer();dibujar();quizaHistoria();
 }
 function codigoArmado(){
 return ejercicio.tokens.slice(0,indice).map(t=>t==='⏎'?'\n':t==='⇥'?'    ':t).join(' ').replace(/ ([(),:\[\]])/g,'$1').replace(/([(]) /g,'$1').replace(/\n /g,'\n');
@@ -643,22 +686,30 @@ $('junglaInfo').innerHTML=abierta?'🌴 Ya puedes entrar a La Jungla.<br>La cace
 function pintarMapa(){
 const cont=$('mundos');cont.innerHTML='';
 MUNDOS.forEach(m=>{
-const div=document.createElement('div');div.className='mundo';
+const div=document.createElement('div');
+div.className='mundo'+(m.bloqueado?' bloqueado':'');
 const h=document.createElement('h3');h.textContent=m.nombre;div.appendChild(h);
+if(m.bloqueado){
+const nota=document.createElement('p');nota.className='nota';
+nota.textContent='🔒 '+m.bloqueado;div.appendChild(nota);
+}
 m.secciones.forEach(sec=>{
 if(sec.nombre){const h4=document.createElement('h4');h4.textContent=sec.nombre;div.appendChild(h4);}
 const camino=document.createElement('div');camino.className='camino';
 const niveles=[];
-for(let i=sec.desde;i<=sec.hasta&&i<NIVELES.length;i++)niveles.push(i);
+for(let i=sec.desde;i<=sec.hasta;i++)niveles.push(i);
 for(let f=0;f<niveles.length;f+=5){
 let fila=niveles.slice(f,f+5);
 if((f/5)%2===1)fila=fila.reverse();
 const divFila=document.createElement('div');divFila.className='fila';
 fila.forEach(i=>{
 const b=document.createElement('button');
+const existe=i<NIVELES.length;
 b.className='nodo'+(progreso.hechos.includes(i)?' hecho':'')+(i===progreso.nivel&&!presa?' actual':'');
-b.textContent=i+1;b.title=NIVELES[i].nombre;
-b.onclick=()=>{presa=null;progreso.nivel=i;progreso.ejercicio=0;guardar();cerrarPanel('mapa');iniciarEjercicio();};
+b.textContent=existe?i+1:'🔒';
+b.title=existe?NIVELES[i].nombre:'Próximamente';
+b.disabled=!existe;
+if(existe)b.onclick=()=>{presa=null;historiaYaMostrada=-1;progreso.nivel=i;progreso.ejercicio=0;guardar();cerrarPanel('mapa');iniciarEjercicio();};
 divFila.appendChild(b);
 });
 camino.appendChild(divFila);
