@@ -1,3 +1,203 @@
+// PYTHON DATA QUEST - 50 niveles, 5 mundos
+// El Nido, pandas, La Madriguera, El Banyán, El Mekong
+// Construidos: 1-25. Terrario, Presa, Jungla, tienda, Tu historia
+const $=id=>document.getElementById(id);
+window.addEventListener('error',e=>{
+const b=document.getElementById('estadoBienvenida');
+if(b)b.textContent='❌ Error: '+e.message;
+});
+const E=(mision,tokens,espera,solo)=>({mision,tokens,espera,solo:!!solo});
+const IMP=['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎'];
+const NIVELES=[
+{nombre:'1. Hola Mundo',ejercicios:[
+E('Imprime Hola Mundo',['print','(',"'Hola Mundo'",')'],'Hola Mundo'),
+E('Imprime ventas, con comillas',['print','(',"'ventas'",')'],'ventas'),
+E('Imprime un número, sin comillas',['print','(','2026',')'],'2026'),
+E('Imprime otro número',['print','(','100',')'],'100'),
+E('Imprime tu carrera',['print','(',"'Economia'",')'],'Economia'),
+E('Suma dentro del print',['print','(','100','+','200',')'],'300'),
+E('SOLO: imprime Python',['print','(',"'Python'",')'],'Python',true)]},
+{nombre:'2. Variables',ejercicios:[
+E('Guarda x = 5 e imprímela',['x','=','5','⏎','print','(','x',')'],'5'),
+E('Guarda ventas = 100 e imprímelas',['ventas','=','100','⏎','print','(','ventas',')'],'100'),
+E('Precio por cantidad',['precio','=','50','⏎','cantidad','=','3','⏎','print','(','precio','*','cantidad',')'],'150'),
+E('Guarda el país con comillas e imprímelo',['pais','=',"'Mexico'",'⏎','print','(','pais',')'],'Mexico'),
+E('Resta con variables',['ventas','=','200','⏎','gastos','=','80','⏎','print','(','ventas','-','gastos',')'],'120'),
+E('Cambia el valor: x vale 5 y luego 9',['x','=','5','⏎','x','=','9','⏎','print','(','x',')'],'9'),
+E('SOLO: guarda total = 300 e imprímelo',['total','=','300','⏎','print','(','total',')'],'300',true)]},
+{nombre:'3. Listas',ejercicios:[
+E('Crea la lista ventas e imprímela',['ventas','=','[','100',',','200',']','⏎','print','(','ventas',')'],'[100, 200]'),
+E('Imprime el primer elemento',['ventas','=','[','100',',','200',']','⏎','print','(','ventas','[','0',']',')'],'100'),
+E('Imprime el segundo elemento',['ventas','=','[','100',',','200',']','⏎','print','(','ventas','[','1',']',')'],'200'),
+E('Cuántos elementos hay: len',['ventas','=','[','100',',','200',',','300',']','⏎','print','(','len','(','ventas',')',')'],'3'),
+E('Suma de la lista: sum',['ventas','=','[','100',',','200',']','⏎','print','(','sum','(','ventas',')',')'],'300'),
+E('Lista de países',['paises','=','[',"'Mexico'",',',"'Peru'",']','⏎','print','(','paises',')'],"['Mexico', 'Peru']"),
+E('SOLO: lista precios 10 y 20, imprímela',['precios','=','[','10',',','20',']','⏎','print','(','precios',')'],'[10, 20]',true)]},
+{nombre:'4. Condicional',ejercicios:[
+E('Si ventas > 100 imprime bien',['ventas','=','150','⏎','if','ventas','>','100',':','⏎','⇥','print','(',"'bien'",')'],'bien'),
+E('Si precio < 50 imprime barato',['precio','=','30','⏎','if','precio','<','50',':','⏎','⇥','print','(',"'barato'",')'],'barato'),
+E('Si x == 5 imprime cinco',['x','=','5','⏎','if','x','==','5',':','⏎','⇥','print','(',"'cinco'",')'],'cinco'),
+E('Mezcla: primer elemento mayor que 50',['ventas','=','[','100',',','200',']','⏎','if','ventas','[','0',']','>','50',':','⏎','⇥','print','(',"'alto'",')'],'alto'),
+E('Si total >= 300 imprime meta',['total','=','300','⏎','if','total','>=','300',':','⏎','⇥','print','(',"'meta'",')'],'meta'),
+E('Ventas en 80, si es menor que 100 imprime bajo',['ventas','=','80','⏎','if','ventas','<','100',':','⏎','⇥','print','(',"'bajo'",')'],'bajo'),
+E('SOLO: si edad > 18 imprime mayor',['edad','=','20','⏎','if','edad','>','18',':','⏎','⇥','print','(',"'mayor'",')'],'mayor',true)]},
+{nombre:'5. Ciclo',ejercicios:[
+E('Recorre la lista e imprime cada venta',['ventas','=','[','100',',','200',']','⏎','for','v','in','ventas',':','⏎','⇥','print','(','v',')'],'100\n200'),
+E('Cuenta del 0 al 2 con range',['for','i','in','range','(','3',')',':','⏎','⇥','print','(','i',')'],'0\n1\n2'),
+E('Recorre países',['paises','=','[',"'Mexico'",',',"'Peru'",']','⏎','for','p','in','paises',':','⏎','⇥','print','(','p',')'],'Mexico\nPeru'),
+E('Mezcla: imprime cada precio por 2',['precios','=','[','10',',','20',']','⏎','for','p','in','precios',':','⏎','⇥','print','(','p','*','2',')'],'20\n40'),
+E('Range del 1 al 3',['for','i','in','range','(','1',',','4',')',':','⏎','⇥','print','(','i',')'],'1\n2\n3'),
+E('Recorre tres ventas',['ventas','=','[','10',',','20',',','30',']','⏎','for','v','in','ventas',':','⏎','⇥','print','(','v',')'],'10\n20\n30'),
+E('SOLO: recorre [5, 6] e imprime cada uno',['numeros','=','[','5',',','6',']','⏎','for','n','in','numeros',':','⏎','⇥','print','(','n',')'],'5\n6',true)]},
+{nombre:'6. Leer CSV',ejercicios:[
+E('Importa pandas como pd',['import','pandas','as','pd','⏎','print','(',"'listo'",')'],'listo'),
+E('Lee el archivo ventas.csv',[...IMP,'print','(','len','(','df',')',')'],'4'),
+E('Cuántas columnas trae',[...IMP,'print','(','list','(','df','.','columns',')',')'],"['pais', 'ventas']"),
+E('Suma todas las ventas',[...IMP,'print','(','df','[',"'ventas'",']','.','sum','(',')',')'],'750'),
+E('SOLO: lee el csv e imprime cuántas filas',[...IMP,'print','(','len','(','df',')',')'],'4',true)]},
+{nombre:'7. Ver datos',ejercicios:[
+E('Primeras 2 filas con head',[...IMP,'print','(','len','(','df','.','head','(','2',')',')',')'],'2'),
+E('Última fila con tail',[...IMP,'print','(','df','.','tail','(','1',')','[',"'pais'",']','.','iloc','[','0',']',')'],'Chile'),
+E('Tamaño de la tabla: shape',[...IMP,'print','(','df','.','shape',')'],'(4, 2)'),
+E('La venta más alta',[...IMP,'print','(','df','[',"'ventas'",']','.','max','(',')',')'],'300'),
+E('SOLO: imprime el shape',[...IMP,'print','(','df','.','shape',')'],'(4, 2)',true)]},
+{nombre:'8. Ver info',ejercicios:[
+E('Tipo de la columna ventas',[...IMP,'print','(','df','[',"'ventas'",']','.','dtype',')'],'int64'),
+E('Tipo de la columna pais',[...IMP,'print','(','df','[',"'pais'",']','.','dtype',')'],'object'),
+E('Cuántos huecos hay',[...IMP,'print','(','df','.','isna','(',')','.','sum','(',')','.','sum','(',')',')'],'0'),
+E('Promedio de ventas',[...IMP,'print','(','df','[',"'ventas'",']','.','mean','(',')',')'],'187.5'),
+E('SOLO: imprime el promedio',[...IMP,'print','(','df','[',"'ventas'",']','.','mean','(',')',')'],'187.5',true)]},
+{nombre:'9. Filtrar',ejercicios:[
+E('Solo México: cuántas filas',[...IMP,'print','(','len','(','df','[','df','.','pais','==',"'Mexico'",']',')',')'],'2'),
+E('Ventas de México sumadas',[...IMP,'print','(','df','[','df','.','pais','==',"'Mexico'",']','[',"'ventas'",']','.','sum','(',')',')'],'400'),
+E('Solo Perú',[...IMP,'print','(','df','[','df','.','pais','==',"'Peru'",']','[',"'ventas'",']','.','iloc','[','0',']',')'],'200'),
+E('Ventas mayores a 150',[...IMP,'print','(','len','(','df','[','df','.','ventas','>','150',']',')',')'],'2'),
+E('SOLO: suma de México',[...IMP,'print','(','df','[','df','.','pais','==',"'Mexico'",']','[',"'ventas'",']','.','sum','(',')',')'],'400',true)]},
+{nombre:'10. Filtrar doble',ejercicios:[
+E('México y ventas > 100',[...IMP,'print','(','len','(','df','[','(','df','.','pais','==',"'Mexico'",')','&','(','df','.','ventas','>','100',')',']',')',')'],'1'),
+E('Esa venta cuánto es',[...IMP,'print','(','df','[','(','df','.','pais','==',"'Mexico'",')','&','(','df','.','ventas','>','100',')',']','[',"'ventas'",']','.','sum','(',')',')'],'300'),
+E('México o Perú, con |',[...IMP,'print','(','len','(','df','[','(','df','.','pais','==',"'Mexico'",')','|','(','df','.','pais','==',"'Peru'",')',']',')',')'],'3'),
+E('Ventas entre 100 y 200',[...IMP,'print','(','len','(','df','[','(','df','.','ventas','>=','100',')','&','(','df','.','ventas','<=','200',')',']',')',')'],'3'),
+E('SOLO: México y ventas > 100, cuántas',[...IMP,'print','(','len','(','df','[','(','df','.','pais','==',"'Mexico'",')','&','(','df','.','ventas','>','100',')',']',')',')'],'1',true)]},
+{nombre:'11. Agrupar',ejercicios:[
+E('Ventas de México con groupby',[...IMP,'print','(','df','.','groupby','(',"'pais'",')','[',"'ventas'",']','.','sum','(',')','[',"'Mexico'",']',')'],'400'),
+E('Cuántas filas por país: México',[...IMP,'print','(','df','.','groupby','(',"'pais'",')','.','size','(',')','[',"'Mexico'",']',')'],'2'),
+E('Promedio de México agrupado',[...IMP,'print','(','df','.','groupby','(',"'pais'",')','[',"'ventas'",']','.','mean','(',')','[',"'Mexico'",']',')'],'200.0'),
+E('La mayor de Perú agrupada',[...IMP,'print','(','df','.','groupby','(',"'pais'",')','[',"'ventas'",']','.','max','(',')','[',"'Peru'",']',')'],'200'),
+E('SOLO: suma de México con groupby',[...IMP,'print','(','df','.','groupby','(',"'pais'",')','[',"'ventas'",']','.','sum','(',')','[',"'Mexico'",']',')'],'400',true)]},
+{nombre:'12. Ordenar',ejercicios:[
+E('La venta menor, ordenando',[...IMP,'print','(','df','.','sort_values','(',"'ventas'",')','[',"'ventas'",']','.','iloc','[','0',']',')'],'100'),
+E('La venta mayor, ordenando al revés',[...IMP,'print','(','df','.','sort_values','(',"'ventas'",',','ascending','=','False',')','[',"'ventas'",']','.','iloc','[','0',']',')'],'300'),
+E('Primer país en orden alfabético',[...IMP,'print','(','df','.','sort_values','(',"'pais'",')','[',"'pais'",']','.','iloc','[','0',']',')'],'Chile'),
+E('Última venta ordenada',[...IMP,'print','(','df','.','sort_values','(',"'ventas'",')','[',"'ventas'",']','.','iloc','[','3',']',')'],'300'),
+E('SOLO: la venta mayor ordenando',[...IMP,'print','(','df','.','sort_values','(',"'ventas'",',','ascending','=','False',')','[',"'ventas'",']','.','iloc','[','0',']',')'],'300',true)]},
+{nombre:'13. Nulos',ejercicios:[
+E('Cuántos huecos en nulos.csv',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'nulos.csv'",')','⏎','print','(','df','.','isna','(',')','.','sum','(',')','.','sum','(',')',')'],'1'),
+E('Quita filas con hueco: dropna',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'nulos.csv'",')','⏎','print','(','len','(','df','.','dropna','(',')',')',')'],'3'),
+E('Rellena huecos con 0 y suma',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'nulos.csv'",')','⏎','print','(','df','[',"'ventas'",']','.','fillna','(','0',')','.','sum','(',')',')'],'550.0'),
+E('Rellena huecos con 200 y suma',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'nulos.csv'",')','⏎','print','(','df','[',"'ventas'",']','.','fillna','(','200',')','.','sum','(',')',')'],'750.0'),
+E('SOLO: cuántas quedan con dropna',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'nulos.csv'",')','⏎','print','(','len','(','df','.','dropna','(',')',')',')'],'3',true)]},
+{nombre:'14. Columnas nuevas',ejercicios:[
+E('Columna doble y súmala',[...IMP,'df','[',"'doble'",']','=','df','[',"'ventas'",']','*','2','⏎','print','(','df','[',"'doble'",']','.','sum','(',')',')'],'1500'),
+E('Columna mas10 y súmala',[...IMP,'df','[',"'mas10'",']','=','df','[',"'ventas'",']','+','10','⏎','print','(','df','[',"'mas10'",']','.','sum','(',')',')'],'790'),
+E('Columna mitad y súmala',[...IMP,'df','[',"'mitad'",']','=','df','[',"'ventas'",']','/','2','⏎','print','(','df','[',"'mitad'",']','.','sum','(',')',')'],'375.0'),
+E('Cuántas columnas quedan',[...IMP,'df','[',"'doble'",']','=','df','[',"'ventas'",']','*','2','⏎','print','(','len','(','df','.','columns',')',')'],'3'),
+E('SOLO: columna doble y súmala',[...IMP,'df','[',"'doble'",']','=','df','[',"'ventas'",']','*','2','⏎','print','(','df','[',"'doble'",']','.','sum','(',')',')'],'1500',true)]},
+{nombre:'15. Resumir',ejercicios:[
+E('Cuántas veces sale México',[...IMP,'print','(','df','[',"'pais'",']','.','value_counts','(',')','[',"'Mexico'",']',')'],'2'),
+E('Cuántos países distintos',[...IMP,'print','(','df','[',"'pais'",']','.','nunique','(',')',')'],'3'),
+E('Mediana de ventas',[...IMP,'print','(','df','[',"'ventas'",']','.','median','(',')',')'],'175.0'),
+E('Suma con agg',[...IMP,'print','(','df','[',"'ventas'",']','.','agg','(',"'sum'",')',')'],'750'),
+E('SOLO: cuántas veces sale México',[...IMP,'print','(','df','[',"'pais'",']','.','value_counts','(',')','[',"'Mexico'",']',')'],'2',true)]},
+{nombre:'16. Unir tablas',ejercicios:[
+E('Une ventas con paises: cuántas filas',[...IMP,'p','=','pd','.','read_csv','(',"'paises.csv'",')','⏎','m','=','df','.','merge','(','p',',','on','=','\'pais\'',')','⏎','print','(','len','(','m',')',')'],'4'),
+E('Capital de la primera fila unida',[...IMP,'p','=','pd','.','read_csv','(',"'paises.csv'",')','⏎','m','=','df','.','merge','(','p',',','on','=','\'pais\'',')','⏎','print','(','m','[',"'capital'",']','.','iloc','[','0',']',')'],'CDMX'),
+E('Cuántas columnas trae la unión',[...IMP,'p','=','pd','.','read_csv','(',"'paises.csv'",')','⏎','m','=','df','.','merge','(','p',',','on','=','\'pais\'',')','⏎','print','(','len','(','m','.','columns',')',')'],'3'),
+E('Cuántas capitales distintas',[...IMP,'p','=','pd','.','read_csv','(',"'paises.csv'",')','⏎','m','=','df','.','merge','(','p',',','on','=','\'pais\'',')','⏎','print','(','m','[',"'capital'",']','.','nunique','(',')',')'],'3'),
+E('SOLO: une y cuenta filas',[...IMP,'p','=','pd','.','read_csv','(',"'paises.csv'",')','⏎','m','=','df','.','merge','(','p',',','on','=','\'pais\'',')','⏎','print','(','len','(','m',')',')'],'4',true)]},
+{nombre:'17. Pivote',ejercicios:[
+E('Pivote: suma de México',[...IMP,'t','=','df','.','pivot_table','(','index','=','\'pais\'',',','values','=','\'ventas\'',',','aggfunc','=','\'sum\'',')','⏎','print','(','t','[',"'ventas'",']','[',"'Mexico'",']',')'],'400'),
+E('Pivote: promedio de México',[...IMP,'t','=','df','.','pivot_table','(','index','=','\'pais\'',',','values','=','\'ventas\'',',','aggfunc','=','\'mean\'',')','⏎','print','(','t','[',"'ventas'",']','[',"'Mexico'",']',')'],'200.0'),
+E('Cuántas filas trae el pivote',[...IMP,'t','=','df','.','pivot_table','(','index','=','\'pais\'',',','values','=','\'ventas\'',',','aggfunc','=','\'sum\'',')','⏎','print','(','len','(','t',')',')'],'3'),
+E('Pivote: suma de Chile',[...IMP,'t','=','df','.','pivot_table','(','index','=','\'pais\'',',','values','=','\'ventas\'',',','aggfunc','=','\'sum\'',')','⏎','print','(','t','[',"'ventas'",']','[',"'Chile'",']',')'],'150'),
+E('SOLO: pivote suma de México',[...IMP,'t','=','df','.','pivot_table','(','index','=','\'pais\'',',','values','=','\'ventas\'',',','aggfunc','=','\'sum\'',')','⏎','print','(','t','[',"'ventas'",']','[',"'Mexico'",']',')'],'400',true)]},
+{nombre:'18. Fechas',ejercicios:[
+E('Convierte fecha y di su tipo',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'fechas.csv'",')','⏎','df','[',"'fecha'",']','=','pd','.','to_datetime','(','df','[',"'fecha'",']',')','⏎','print','(','df','[',"'fecha'",']','.','dtype',')'],'datetime64[ns]'),
+E('Mes de la primera fecha',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'fechas.csv'",')','⏎','df','[',"'fecha'",']','=','pd','.','to_datetime','(','df','[',"'fecha'",']',')','⏎','print','(','df','[',"'fecha'",']','.','dt','.','month','.','iloc','[','0',']',')'],'1'),
+E('Año de la última fecha',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'fechas.csv'",')','⏎','df','[',"'fecha'",']','=','pd','.','to_datetime','(','df','[',"'fecha'",']',')','⏎','print','(','df','[',"'fecha'",']','.','dt','.','year','.','iloc','[','2',']',')'],'2026'),
+E('Ventas de enero agrupadas',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'fechas.csv'",')','⏎','df','[',"'fecha'",']','=','pd','.','to_datetime','(','df','[',"'fecha'",']',')','⏎','df','[',"'mes'",']','=','df','[',"'fecha'",']','.','dt','.','month','⏎','print','(','df','.','groupby','(',"'mes'",')','[',"'ventas'",']','.','sum','(',')','[','1',']',')'],'300'),
+E('SOLO: mes de la primera fecha',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'fechas.csv'",')','⏎','df','[',"'fecha'",']','=','pd','.','to_datetime','(','df','[',"'fecha'",']',')','⏎','print','(','df','[',"'fecha'",']','.','dt','.','month','.','iloc','[','0',']',')'],'1',true)]},
+{nombre:'19. Texto',ejercicios:[
+E('Primer país en mayúsculas',[...IMP,'print','(','df','[',"'pais'",']','.','str','.','upper','(',')','.','iloc','[','0',']',')'],'MEXICO'),
+E('Cuántos países traen ex',[...IMP,'print','(','df','[',"'pais'",']','.','str','.','contains','(',"'ex'",')','.','sum','(',')',')'],'2'),
+E('Cuántas letras trae Mexico',[...IMP,'print','(','df','[',"'pais'",']','.','str','.','len','(',')','.','iloc','[','0',']',')'],'6'),
+E('Segundo país en minúsculas',[...IMP,'print','(','df','[',"'pais'",']','.','str','.','lower','(',')','.','iloc','[','1',']',')'],'peru'),
+E('SOLO: primer país en mayúsculas',[...IMP,'print','(','df','[',"'pais'",']','.','str','.','upper','(',')','.','iloc','[','0',']',')'],'MEXICO',true)]},
+{nombre:'20. Apply',ejercicios:[
+E('Doble con apply y lambda',[...IMP,'print','(','df','[',"'ventas'",']','.','apply','(','lambda','x',':','x','*','2',')','.','sum','(',')',')'],'1500'),
+E('Letras de cada país con apply',[...IMP,'print','(','df','[',"'pais'",']','.','apply','(','len',')','.','sum','(',')',')'],'21'),
+E('Mas 10 con map y lambda',[...IMP,'print','(','df','[',"'ventas'",']','.','map','(','lambda','x',':','x','+','10',')','.','sum','(',')',')'],'790'),
+E('Mitad con apply',[...IMP,'print','(','df','[',"'ventas'",']','.','apply','(','lambda','x',':','x','/','2',')','.','sum','(',')',')'],'375.0'),
+E('SOLO: doble con apply',[...IMP,'print','(','df','[',"'ventas'",']','.','apply','(','lambda','x',':','x','*','2',')','.','sum','(',')',')'],'1500',true)]},
+{nombre:'21. Duplicados',ejercicios:[
+E('Países repetidos',[...IMP,'print','(','df','[',"'pais'",']','.','duplicated','(',')','.','sum','(',')',')'],'1'),
+E('Un renglón por país',[...IMP,'print','(','len','(','df','.','drop_duplicates','(','subset','=','\'pais\'',')',')',')'],'3'),
+E('Filas repetidas completas',[...IMP,'print','(','df','.','duplicated','(',')','.','sum','(',')',')'],'0'),
+E('Sin duplicados completos',[...IMP,'print','(','len','(','df','.','drop_duplicates','(',')',')',')'],'4'),
+E('SOLO: países repetidos',[...IMP,'print','(','df','[',"'pais'",']','.','duplicated','(',')','.','sum','(',')',')'],'1',true)]},
+{nombre:'22. Tipos',ejercicios:[
+E('Ventas a decimal: su tipo',[...IMP,'print','(','df','[',"'ventas'",']','.','astype','(','float',')','.','dtype',')'],'float64'),
+E('Ventas a texto, primera',[...IMP,'print','(','df','[',"'ventas'",']','.','astype','(','str',')','.','iloc','[','0',']',')'],'100'),
+E('Suma ya como entero',[...IMP,'print','(','df','[',"'ventas'",']','.','astype','(','int',')','.','sum','(',')',')'],'750'),
+E('País a texto: su tipo',[...IMP,'print','(','df','[',"'pais'",']','.','astype','(','str',')','.','dtype',')'],'object'),
+E('SOLO: ventas a decimal, su tipo',[...IMP,'print','(','df','[',"'ventas'",']','.','astype','(','float',')','.','dtype',')'],'float64',true)]},
+{nombre:'23. Ventanas',ejercicios:[
+E('Promedio móvil de 2, segundo',[...IMP,'print','(','df','[',"'ventas'",']','.','rolling','(','2',')','.','mean','(',')','.','iloc','[','1',']',')'],'150.0'),
+E('Suma móvil de 2, última',[...IMP,'print','(','df','[',"'ventas'",']','.','rolling','(','2',')','.','sum','(',')','.','iloc','[','3',']',')'],'450.0'),
+E('Suma acumulada, última',[...IMP,'print','(','df','[',"'ventas'",']','.','cumsum','(',')','.','iloc','[','3',']',')'],'750'),
+E('Cambio porcentual, segundo',[...IMP,'print','(','df','[',"'ventas'",']','.','pct_change','(',')','.','iloc','[','1',']',')'],'1.0'),
+E('SOLO: suma acumulada, última',[...IMP,'print','(','df','[',"'ventas'",']','.','cumsum','(',')','.','iloc','[','3',']',')'],'750',true)]},
+{nombre:'24. Exportar',ejercicios:[
+E('Guarda salida.csv',[...IMP,'df','.','to_csv','(',"'salida.csv'",',','index','=','False',')','⏎','print','(',"'listo'",')'],'listo'),
+E('Guarda y vuelve a leer',[...IMP,'df','.','to_csv','(',"'salida.csv'",',','index','=','False',')','⏎','print','(','len','(','pd','.','read_csv','(',"'salida.csv'",')',')',')'],'4'),
+E('Columnas de lo guardado',[...IMP,'df','.','to_csv','(',"'salida.csv'",',','index','=','False',')','⏎','print','(','list','(','pd','.','read_csv','(',"'salida.csv'",')','.','columns',')',')'],"['pais', 'ventas']"),
+E('Suma de lo guardado',[...IMP,'df','.','to_csv','(',"'salida.csv'",',','index','=','False',')','⏎','print','(','pd','.','read_csv','(',"'salida.csv'",')','[',"'ventas'",']','.','sum','(',')',')'],'750'),
+E('SOLO: guarda y vuelve a leer',[...IMP,'df','.','to_csv','(',"'salida.csv'",',','index','=','False',')','⏎','print','(','len','(','pd','.','read_csv','(',"'salida.csv'",')',')',')'],'4',true)]},
+{nombre:'25. Proyecto final',ejercicios:[
+E('Dataset sucio: cuántas filas',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'sucio.csv'",')','⏎','print','(','len','(','df',')',')'],'5'),
+E('Cuántos huecos trae',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'sucio.csv'",')','⏎','print','(','df','.','isna','(',')','.','sum','(',')','.','sum','(',')',')'],'1'),
+E('Sin huecos, cuántas quedan',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'sucio.csv'",')','⏎','print','(','len','(','df','.','dropna','(',')',')',')'],'4'),
+E('Limpio completo: suma ventas',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'sucio.csv'",')','⏎','print','(','df','.','dropna','(',')','.','drop_duplicates','(',')','[',"'ventas'",']','.','sum','(',')',')'],'550.0'),
+E('SOLO: limpia y suma ventas',['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'sucio.csv'",')','⏎','print','(','df','.','dropna','(',')','.','drop_duplicates','(',')','[',"'ventas'",']','.','sum','(',')',')'],'550.0',true)]}
+];
+// Explicaciones de chamba: una línea por ejercicio, qué te pediría un jefe.
+const EXPL=[
+['print muestra resultados en pantalla, es tu forma de ver qué hizo el código.','Las comillas dicen: esto es texto, no un número ni una orden.','Sin comillas es número y Python puede operar con él.','Otro número, misma idea: lo que no lleva comillas se calcula.','Texto guardado tal cual, así se escriben nombres y etiquetas.','Python calcula antes de imprimir, como una calculadora.','Sin ayuda: texto entre comillas dentro del print.'],
+['Una variable es una caja con nombre: guardas un dato y lo reutilizas.','En chamba guardarías ventas, precios, totales, con nombre claro.','Así se calcula un ingreso: precio por cantidad, sin calculadora.','Las variables también guardan texto, como un país o un cliente.','Utilidad es ventas menos gastos: esto ya es tu primera cuenta de negocio.','Puedes reasignar: la caja guarda el último valor que le metas.','Sin ayuda: guarda, luego imprime la caja.'],
+['Una lista guarda muchos datos en orden, como una columna de Excel.','Python cuenta desde 0: el primer elemento es el [0].','El [1] es el segundo. Este detalle tumba a medio mundo en entrevistas.','len cuenta elementos: ¿cuántos registros traigo?','sum suma la lista entera sin que sumes a mano.','Las listas también guardan texto: países, clientes, productos.','Sin ayuda: corchetes, comas, y a imprimir.'],
+['if decide: si se cumple la condición, hace algo. Así se ponen alertas.','Comparar contra un umbral es lo que hace un reporte diario.','Ojo: == compara, = guarda. Confundirlos es error clásico.','Mezclas lista con condición: revisar el primer dato contra una meta.','>= es mayor o igual: la meta se cumple también empatando.','Detectar ventas bajas a tiempo es literalmente una chamba.','Sin ayuda: condición, dos puntos, sangría.'],
+['for repite una orden por cada elemento: adiós copiar y pegar.','range(3) cuenta 0, 1, 2. Sirve pa repetir algo n veces.','Recorrer nombres es lo mismo que recorrer ventas.','Dentro del ciclo puedes operar cada elemento, como subir precios 100%.','range(1,4) empieza en 1 y se detiene antes del 4.','Tres ventas, tres vueltas, cero esfuerzo extra.','Sin ayuda: for, variable, in, lista, dos puntos.'],
+['pandas es la herramienta de tablas en Python. Se importa como pd, siempre.','read_csv abre el archivo que te mandó tu jefe. len dice cuántas filas trae.','Antes de trabajar, revisa qué columnas trae el archivo. Nunca asumas.','Sumar una columna entera: esto en Excel es una fórmula, aquí es una línea.','Sin ayuda: importar, leer, contar filas. El ritual de cada mañana.'],
+['head te enseña las primeras filas pa ver si el archivo viene bien.','tail es el final del archivo, ahí se esconden los totales raros.','shape es filas por columnas: el tamaño real de tu base.','max encuentra la venta más alta sin ordenar nada.','Sin ayuda: shape, con paréntesis.'],
+['dtype dice qué tipo de dato es la columna. Si ventas sale object, viene sucia.','object es texto. Los nombres de país siempre son object.','isna marca huecos. Contarlos es el primer paso de limpiar.','mean es el promedio de la columna, directo.','Sin ayuda: columna, punto, mean.'],
+['Filtrar es quedarte solo con las filas que cumplen algo, como en Excel pero en código.','Filtras México y sumas: la pregunta más común de cualquier jefe.','iloc[0] agarra la primera fila del resultado.','Filtrar por monto: ventas grandes, clientes VIP, lo que te pidan.','Sin ayuda: filtro entre corchetes y luego sum.'],
+['& es Y: las dos condiciones al mismo tiempo. Cada una va entre paréntesis.','México y ventas altas: segmentar así es trabajo diario de analista.','| es O: México o Perú, cualquiera de los dos entra.','Entre 100 y 200 se escribe con dos condiciones unidas por &.','Sin ayuda: paréntesis, &, paréntesis.'],
+['groupby junta las filas por país y suma cada montón. Esto es LA herramienta.','size cuenta cuántas filas hay por grupo: registros por país.','Promedio por grupo: ¿qué país vende mejor en promedio?','El máximo por grupo: la mejor venta de cada país.','Sin ayuda: groupby, columna, sum.'],
+['sort_values ordena la tabla. La primera fila es la venta menor.','ascending=False ordena al revés: arriba queda el mayor, como un top.','También ordena texto, alfabéticamente.','La última fila ordenada es el máximo, otra forma de llegar.','Sin ayuda: sort_values con ascending=False.'],
+['Los archivos reales traen huecos. Primero se cuentan, luego se decide.','dropna quita filas incompletas. Úsalo cuando el hueco no se puede inventar.','fillna rellena el hueco, aquí con 0: como decir no vendió nada.','Rellenar con 200 es suponer un valor típico. La decisión es tuya, no del código.','Sin ayuda: dropna y len pa contar las que quedan.'],
+['Crear columnas es calcular: doble, impuesto, margen, lo que pida el reporte.','Sumar 10 a toda la columna de una vez, sin ciclo.','Dividir entre 2 toda la columna: porcentajes y mitades así se hacen.','Contar columnas confirma que tu columna nueva sí se creó.','Sin ayuda: df[corchete] igual a la operación.'],
+['value_counts cuenta cuántas veces sale cada valor: el resumen más pedido.','nunique dice cuántos valores distintos hay: ¿cuántos países traigo?','La mediana resiste valores extremos mejor que el promedio.','agg aplica una función de resumen por nombre, útil con varias a la vez.','Sin ayuda: value_counts y el valor entre corchetes.'],
+['merge une dos tablas por una columna común, como el BUSCARV pero bien.','Ya unidas, cada venta trae su capital. Así se enriquecen datos.','La unión suma columnas: ventas más capital.','Contar distintos después de unir confirma que no se duplicó nada raro.','Sin ayuda: merge con on igual a la columna común.'],
+['pivot_table es la tabla dinámica de Excel, en código y reproducible.','El mismo pivote con promedio en vez de suma.','Una fila por país: el resumen que va en la presentación.','Leer un valor del pivote es corchete y corchete.','Sin ayuda: index, values, aggfunc.'],
+['Las fechas llegan como texto. to_datetime las convierte pa poder operarlas.','Ya convertida, .dt.month saca el mes de cada fecha.','Y .dt.year saca el año. Así se agrupa por periodo.','Ventas por mes: la gráfica que todo jefe pide cada cierre.','Sin ayuda: convertir primero, luego .dt.month.'],
+['.str.upper pasa texto a mayúsculas: limpiar nombres inconsistentes.','contains busca texto dentro de texto: ¿cuántos traen ex?','len sobre texto cuenta letras, útil pa detectar claves mal capturadas.','lower a minúsculas: homogeneizar antes de agrupar.','Sin ayuda: .str.upper y iloc.'],
+['apply aplica una función a cada valor. lambda es una función chiquita al vuelo.','apply(len) mide cada texto sin escribir ciclo.','map hace lo mismo sobre una columna: transformar valor por valor.','Cuando la operación no es simple, lambda la resuelve.','Sin ayuda: apply, lambda, x, dos puntos.'],
+['duplicated marca repetidos. En bases reales siempre hay.','drop_duplicates con subset deja un renglón por país.','Filas idénticas completas: el duplicado más descarado.','Quitar duplicados antes de sumar evita contar doble.','Sin ayuda: duplicated y sum pa contarlos.'],
+['astype convierte tipos: ventas a decimal pa operar sin sorpresas.','A texto cuando el número es clave o código, no cantidad.','Convertir a entero antes de sumar deja el resultado limpio.','Confirmar el tipo después de convertir es hábito de gente cuidadosa.','Sin ayuda: astype(float) y dtype.'],
+['rolling es ventana móvil: promedio de los últimos 2, como en series de tiempo.','Suma móvil: tendencia sin ruido de un solo día.','cumsum es acumulado: cuánto llevamos en el año, renglón por renglón.','pct_change es crecimiento porcentual, el pan del economista.','Sin ayuda: cumsum y la última fila.'],
+['to_csv guarda tu tabla limpia. index=False pa no guardar numeritos de más.','Guardar y volver a leer confirma que el archivo quedó bien.','Las columnas guardadas son las que recibirá quien siga.','La suma después de guardar debe coincidir: control de calidad.','Sin ayuda: to_csv, read_csv, len.'],
+['Proyecto final: un dataset sucio como los de verdad. Primero, su tamaño.','Contar huecos antes de tocar nada.','Quitar huecos y ver cuántas filas sobreviven.','Limpiar completo y sumar: esto es una prueba técnica de contratación.','Sin ayuda: dropna, drop_duplicates, sum. Ya eres de los que saben.']
+];
 const MUNDOS=[
 {nombre:'🥚 Mundo 1 · El Nido',secciones:[{nombre:'Python base',desde:0,hasta:4}]},
 {nombre:'🐼 Mundo 2 · pandas',secciones:[
