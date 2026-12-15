@@ -18,10 +18,9 @@
 <header>
 <h1>🐍 PYTHON DATA QUEST</h1>
 <button id="btnLogin">🔑 ENTRAR CON GOOGLE</button>
-<div id="niveles"></div>
-<div id="selectores">
-<select id="selTema" title="Tema de la serpiente"></select>
-<select id="selFondo" title="Fondo del tablero"></select>
+<div id="menu">
+<button id="btnMapa">🗺️ MAPA</button>
+<button id="btnTienda">🛒 TIENDA · 🪙 <span id="saldo">0</span></button>
 </div>
 </header>
 <main>
@@ -35,6 +34,7 @@
 </div>
 <div id="tipeo">
 <div class="caja">
+<pre id="codigoGuia"></pre>
 <p>✍️ Ahora tiéalo tú, igualito:</p>
 <textarea id="txtTipeo" rows="4" placeholder="escribe el código aquí"></textarea>
 <br>
@@ -52,11 +52,49 @@
 <span id="estadoPython">🐍 cargando Python...</span>
 <button id="btnPausa" class="redondo" title="Pausa">⏸</button>
 </div>
+
+<div id="bienvenida">
+<div class="caja">
+<div id="iconoBienvenida">🐍</div>
+<h2>PYTHON DATA QUEST</h2>
+<p id="textoBienvenida">Come el código en orden, ejecútalo y tiéalo tú.</p>
+<p class="poderes">🐼 vida extra · ∂ tiempo lento<br>🏦 el banco te rescata</p>
+<p id="estadoBienvenida">🐍 Cargando Python...</p>
+<button id="btnJugar">▶ JUGAR</button>
+</div>
+</div>
+
+<div id="mapa">
+<div class="caja">
+<button class="cerrar" data-cierra="mapa">✕</button>
+<h2>🗺️ Mapa</h2>
+<div id="mundos"></div>
+</div>
+</div>
+
+<div id="tienda">
+<div class="caja">
+<button class="cerrar" data-cierra="tienda">✕</button>
+<h2>🛒 Tienda · 🪙 <span id="saldoTienda">0</span></h2>
+<p class="nota">Ganas tokens terminando ejercicios. El SOLO paga doble.</p>
+<h3>🐍 Temas de la serpiente</h3>
+<div id="tiendaTemas"></div>
+<h3>🖼️ Fondos del tablero</h3>
+<div id="tiendaFondos"></div>
+</div>
+</div>
+
 <script src="script.js"></script>
 <script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
+function pintarConexion(){
+  if (!navigator.onLine) document.getElementById('btnLogin').textContent = '📴 SIN CONEXIÓN';
+}
+window.addEventListener('offline', pintarConexion);
+window.addEventListener('online', () => location.reload());
+pintarConexion();
 </script>
 </body>
 </html>
