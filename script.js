@@ -1,6 +1,6 @@
 // PYTHON DATA QUEST - 10 niveles: Python base + pandas
 // + potenciadores: panda, estrella, escudo + Python precargado
-// + serpiente de cuadros pegados, cabeza del mismo tamaño
+// + serpiente de cuadros pegados, ojos dos bolas rojas
 const $=id=>document.getElementById(id);
 const E=(mision,tokens,espera,solo)=>({mision,tokens,espera,solo:!!solo});
 const NIVELES=[
@@ -283,8 +283,8 @@ ctx.fillText(p.tipo==='panda'?'🐼':'⭐',p.x*CELDA+CELDA/2,p.y*CELDA+30);
 });
 dibujarSerpiente();
 }
-// Serpiente de cuadros como antes, pero encimados pa que se vean
-// una sola. Cabeza del mismo tamaño, ojos del tema, cejas bajas.
+// Serpiente de cuadros pegados, cabeza del mismo tamaño.
+// Cara: nomás dos bolas, sin cejas ni boca.
 function dibujarSerpiente(){
 for(let i=serpiente.length-1;i>=0;i--){
 const s=serpiente[i];
@@ -300,19 +300,10 @@ ctx.fill();
 const c=serpiente[0],cx=c.x*CELDA+20,cy=c.y*CELDA+20;
 const px=dir.y,py=dir.x;
 [-1,1].forEach(lado=>{
-const ex=cx+dir.x*7+px*9*lado,ey=cy+dir.y*7+py*9*lado;
-ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex,ey,7,0,7);ctx.fill();
-ctx.fillStyle=tema().ojos;ctx.beginPath();ctx.arc(ex+dir.x*2,ey+dir.y*2,4,0,7);ctx.fill();
-ctx.strokeStyle='#5d4037';ctx.lineWidth=3;ctx.lineCap='round';
-ctx.beginPath();
-ctx.moveTo(ex-px*6*lado-dir.x*5,ey-py*6*lado-dir.y*5);
-ctx.lineTo(ex+px*5*lado+dir.x*4,ey+py*5*lado+dir.y*4);
-ctx.stroke();
+const ex=cx+dir.x*5+px*9*lado,ey=cy+dir.y*5+py*9*lado;
+ctx.fillStyle=tema().ojos;
+ctx.beginPath();ctx.arc(ex,ey,5,0,7);ctx.fill();
 });
-ctx.strokeStyle='#5d4037';ctx.lineWidth=3;
-ctx.beginPath();
-ctx.arc(cx+dir.x*8,cy+dir.y*8,6,Math.atan2(dir.y,dir.x)-1.1,Math.atan2(dir.y,dir.x)+1.1);
-ctx.stroke();
 if(escudoActivo){ctx.strokeStyle='#4fc3f7';ctx.lineWidth=3;
 ctx.beginPath();ctx.arc(cx,cy,24,0,7);ctx.stroke();}
 }
