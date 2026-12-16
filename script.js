@@ -210,10 +210,10 @@ n.ejercicios=[...cinco,...solos];
 EXPL[idx]=(EXPL[idx]||[]).slice(0,5);
 while(EXPL[idx].length<10)EXPL[idx].push('Sin ayuda: tiéalo de cero, nombres y valores como dice la misión.');
 });
-// Mini clases
-EXPL[1][0]='🐍 Mini clase: en Python guardas datos en variables, cajas con nombre. El = no es igual que en mate: mete el valor de la derecha en la caja de la izquierda. Todo lo demás, listas, if, for, pandas, se construye sobre cajas con nombre.';
-EXPL[6][0]='🐼 Mini clase: pandas trabaja tablas como Excel, pero con código. La tabla vive en df, corto de DataFrame. Tiene columnas con nombre, pais y ventas, y filas abajo. head() es mirar antes de tocar: primero ves la tabla, luego la trabajas.';
-EXPL[6][1]='🐼 Anatomía de un df: df.columns dice qué columnas trae, df.shape cuántas filas y columnas, df.head() enseña las primeras. Y ojo con los cuadros grises del tablero: son NaN, huecos sin dato. Te quitan vida porque un NaN contamina cualquier cálculo. El dropna() verde los limpia todos.';
+// Mini clases: disclaimer con historia, en su lugar
+EXPL[0][1]='🐍 Mini clase: acabas de salir del huevo en El Nido y tu primera herramienta es print, tu forma de asomarte al mundo y ver qué hiciste. Ojo con las comillas: lo que va entre comillas es texto, una etiqueta, como el nombre de una presa. Sin comillas es número y Python puede operar con él. Confundirlos es el primer golpe que se da todo el que empieza, así que apréndelo aquí, chiquito, antes de tragar cosas grandes.';
+EXPL[5][0]='🐼 Mini clase: saliste de El Nido y llegaste a tierra de pandas, empezando como mapache, que ni panda es. Aquí las presas ya no son ratones, son tablas: ventas, precios, países, todo revuelto en archivos que las empresas guardan sin limpiar. pandas es la herramienta pa tragarte esas tablas, como Excel pero con código, y se importa como pd, siempre. La tabla va a vivir en df, corto de DataFrame. Acuérdate de ese nombre, lo vas a ver en todo el mundo.';
+EXPL[5][1]='🐼 Anatomía de tu presa: df es la tabla ya tragada, con columnas con nombre, pais y ventas, y filas abajo, una por cada dato. df.columns te dice qué columnas trae y len(df) cuántas filas, como contarle las costillas antes de digerir. Y cuidado con los cuadros grises del tablero: son NaN, huecos donde falta un dato, presa podrida por dentro. Te quitan vida porque un NaN contamina cualquier cálculo. El dropna() verde es escupir lo podrido y quedarte con la tabla limpia.';
 const MUNDOS=[
 {nombre:'🥚 Mundo 1 · El Nido',secciones:[{nombre:'Python base',desde:0,hasta:4}]},
 {nombre:'🐼 Mundo 2 · pandas',secciones:[
