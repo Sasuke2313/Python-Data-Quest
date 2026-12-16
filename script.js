@@ -196,6 +196,24 @@ const EXPL=[
 ['to_csv guarda tu tabla limpia. index=False pa no guardar numeritos de más.','Guardar y volver a leer confirma que el archivo quedó bien.','Las columnas guardadas son las que recibirá quien siga.','La suma después de guardar debe coincidir: control de calidad.','Sin ayuda: to_csv, read_csv, len.'],
 ['Proyecto final: un dataset sucio como los de verdad. Primero, su tamaño.','Contar huecos antes de tocar nada.','Quitar huecos y ver cuántas filas sobreviven.','Limpiar completo y sumar: esto es una prueba técnica de contratación.','Sin ayuda: dropna, drop_duplicates, sum. Ya eres de los que saben.']
 ];
+// ===== 10 por nivel: 5 guiados + 5 solos =====
+NIVELES.forEach((n,idx)=>{
+const guiados=n.ejercicios.filter(e=>!e.solo);
+const soloViejo=n.ejercicios.find(e=>e.solo);
+let cinco=guiados.slice(0,5);
+if(cinco.length<5&&soloViejo)cinco.push({mision:soloViejo.mision.replace(/^SOLO: /,''),tokens:soloViejo.tokens,espera:soloViejo.espera,solo:false});
+let fuenteSolos;
+if(guiados.length>=6&&soloViejo)fuenteSolos=[guiados[5],soloViejo,guiados[2],guiados[3],guiados[4]];
+else fuenteSolos=cinco;
+const solos=fuenteSolos.map(e=>({mision:e.mision.startsWith('SOLO:')?e.mision:'SOLO: '+e.mision,tokens:e.tokens,espera:e.espera,solo:true}));
+n.ejercicios=[...cinco,...solos];
+EXPL[idx]=(EXPL[idx]||[]).slice(0,5);
+while(EXPL[idx].length<10)EXPL[idx].push('Sin ayuda: tiéalo de cero, nombres y valores como dice la misión.');
+});
+// Mini clases
+EXPL[1][0]='🐍 Mini clase: en Python guardas datos en variables, cajas con nombre. El = no es igual que en mate: mete el valor de la derecha en la caja de la izquierda. Todo lo demás, listas, if, for, pandas, se construye sobre cajas con nombre.';
+EXPL[6][0]='🐼 Mini clase: pandas trabaja tablas como Excel, pero con código. La tabla vive en df, corto de DataFrame. Tiene columnas con nombre, pais y ventas, y filas abajo. head() es mirar antes de tocar: primero ves la tabla, luego la trabajas.';
+EXPL[6][1]='🐼 Anatomía de un df: df.columns dice qué columnas trae, df.shape cuántas filas y columnas, df.head() enseña las primeras. Y ojo con los cuadros grises del tablero: son NaN, huecos sin dato. Te quitan vida porque un NaN contamina cualquier cálculo. El dropna() verde los limpia todos.';
 const MUNDOS=[
 {nombre:'🥚 Mundo 1 · El Nido',secciones:[{nombre:'Python base',desde:0,hasta:4}]},
 {nombre:'🐼 Mundo 2 · pandas',secciones:[
@@ -404,6 +422,7 @@ const COLS=esAncha?22:16,FILAS=esAncha?10:12;
 cv.width=COLS*CELDA;cv.height=FILAS*CELDA;
 let serpiente,dir,dirNueva,comidas,indice,vidas,timer,ejercicio,pausado=true;
 let poderes=[],pasos=0,pandaEnPaso=-1,derivadaEnPaso=-1;
+let obstaculos=[],crecerPendiente=0,dropnaEnPaso=-1;
 let escudoActivo=false,escudoPendiente=false,lentoHasta=0;
 let empezado=false,mensajePendiente='',presa=null,rondaConError=false;
 let historiaYaMostrada=-1;
@@ -440,12 +459,13 @@ const lejos=comidas.every(s=>Math.abs(s.x-c.x)+Math.abs(s.y-c.y)>=3);
 if(!serpiente.some(s=>s.x===c.x&&s.y===c.y)
 &&!comidas.some(s=>s.x===c.x&&s.y===c.y)
 &&!poderes.some(s=>s.x===c.x&&s.y===c.y)
+&&!obstaculos.some(s=>s.x===c.x&&s.y===c.y)
 &&!prohibidas.has(c.x+','+c.y)
 &&(lejos||intentos>80))return c;
 }
 }
 // Reinicia velocidad serpiente
-function reiniciarTimer(){clearInterval(timer);timer=setInterval(mover,Date.now()<lentoHasta?440:220);}
+function reiniciarTimer(){const n=progreso.nivel;const base=n<5?240:n<10?200:n<17?180:160;clearInterval(timer);timer=setInterval(mover,Date.now()<lentoHasta?440:base);}
 // Actualiza pantalla bienvenida
 function pintarBienvenida(){
 $('especie').textContent=especie()+(progreso.datasets.length?' · '+progreso.datasets.length+' datasets capturados':'');
@@ -474,7 +494,8 @@ if(progreso.ejercicio>=NIVELES[progreso.nivel].ejercicios.length)progreso.ejerci
 ejercicio=NIVELES[progreso.nivel].ejercicios[progreso.ejercicio];
 }
 serpiente=[{x:8,y:6},{x:7,y:6},{x:6,y:6}];dir=dirNueva={x:1,y:0};
-vidas=vidasDelMundo();comidas=[];poderes=[];pasos=0;lentoHasta=0;rondaConError=false;
+vidas=vidasDelMundo();comidas=[];poderes=[];obstaculos=[];crecerPendiente=0;pasos=0;lentoHasta=0;rondaConError=false;
+dropnaEnPaso=25+Math.floor(Math.random()*30);
 escudoActivo=escudoPendiente;escudoPendiente=false;
 pandaEnPaso=15+Math.floor(Math.random()*45);
 const dado=1+Math.floor(Math.random()*20);
@@ -495,6 +516,7 @@ $('escudo').textContent=escudoActivo?'🏦':'';
 indice=0;pausado=!empezado;$('tipeo').style.display='none';
 colaTokens=ejercicio.tokens.map((t,i)=>({token:t,orden:i}));
 for(let i=0;i<8;i++)soltarComida();
+if(progreso.nivel>=5)for(let i=0;i<3;i++){const c=celdaLibre();obstaculos.push({x:c.x,y:c.y});}
 pintarCaja();
 }
 $('btnPausa').textContent=pausado?'▶':'⏸';
@@ -528,6 +550,7 @@ if(pausado)return;
 dir=dirNueva;pasos++;
 if(pasos===pandaEnPaso){const c=celdaLibre();poderes.push({x:c.x,y:c.y,tipo:'panda',expira:Date.now()+8000});}
 if(pasos===derivadaEnPaso){const c=celdaLibre();poderes.push({x:c.x,y:c.y,tipo:'derivada',expira:Date.now()+8000});}
+if(pasos===dropnaEnPaso&&obstaculos.length){const c=celdaLibre();poderes.push({x:c.x,y:c.y,tipo:'dropna',expira:Date.now()+10000});}
 poderes=poderes.filter(p=>Date.now()<p.expira);
 if(lentoHasta&&Date.now()>=lentoHasta){lentoHasta=0;reiniciarTimer();}
 const cabeza={x:serpiente[0].x+dir.x,y:serpiente[0].y+dir.y};
@@ -537,16 +560,23 @@ serpiente=[{x:8,y:6},{x:7,y:6},{x:6,y:6}];dir=dirNueva={x:1,y:0};dibujar();retur
 }
 serpiente.unshift(cabeza);
 let crecio=false;
+const io=obstaculos.findIndex(o=>o.x===cabeza.x&&o.y===cabeza.y);
+if(io>=0){
+obstaculos.splice(io,1);
+if(perderVida()){if(presa){terminarRonda(false);return;}alert('Un NaN te contaminó. Otra vez.');iniciarEjercicio();return;}
+$('salida').textContent='💥 ¡NaN! Dato faltante, -1 vida';
+}
 const ip=poderes.findIndex(p=>p.x===cabeza.x&&p.y===cabeza.y);
 if(ip>=0){
 const p=poderes.splice(ip,1)[0];sonidoPoder();crecio=true;
 if(p.tipo==='panda'){vidas++;$('salida').textContent='🐼 ¡Panda! +1 vida';}
 if(p.tipo==='derivada'){lentoHasta=Date.now()+10000;reiniciarTimer();$('salida').textContent='∂ ¡Derivada! Bajó la tasa de cambio: tiempo lento 10 seg';}
+if(p.tipo==='dropna'){obstaculos=[];$('salida').textContent='🧹 ¡dropna()! Tabla limpia, sin huecos';}
 pintarCaja();
 }
 const i=comidas.findIndex(c=>c.x===cabeza.x&&c.y===cabeza.y);
 if(i>=0){
-if(comidas[i].orden===indice){indice++;comidas.splice(i,1);soltarComida();sonidoComer();crecio=true;if(indice>=ejercicio.tokens.length)setTimeout(ejecutar,350);}
+if(comidas[i].orden===indice){indice++;comidas.splice(i,1);soltarComida();sonidoComer();crecio=true;if(progreso.nivel>=5)crecerPendiente++;if(indice>=ejercicio.tokens.length)setTimeout(ejecutar,350);}
 else{
 // Encierro del tablero no castiga
 const salidas=[[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dy])=>{
@@ -559,6 +589,7 @@ else if(perderVida()){if(presa){terminarRonda(false);return;}alert('Ese pedazo n
 }
 pintarCaja();
 }
+if(!crecio&&crecerPendiente>0){crecerPendiente--;crecio=true;}
 if(!crecio)serpiente.pop();
 dibujar();
 }
@@ -648,9 +679,15 @@ ctx.fillStyle=c.orden===indice?tema().siguiente:'#888';
 ctx.beginPath();ctx.roundRect(c.x*CELDA+CELDA/2-ancho/2,c.y*CELDA+8,ancho,24,8);ctx.fill();
 ctx.fillStyle='#000';ctx.fillText(c.token,c.x*CELDA+CELDA/2,c.y*CELDA+25);
 });
+obstaculos.forEach(o=>{
+ctx.fillStyle='#444';ctx.beginPath();ctx.roundRect(o.x*CELDA+3,o.y*CELDA+8,CELDA-6,24,8);ctx.fill();
+ctx.fillStyle='#ff5252';ctx.font='bold 14px Arial';ctx.fillText('NaN',o.x*CELDA+CELDA/2,o.y*CELDA+25);
+});
+ctx.font='bold 15px Arial';
 poderes.forEach(p=>{
 if(p.expira-Date.now()<2000&&Math.floor(Date.now()/250)%2)return;
 if(p.tipo==='panda'){ctx.font='26px Arial';ctx.fillText('🐼',p.x*CELDA+CELDA/2,p.y*CELDA+30);}
+else if(p.tipo==='dropna'){ctx.font='bold 13px Arial';ctx.fillStyle='#69f0ae';ctx.fillText('dropna()',p.x*CELDA+CELDA/2,p.y*CELDA+26);}
 else{ctx.font='bold 34px Arial';ctx.fillStyle='#ffd600';ctx.fillText('∂',p.x*CELDA+CELDA/2,p.y*CELDA+32);}
 });
 dibujarSerpiente();
