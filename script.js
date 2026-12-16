@@ -458,6 +458,15 @@ if(!ejercicio.solo){pausado=false;$('btnPausa').textContent='⏸';}
 else $('txtTipeo').focus();
 quizaHistoria();
 };
+// Cola de pedazos que esperan fuera del tablero (máximo 8 en pantalla)
+let colaTokens=[];
+function soltarComida(){
+if(!colaTokens.length)return;
+const item=colaTokens.shift();
+const c=celdaLibre();
+comidas.push({x:c.x,y:c.y,token:item.token,orden:item.orden});
+}
+
 // Prepara ejercicio actual
 function iniciarEjercicio(){
 if(!presa){
@@ -475,7 +484,7 @@ $('mision').textContent='🎯 '+ejercicio.mision;
 $('explicacion').textContent=presa?'':('💼 '+((EXPL[progreso.nivel]||[])[progreso.ejercicio]||''));
 $('salida').textContent=mensajePendiente;mensajePendiente='';
 if(ejercicio.solo){
-indice=ejercicio.tokens.length;pausado=true;
+indice=ejercicio.tokens.length;pausado=true;colaTokens=[];
 $('tipeo').style.display='flex';$('txtTipeo').value='';
 if(empezado)$('txtTipeo').focus();
 $('cajaCodigo').textContent='# sin ayuda, tiéalo de cero';
@@ -484,7 +493,8 @@ $('vidas').textContent='✍️';$('siguiente').textContent='Solo tipeo';
 $('escudo').textContent=escudoActivo?'🏦':'';
 }else{
 indice=0;pausado=!empezado;$('tipeo').style.display='none';
-ejercicio.tokens.forEach((t,i)=>{const c=celdaLibre();comidas.push({x:c.x,y:c.y,token:t,orden:i});});
+colaTokens=ejercicio.tokens.map((t,i)=>({token:t,orden:i}));
+for(let i=0;i<8;i++)soltarComida();
 pintarCaja();
 }
 $('btnPausa').textContent=pausado?'▶':'⏸';
@@ -532,7 +542,7 @@ pintarCaja();
 }
 const i=comidas.findIndex(c=>c.x===cabeza.x&&c.y===cabeza.y);
 if(i>=0){
-if(comidas[i].orden===indice){indice++;comidas.splice(i,1);sonidoComer();crecio=true;if(indice>=ejercicio.tokens.length)setTimeout(ejecutar,350);}
+if(comidas[i].orden===indice){indice++;comidas.splice(i,1);soltarComida();sonidoComer();crecio=true;if(indice>=ejercicio.tokens.length)setTimeout(ejecutar,350);}
 else{
 // Encierro del tablero no castiga
 const salidas=[[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dy])=>{
