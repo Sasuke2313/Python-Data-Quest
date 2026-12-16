@@ -1000,7 +1000,7 @@ $('tipeo').style.display='flex';$('txtTipeo').value='';$('txtTipeo').focus();
 // El paso a paso y la tabla quedan guardados, no se pintan hasta que el REVISAR salga bien
 resultadoPendiente=()=>pintarResultado(r.filasResultado,r.lineas,r.tablaResultado);
 }else{sonidoError();pintarResultado(r.filasResultado,r.lineas,r.tablaResultado);$('salida').textContent='❌ Salió: '+(r.salida.trim()||'(nada)')+' · Se esperaba: '+ejercicio.espera;}
-}catch(err){sonidoError();$('salida').textContent='❌ '+err.message.split('\n').slice(-2).join('\n');}
+}catch(err){sonidoError();alert(err.message);$('salida').textContent='❌ '+err.message;}
 }
 // Quita espacios pa comparar
 function normalizar(s){return s.replace(/\s+/g,'');}
