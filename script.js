@@ -708,22 +708,69 @@ toque=e.touches[0];
 document.querySelectorAll('#controles button').forEach(b=>b.onclick=()=>{
 ({up:()=>girar(0,-1),down:()=>girar(0,1),left:()=>girar(-1,0),right:()=>girar(1,0)})[b.dataset.dir]();
 });
+// Tabla de resultado: paso a paso, como en SQL
+function escaparHTML(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function pintarResultado(filas,lineas){
+const caja=$('resultado');if(!caja)return;
+if(!filas.length){caja.innerHTML='';return;}
+let h='<h3>📋 Resultado paso a paso</h3><table class="tablaVueltas"><tr><th>Paso</th><th>Línea</th><th>Variables</th><th>Imprimió</th></tr>';
+filas.forEach((f,i)=>{
+h+='<tr><td>'+(i+1)+'</td><td><code>'+escaparHTML((lineas[f.linea-1]||'').trim())+'</code></td><td>'+escaparHTML(f.vars||'—')+'</td><td>'+escaparHTML(f.imprimio||'')+'</td></tr>';
+});
+caja.innerHTML=h+'</table>';
+}
+
 // Ejecuta código en Python
 async function ejecutar(){
 if(ejercicio.solo){$('salida').textContent='Este es solo tipeo, pica REVISAR.';return;}
 if(indice<ejercicio.tokens.length){$('salida').textContent='Te faltan pedazos. Sigue comiendo.';return;}
 if(!pyodide){$('salida').textContent='Cargando Python...';await pyodideListo;}
 if(progreso.nivel>=5||presa)await cargarPandas();
+const codigo=codigoArmado();
+const lineas=codigo.split('\n');
+if($('resultado'))$('resultado').innerHTML='';
 let salida='';pyodide.setStdout({batched:s=>salida+=s+'\n'});
 try{
-await pyodide.runPythonAsync(codigoArmado());
+// Corre el código con rastreador: anota cada línea y sus variables
+pyodide.globals.set('__codigoPDQ',codigo);
+const json=await pyodide.runPythonAsync(`
+import sys, io, json, contextlib
+__filas=[];__buf=io.StringIO();__visto=[0]
+def __vars(loc):
+    d=[]
+    for k,v in loc.items():
+        if k.startswith('__'): continue
+        if isinstance(v,(int,float,str,bool)) or (isinstance(v,list) and len(v)<=8):
+            d.append(f"{k} = {v!r}")
+    return ", ".join(d)
+def __rastreador(frame,evento,arg):
+    if frame.f_code.co_filename!='<pdq>': return None
+    if evento in ('line','return') and len(__filas)<60:
+        texto=__buf.getvalue();nuevo=texto[__visto[0]:].strip();__visto[0]=len(texto)
+        if __filas and nuevo: __filas[-1]['imprimio']=nuevo
+        if evento=='line':
+            __filas.append({'linea':frame.f_lineno,'vars':__vars(frame.f_locals),'imprimio':''})
+    return __rastreador
+__ns={}
+try:
+    with contextlib.redirect_stdout(__buf):
+        sys.settrace(__rastreador)
+        exec(compile(__codigoPDQ,'<pdq>','exec'),__ns)
+finally:
+    sys.settrace(None)
+globals().update({k:v for k,v in __ns.items() if not k.startswith('__')})
+json.dumps({'filas':__filas,'salida':__buf.getvalue()})
+`);
+const datos=JSON.parse(json);
+salida=datos.salida;
+pintarResultado(datos.filas,lineas);
 let tabla='';
 try{tabla=await pyodide.runPythonAsync("'df' in globals() and df.to_string() or ''");}catch(e){}
 $('salida').textContent=(salida||'(no imprimió nada)')+(tabla?'\n'+tabla+'\n':'');
 if(salida.trim()===ejercicio.espera){
 sonidoAcierto();$('salida').textContent+='\n✅ ¡Correcto! Ahora tiéalo tú.';
 pausado=true;$('btnPausa').textContent='▶';
-$('codigoGuia').textContent=codigoArmado();
+$('codigoGuia').textContent=codigo;
 $('tipeo').style.display='flex';$('txtTipeo').value='';$('txtTipeo').focus();
 }else{sonidoError();$('salida').textContent+='\n❌ Se esperaba: '+ejercicio.espera;}
 }catch(err){sonidoError();$('salida').textContent='❌ '+err.message.split('\n').slice(-2).join('\n');}
