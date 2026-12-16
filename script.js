@@ -428,8 +428,7 @@ let empezado=false,mensajePendiente='',presa=null,rondaConError=false;
 let historiaYaMostrada=-1;
 // Vidas según el mundo
 function vidasDelMundo(){
-const n=progreso.nivel;
-return n<5?3:n<25?5:n<45?4:5;
+return 3;
 }
 // Muestra historia del mundo
 function quizaHistoria(){
@@ -778,6 +777,13 @@ const lineas=codigo.split('\n');
 if($('resultado'))$('resultado').innerHTML='';
 let salida='';pyodide.setStdout({batched:s=>salida+=s+'\n'});
 try{
+const esPandas=/pandas|read_csv|\bdf\b/.test(codigo);
+if(esPandas){
+// Camino rápido: sin rastreador, pandas se importa una vez y queda en caché
+await pyodide.runPythonAsync('import pandas as pd');
+await pyodide.runPythonAsync(codigo);
+pintarResultado(lineas.map((l,i)=>({linea:i+1,vars:'',imprimio:i===lineas.length-1?salida.trim():''})),lineas);
+}else{
 // Corre el código con rastreador: anota cada línea y sus variables
 pyodide.globals.set('__codigoPDQ',codigo);
 const json=await pyodide.runPythonAsync(`
@@ -811,8 +817,9 @@ json.dumps({'filas':__filas,'salida':__buf.getvalue()})
 const datos=JSON.parse(json);
 salida=datos.salida;
 pintarResultado(datos.filas,lineas);
+}
 let tabla='';
-try{tabla=await pyodide.runPythonAsync("'df' in globals() and df.to_string() or ''");}catch(e){}
+if(esPandas){try{tabla=await pyodide.runPythonAsync("'df' in globals() and df.to_string() or ''");}catch(e){}}
 $('salida').textContent=(salida||'(no imprimió nada)')+(tabla?'\n'+tabla+'\n':'');
 if(salida.trim()===ejercicio.espera){
 sonidoAcierto();$('salida').textContent+='\n✅ ¡Correcto! Ahora tiéalo tú.';
