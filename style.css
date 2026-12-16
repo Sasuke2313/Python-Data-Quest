@@ -106,3 +106,4 @@ button.nodo:disabled{cursor:default}
 .producto button:disabled{opacity:.4;cursor:default}
 
 @media(min-width:800px){#controles{display:none}}
+#juego{width:min(1100px,96vw);height:auto;display:block;margin:0 auto;touch-action:none;}
