@@ -712,25 +712,14 @@ toque=e.touches[0];
 document.querySelectorAll('#controles button').forEach(b=>b.onclick=()=>{
 ({up:()=>girar(0,-1),down:()=>girar(0,1),left:()=>girar(-1,0),right:()=>girar(1,0)})[b.dataset.dir]();
 });
-// Tabla de resultado: paso a paso, como en SQL
-function escaparHTML(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-function pintarResultado(filas,lineas){
-const caja=$('resultado');
-const caja2=$('resultadoTipeo');
-if(!filas.length){
-if(caja)caja.innerHTML='';
-if(caja2)caja2.innerHTML='';
-return;
-}
-let h='<h3>📋 Resultado paso a paso</h3><table class="tablaVueltas"><tr><th>Paso</th><th>Línea</th><th>Variables</th><th>Imprimió</th></tr>';
-filas.forEach((f,i)=>{
-h+='<tr><td>'+(i+1)+'</td><td><code>'+escaparHTML((lineas[f.linea-1]||'').trim())+'</code></td><td>'+escaparHTML(f.vars||'—')+'</td><td>'+escaparHTML(f.imprimio||'')+'</td></tr>';
-});
-h+='</table>';
-if(caja)caja.innerHTML=h;
-if(caja2)caja2.innerHTML=h;
-}
-
+/* Terminal de Python */
+.terminal{background:#000;border:2px solid #4a6b54;border-radius:10px;overflow:hidden;text-align:left}
+.termBarra{background:#173d27;color:#ffd600;font-size:12px;font-weight:bold;padding:5px 10px;border-bottom:2px solid #4a6b54}
+.terminal pre{margin:0;padding:10px;color:#7CFC00;font-family:monospace;font-size:13px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.termPrompt{color:#ffd600}
+.termVars{color:#9db8a6}
+.termSalida{color:#00e5ff}
+#resultado{background:none;border:none;padding:0}
 // Ejecuta código en Python
 async function ejecutar(){
 if(ejercicio.solo){$('salida').textContent='Este es solo tipeo, pica REVISAR.';return;}
