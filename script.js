@@ -576,6 +576,23 @@ return;
 $('historia').style.display='none';
 pausado=false;$('btnPausa').textContent='⏸';
 };
+// Reparte piezas sin esquinas
+function celdaLibre(){
+const prohibidas=new Set();
+for(let i=0;i<=4;i++)prohibidas.add((serpiente[0].x+dir.x*i)+','+(serpiente[0].y+dir.y*i));
+let intentos=0;
+while(true){
+intentos++;
+const c={x:1+Math.floor(Math.random()*(COLS-2)),y:1+Math.floor(Math.random()*(FILAS-2))};
+const lejos=comidas.every(s=>Math.abs(s.x-c.x)+Math.abs(s.y-c.y)>=3);
+if(!serpiente.some(s=>s.x===c.x&&s.y===c.y)
+&&!comidas.some(s=>s.x===c.x&&s.y===c.y)
+&&!poderes.some(s=>s.x===c.x&&s.y===c.y)
+&&!obstaculos.some(s=>s.x===c.x&&s.y===c.y)
+&&!prohibidas.has(c.x+','+c.y)
+&&(lejos||intentos>80))return c;
+}
+}
 // Reinicia velocidad serpiente
 function reiniciarTimer(){const n=progreso.nivel;const base=n<5?240:n<10?200:n<17?180:160;clearInterval(timer);timer=setInterval(mover,Date.now()<lentoHasta?440:base);}
 // Actualiza pantalla bienvenida
