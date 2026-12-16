@@ -46,7 +46,7 @@ E('Recorre países',['paises','=','[',"'Mexico'",',',"'Peru'",']','⏎','for','p
 E('Mezcla: imprime cada precio por 2',['precios','=','[','10',',','20',']','⏎','for','p','in','precios',':','⏎','⇥','print','(','p','*','2',')'],'20\n40'),
 E('Range del 1 al 3',['for','i','in','range','(','1',',','4',')',':','⏎','⇥','print','(','i',')'],'1\n2\n3'),
 E('Recorre tres ventas',['ventas','=','[','10',',','20',',','30',']','⏎','for','v','in','ventas',':','⏎','⇥','print','(','v',')'],'10\n20\n30'),
-E('SOLO: recorre [5, 6] e imprime cada uno',['numeros','=','[','5',',','6',']','⏎','for','n','in','numeros',':','⏎','⇥','print','(','n',')'],'5\n6',true)]},
+E('SOLO: guarda [5, 6] en numeros y recórrela con for n in numeros: imprimiendo n',['numeros','=','[','5',',','6',']','⏎','for','n','in','numeros',':','⏎','⇥','print','(','n',')'],'5\n6',true)]},
 {nombre:'6. Leer CSV',ejercicios:[
 E('Importa pandas como pd',['import','pandas','as','pd','⏎','print','(',"'listo'",')'],'listo'),
 E('Lee el archivo ventas.csv',[...IMP,'print','(','len','(','df',')',')'],'4'),
@@ -504,6 +504,10 @@ reiniciarTimer();dibujar();quizaHistoria();
 function codigoArmado(){
 return ejercicio.tokens.slice(0,indice).map(t=>t==='⏎'?'\n':t==='⇥'?'    ':t).join(' ').replace(/ ([(),:\[\]])/g,'$1').replace(/([(]) /g,'$1').replace(/\n /g,'\n');
 }
+// Arma el código completo del ejercicio, comido o no
+function codigoCompleto(){
+return ejercicio.tokens.map(t=>t==='⏎'?'\n':t==='⇥'?'    ':t).join(' ').replace(/ ([(),:\[\]])/g,'$1').replace(/([(]) /g,'$1').replace(/\n /g,'\n');
+}
 // Actualiza barra de código
 function pintarCaja(){
 const caja=$('cajaCodigo');
@@ -786,8 +790,8 @@ $('tipeo').style.display='flex';$('txtTipeo').value='';$('txtTipeo').focus();
 function normalizar(s){return s.replace(/\s+/g,'');}
 let avanzarPendiente=null;
 $('btnRevisar').onclick=()=>{
-if(normalizar($('txtTipeo').value)!==normalizar(codigoArmado())){
-sonidoError();rondaConError=true;alert('❌ Casi. Compáralo con el código de arriba.');return;
+if(normalizar($('txtTipeo').value)!==normalizar(codigoCompleto())){
+sonidoError();rondaConError=true;alert('❌ Casi. Compáralo con la misión, nombres incluidos.');return;
 }
 sonidoAcierto();
 $('btnRevisar').style.display='none';
@@ -798,6 +802,7 @@ $('tipeo').style.display='none';
 $('btnRevisar').style.display='inline-block';
 $('btnSiguiente').style.display='none';
 $('txtTipeo').disabled=false;
+pintarResultado([],[]);
 progreso.stats.tipeados++;
 if(presa){terminarRonda(!rondaConError);return;}
 escudoPendiente=vidas>=1;
