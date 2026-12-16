@@ -618,23 +618,17 @@ const dado=1+Math.floor(Math.random()*20);
 derivadaEnPaso=dado>=10?15+Math.floor(Math.random()*45):-1;
 $('tituloNivel').textContent=presa?'🎯 Presa del día · ronda '+(presa.ronda+1)+'/5 · aciertos '+presa.aciertos:NIVELES[progreso.nivel].nombre+' ('+(progreso.ejercicio+1)+'/'+NIVELES[progreso.nivel].ejercicios.length+')';
 $('mision').textContent='🎯 '+ejercicio.mision;
-$('explicacion').textContent=presa?'':('💼 '+((EXPL[progreso.nivel]||[])[progreso.ejercicio]||''));
+$('explicacion').textContent=(presa||ejercicio.solo)?'':('💼 '+((EXPL[progreso.nivel]||[])[progreso.ejercicio]||''));
 $('salida').textContent=mensajePendiente;mensajePendiente='';
-if(ejercicio.solo){
-indice=ejercicio.tokens.length;pausado=true;colaTokens=[];
-$('tipeo').style.display='flex';$('txtTipeo').value='';
-if(empezado)$('txtTipeo').focus();
-$('cajaCodigo').textContent='# sin ayuda, tiéalo de cero';
-$('codigoGuia').textContent='';
-$('vidas').textContent='✍️';$('siguiente').textContent='Solo tipeo';
-$('escudo').textContent=escudoActivo?'🏦':'';
-}else{
+// SOLO también se juega: nomás sin explicación, sin guía y sin decirte el siguiente pedazo
 indice=0;pausado=!empezado;$('tipeo').style.display='none';
 colaTokens=ejercicio.tokens.map((t,i)=>({token:t,orden:i}));
 for(let i=0;i<8;i++)soltarComida();
 if(progreso.nivel>=5)for(let i=0;i<3;i++){const c=celdaLibre();obstaculos.push({x:c.x,y:c.y});}
 pintarCaja();
-}
+$('codigoGuia').style.display=ejercicio.solo?'none':'';
+$('cajaCodigo').style.display=ejercicio.solo?'none':'';
+$('siguiente').style.display=ejercicio.solo?'none':'';
 $('btnPausa').textContent=pausado?'▶':'⏸';
 reiniciarTimer();dibujar();quizaHistoria();
 }
@@ -852,7 +846,7 @@ e.preventDefault();e.stopPropagation();
 $('btnSiguiente').click();
 return;
 }
-if(e.key===' '&&e.target.id==='txtTipeo'&&normalizar($('txtTipeo').value)===normalizar(codigoTipeo())){
+if(e.key===' '&&e.target.id==='txtTipeo'&&normalizar($('txtTipeo').value)===normalizar(codigoCompleto())){
 e.preventDefault();e.stopPropagation();
 $('btnRevisar').click();
 return;
@@ -907,7 +901,6 @@ if(html&&$('codigoGuia'))$('codigoGuia').style.display='none';
 }
 // Ejecuta código en Python
 async function ejecutar(){
-if(ejercicio.solo){$('salida').textContent='Este es solo tipeo, pica REVISAR.';return;}
 if(indice<ejercicio.tokens.length){$('salida').textContent='Te faltan pedazos. Sigue comiendo.';return;}
 if(!pyodide){$('salida').textContent='Cargando Python...';await pyodideListo;}
 if(progreso.nivel>=5||presa)await cargarPandas();
