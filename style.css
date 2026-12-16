@@ -107,3 +107,14 @@ button.nodo:disabled{cursor:default}
 
 @media(min-width:800px){#controles{display:none}}
 #juego{width:min(1100px,96vw);height:auto;display:block;margin:0 auto;touch-action:none;}
+/* Resultado paso a paso: tabla de vueltas del for */
+#resultado{max-width:640px;width:96vw;margin:8px auto 16px;background:rgba(4,18,10,.85);border:3px solid #ffd600;border-radius:12px;padding:10px;overflow-x:auto}
+#resultado:empty{display:none}
+#resultado h3{color:#ffd600;margin:2px 0 8px;font-size:16px;text-align:left}
+.tablaVueltas{width:100%;border-collapse:collapse;font-size:13px;font-family:monospace}
+.tablaVueltas th{background:#ffd600;color:#000;padding:6px 8px;text-align:left;border:1px solid #7a5c00}
+.tablaVueltas td{padding:6px 8px;text-align:left;border:1px solid #4a6b54;color:#eee;vertical-align:top;word-break:break-word}
+.tablaVueltas tr:nth-child(even) td{background:rgba(0,0,0,.35)}
+.tablaVueltas td:first-child{color:#9db8a6;text-align:center;width:38px}
+.tablaVueltas td code{color:#7CFC00}
+.tablaVueltas td:last-child{color:#00e5ff;font-weight:bold;white-space:pre-wrap}
