@@ -325,7 +325,7 @@ else fuenteSolos=cinco;
 const solos=fuenteSolos.map(e=>({mision:e.mision.startsWith('SOLO:')?e.mision:'SOLO: '+e.mision,tokens:e.tokens,espera:e.espera,solo:true}));
 n.ejercicios=[...cinco,...solos];
 EXPL[idx]=(EXPL[idx]||[]).slice(0,5);
-while(EXPL[idx].length<10)EXPL[idx].push('Sin ayuda: tiéalo de cero, nombres y valores como dice la misión.');
+while(EXPL[idx].length<10)EXPL[idx].push('Sin ayuda: tipealo de cero, nombres y valores como dice la misión.');
 });
 // Mini clases: disclaimer con historia, en su lugar
 EXPL[0][1]='🐍 Mini clase: acabas de salir del huevo en El Nido y tu primera herramienta es print, tu forma de asomarte al mundo y ver qué hiciste. Ojo con las comillas: lo que va entre comillas es texto, una etiqueta, como el nombre de una presa. Sin comillas es número y Python puede operar con él. Confundirlos es el primer golpe que se da todo el que empieza, así que apréndelo aquí, chiquito, antes de tragar cosas grandes.';
@@ -342,7 +342,7 @@ const MUNDOS=[
 {nombre:'🌊 Mundo 5 · El Mekong',bloqueado:'SQL desde Python · próximamente',secciones:[{nombre:'',desde:45,hasta:49}]}
 ];
 const HISTORIAS={
-0:{icono:'🥚',titulo:'El Nido',texto:'Acabas de salir del huevo. Eres una pitón bola de 1.2 metros y el mundo está lleno de datos que nadie ha ordenado. Las pitones no persiguen: esperan, eligen y tragan entero. Tú vas a hacer lo mismo con el código. Come cada pedazo en orden, ejecútalo, y luego tiéalo de memoria, porque lo que no tragas no es tuyo.'},
+0:{icono:'🥚',titulo:'El Nido',texto:'Acabas de salir del huevo. Eres una pitón bola de 1.2 metros y el mundo está lleno de datos que nadie ha ordenado. Las pitones no persiguen: esperan, eligen y tragan entero. Tú vas a hacer lo mismo con el código. Come cada pedazo en orden, ejecútalo, y luego tipealo de memoria, porque lo que no tragas no es tuyo.'},
 5:{icono:'🐼',titulo:'pandas',texto:'Saliste de El Nido. Aquí viven los pandas, y con ellos las tablas: ventas, precios, países, todo revuelto en archivos que las empresas guardan sin limpiar. Un economista sin pandas cuenta a mano. Tú vas a aprender a leer esas tablas, filtrarlas y resumirlas, empezando como mapache, que ni panda es, hasta volverte panda gigante.'},
 25:{icono:'🐀',titulo:'La Madriguera',texto:'Bajo tierra viven las ratas, cientos, iguales, en fila. Contarlas una por una es de humanos. Con numpy te las comes todas de una sentada: promedios, desviaciones y correlaciones sin perseguir a nadie.'},
 35:{icono:'🌳',titulo:'El Banyán',texto:'Sube. Desde las ramas se ve todo el claro y entiendes en un vistazo lo que en el suelo tardarías horas. Eso es graficar: convertir una tabla en algo que un jefe entiende en tres segundos.'},
@@ -896,7 +896,7 @@ document.querySelectorAll('#controles button').forEach(b=>b.onclick=()=>{
 // Anticheat: en el tipeo no se pega ni se arrastra, se escribe
 ['paste','drop'].forEach(ev=>$('txtTipeo').addEventListener(ev,e=>{
 e.preventDefault();sonidoError();
-alert('🚫 Sin pegar, tiéalo tú. Así se te queda.');
+alert('🚫 Sin pegar, tipealo tú. Así se te queda.');
 }));
 // Pinta el resultado como terminal: línea por línea, variables y lo que imprimió
 function pintarResultado(filas,lineas,tabla){
@@ -922,6 +922,13 @@ async function ejecutar(){
 if(indice<ejercicio.tokens.length){$('salida').textContent='Te faltan pedazos. Sigue comiendo.';return;}
 if(!pyodide){$('salida').textContent='Cargando Python...';await pyodideListo;}
 if(progreso.nivel>=5||presa)await cargarPandas();
+// Las tres tablas del terrario, se crean una sola vez
+if((progreso.nivel>=5||presa)&&!pyodide._tablas){
+pyodide.FS.writeFile('cacerias.csv','territorio,presas\nrio,12\nselva,8\npantano,15\nclaro,6\nrio,20\nselva,11\npantano,9\nrio,14\nclaro,7\nselva,18\npantano,22\nrio,5\nclaro,16\nselva,10\npantano,13\nrio,23\nclaro,9\nselva,14\npantano,7\nrio,17\nclaro,21\nselva,6\npantano,19\nrio,10\n');
+pyodide.FS.writeFile('esfuerzo.csv','territorio,esfuerzo\nrio,4\nselva,6\npantano,5\nclaro,3\nrio,7\nselva,5\npantano,4\nrio,6\nclaro,3\nselva,8\npantano,9\nrio,2\nclaro,6\nselva,4\npantano,5\nrio,8\nclaro,4\nselva,6\npantano,3\nrio,7\nclaro,8\nselva,3\npantano,7\nrio,4\n');
+pyodide.FS.writeFile('territorios.csv','territorio,madriguera,calor\nrio,orilla,28\nrio,tronco,27\nrio,piedra,29\nrio,raiz,26\nrio,arena,30\nrio,sombra,25\nrio,poza,27\nselva,helecho,24\nselva,liana,25\nselva,tronco,23\nselva,hojarasca,24\nselva,raiz,22\nselva,claro,26\npantano,lodo,27\npantano,junco,28\npantano,tronco,26\npantano,poza,27\npantano,raiz,25\npantano,sombra,24\nclaro,pasto,29\nclaro,piedra,30\nclaro,arbusto,28\nclaro,tronco,27\nclaro,arena,31\n');
+pyodide._tablas=true;
+}
 const codigo=codigoArmado();
 const lineas=codigo.split('\n');
 if($('resultado'))$('resultado').innerHTML='';
@@ -971,7 +978,7 @@ salida=datos.salida;
 filasResultado=datos.filas;
 }
 if(salida.trim()===ejercicio.espera){
-sonidoAcierto();$('salida').textContent='✅ ¡Correcto! Ahora tiéalo tú. Al darle REVISAR sale el paso a paso.';
+sonidoAcierto();$('salida').textContent='✅ ¡Correcto! Ahora tipéalo tú. Al darle REVISAR sale el paso a paso.';
 pausado=true;$('btnPausa').textContent='▶';
 $('codigoGuia').textContent='';
 $('tipeo').style.display='flex';$('txtTipeo').value='';$('txtTipeo').focus();
