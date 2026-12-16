@@ -550,11 +550,12 @@ let historiaYaMostrada=-1;
 function vidasDelMundo(){
 return 3;
 }
-/// Mini clases que salen como disclaimer, después del disclaimer del mundo
+// Mini clases que salen como disclaimer, después del disclaimer del mundo
 const MINIS={
 5:{icono:'🐼',titulo:'Mini clase · 6.1',texto:'Empiezas comiendo mapaches, que aún no son pandas. Aquí las presas son tablas: cacerías, territorios, presas, todo revuelto en archivos que nadie limpió. Pandas es la herramienta pa tragártelas, como Excel pero con código. Por convención se importa como pd, y la tabla va a vivir en \'df\', corto de DataFrame. Acuérdate de ese nombre, lo vas a ver en todo este mundo.'}
 };
 let miniPendiente=null;
+let ejecucionPrevia=null;
 // Muestra historia del mundo
 function quizaHistoria(){
 if(presa||!empezado||progreso.ejercicio!==0)return;
@@ -650,6 +651,9 @@ $('cajaCodigo').style.display=ejercicio.solo?'none':'';
 $('siguiente').style.display=ejercicio.solo?'none':'';
 $('btnPausa').textContent=pausado?'▶':'⏸';
 reiniciarTimer();dibujar();quizaHistoria();
+// El código se corre desde ahorita, pa que al comer la última pieza el popup salga luego luego
+ejecucionPrevia=correrCodigo(codigoCompleto());
+ejecucionPrevia.catch(()=>{});
 }
 // Arma código ya comido
 function codigoArmado(){
@@ -707,7 +711,7 @@ if(i>=0){
 if(comidas[i].orden===indice){indice++;comidas.splice(i,1);soltarComida();sonidoComer();crecio=true;if(progreso.nivel>=5)crecerPendiente++;
 // Dropna según el dado de 6: al cuarto, a la mitad o a los tres cuartos de los pedazos
 if(!dropnaSalio&&obstaculos.length&&indice>=Math.ceil(ejercicio.tokens.length*dropnaEnFraccion)){dropnaSalio=true;const c=celdaLibre();poderes.push({x:c.x,y:c.y,tipo:'dropna',expira:Date.now()+10000});}
-if(indice>=ejercicio.tokens.length)setTimeout(ejecutar,350);}
+if(indice>=ejercicio.tokens.length){pausado=true;$('btnPausa').textContent='▶';$('salida').textContent='🐍 Ejecutando...';dibujar();setTimeout(ejecutar,150);}}
 else{
 // Encierro del tablero no castiga
 const salidas=[[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dy])=>{
@@ -920,12 +924,11 @@ if($('resultado'))$('resultado').innerHTML=html;
 if($('resultadoTipeo'))$('resultadoTipeo').innerHTML=html;
 if(html&&$('codigoGuia'))$('codigoGuia').style.display='none';
 }
-// Ejecuta código en Python
-async function ejecutar(){
-if(indice<ejercicio.tokens.length){$('salida').textContent='Te faltan pedazos. Sigue comiendo.';return;}
-if(!pyodide){$('salida').textContent='Cargando Python...';await pyodideListo;}
-if(progreso.nivel>=5||presa)await cargarPandas();
-// Las tres tablas del terrario y la base del río, se crean una sola vez
+// Corre el código y devuelve el resultado, sin pintar nada
+async function correrCodigo(codigo){
+if(!pyodide)await pyodideListo;
+if(progreso.nivel>=5||presa)await cargarPandas(true);
+// Las tres tablas y la base del río, se crean una sola vez
 if((progreso.nivel>=5||presa)&&!pyodide._tablas){
 pyodide.FS.writeFile('cacerias.csv','territorio,presas\nrio,12\nselva,8\npantano,15\nclaro,6\nrio,20\nselva,11\npantano,9\nrio,14\nclaro,7\nselva,18\npantano,22\nrio,5\nclaro,16\nselva,10\npantano,13\nrio,23\nclaro,9\nselva,14\npantano,7\nrio,17\nclaro,21\nselva,6\npantano,19\nrio,10\n');
 pyodide.FS.writeFile('esfuerzo.csv','territorio,esfuerzo\nrio,4\nselva,6\npantano,5\nclaro,3\nrio,7\nselva,5\npantano,4\nrio,6\nclaro,3\nselva,8\npantano,9\nrio,2\nclaro,6\nselva,4\npantano,5\nrio,8\nclaro,4\nselva,6\npantano,3\nrio,7\nclaro,8\nselva,3\npantano,7\nrio,4\n');
@@ -934,11 +937,8 @@ pyodide.FS.writeFile('territorios.csv','territorio,madriguera,calor\nrio,orilla,
 await pyodide.runPythonAsync("import sqlite3,pandas as pd\ncon=sqlite3.connect('jungla.db')\nfor t in ['cacerias','esfuerzo','territorios']:\n pd.read_csv(t+'.csv').to_sql(t,con,if_exists='replace',index=False)\ncon.close()");
 pyodide._tablas=true;
 }
-const codigo=codigoArmado();
 const lineas=codigo.split('\n');
-if($('resultado'))$('resultado').innerHTML='';
 let salida='';pyodide.setStdout({batched:s=>salida+=s+'\n'});
-try{
 const esPandas=/pandas|read_csv|read_sql|sqlite3|\bdf\b/.test(codigo);
 let filasResultado,tablaResultado='';
 if(esPandas){
@@ -982,14 +982,23 @@ const datos=JSON.parse(json);
 salida=datos.salida;
 filasResultado=datos.filas;
 }
-if(salida.trim()===ejercicio.espera){
-sonidoAcierto();$('salida').textContent='✅ ¡Correcto! Ahora tipéalo tú. Al darle REVISAR sale el paso a paso.';
+return {salida,lineas,filasResultado,tablaResultado};
+}
+// Muestra el resultado, ya corrido desde que arrancó el ejercicio
+async function ejecutar(){
 pausado=true;$('btnPausa').textContent='▶';
+if(indice<ejercicio.tokens.length){$('salida').textContent='Te faltan pedazos. Sigue comiendo.';pausado=false;$('btnPausa').textContent='⏸';return;}
+if($('resultado'))$('resultado').innerHTML='';
+try{
+const r=await (ejecucionPrevia||correrCodigo(codigoArmado()));
+ejecucionPrevia=null;
+if(r.salida.trim()===ejercicio.espera){
+sonidoAcierto();$('salida').textContent='✅ ¡Correcto! Ahora tipéalo tú. Al darle REVISAR sale el paso a paso.';
 $('codigoGuia').textContent='';
 $('tipeo').style.display='flex';$('txtTipeo').value='';$('txtTipeo').focus();
 // El paso a paso y la tabla quedan guardados, no se pintan hasta que el REVISAR salga bien
-resultadoPendiente=()=>pintarResultado(filasResultado,lineas,tablaResultado);
-}else{sonidoError();pintarResultado(filasResultado,lineas,tablaResultado);$('salida').textContent='❌ Salió: '+(salida.trim()||'(nada)')+' · Se esperaba: '+ejercicio.espera;}
+resultadoPendiente=()=>pintarResultado(r.filasResultado,r.lineas,r.tablaResultado);
+}else{sonidoError();pintarResultado(r.filasResultado,r.lineas,r.tablaResultado);$('salida').textContent='❌ Salió: '+(r.salida.trim()||'(nada)')+' · Se esperaba: '+ejercicio.espera;}
 }catch(err){sonidoError();$('salida').textContent='❌ '+err.message.split('\n').slice(-2).join('\n');}
 }
 // Quita espacios pa comparar
