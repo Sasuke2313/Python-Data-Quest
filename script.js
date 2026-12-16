@@ -749,7 +749,7 @@ document.querySelectorAll('#controles button').forEach(b=>b.onclick=()=>{
 ({up:()=>girar(0,-1),down:()=>girar(0,1),left:()=>girar(-1,0),right:()=>girar(1,0)})[b.dataset.dir]();
 });
 // Pinta el resultado como terminal: línea por línea, variables y lo que imprimió
-function pintarResultado(filas,lineas){
+function pintarResultado(filas,lineas,tabla){
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 let html='';
 if(filas&&filas.length){
@@ -760,12 +760,13 @@ if(codigo)html+='<span class="termPrompt">&gt;&gt;&gt;</span> '+esc(codigo)+'\n'
 if(f.vars)html+='<span class="termVars">    '+esc(f.vars)+'</span>\n';
 if(f.imprimio)html+='<span class="termSalida">'+esc(f.imprimio)+'</span>\n';
 });
+if(tabla)html+='<span class="termVars">    tu df:</span>\n<span class="termSalida">'+esc(tabla)+'</span>\n';
 html+='</pre></div>';
 }
 if($('resultado'))$('resultado').innerHTML=html;
 if($('resultadoTipeo'))$('resultadoTipeo').innerHTML=html;
+if(html&&$('codigoGuia'))$('codigoGuia').style.display='none';
 }
-
 // Ejecuta código en Python
 async function ejecutar(){
 if(ejercicio.solo){$('salida').textContent='Este es solo tipeo, pica REVISAR.';return;}
@@ -782,7 +783,9 @@ if(esPandas){
 // Camino rápido: sin rastreador, pandas se importa una vez y queda en caché
 await pyodide.runPythonAsync('import pandas as pd');
 await pyodide.runPythonAsync(codigo);
-pintarResultado(lineas.map((l,i)=>({linea:i+1,vars:'',imprimio:i===lineas.length-1?salida.trim():''})),lineas);
+let tabla='';
+try{tabla=await pyodide.runPythonAsync("'df' in globals() and df.to_string() or ''");}catch(e){}
+pintarResultado(lineas.map((l,i)=>({linea:i+1,vars:'',imprimio:i===lineas.length-1?salida.trim():''})),lineas,tabla);
 }else{
 // Corre el código con rastreador: anota cada línea y sus variables
 pyodide.globals.set('__codigoPDQ',codigo);
@@ -818,15 +821,12 @@ const datos=JSON.parse(json);
 salida=datos.salida;
 pintarResultado(datos.filas,lineas);
 }
-let tabla='';
-if(esPandas){try{tabla=await pyodide.runPythonAsync("'df' in globals() and df.to_string() or ''");}catch(e){}}
-$('salida').textContent=(salida||'(no imprimió nada)')+(tabla?'\n'+tabla+'\n':'');
 if(salida.trim()===ejercicio.espera){
-sonidoAcierto();$('salida').textContent+='\n✅ ¡Correcto! Ahora tiéalo tú.';
+sonidoAcierto();$('salida').textContent='✅ ¡Correcto! Ahora tiéalo tú.';
 pausado=true;$('btnPausa').textContent='▶';
-$('codigoGuia').textContent=codigo;
+$('codigoGuia').textContent='';
 $('tipeo').style.display='flex';$('txtTipeo').value='';$('txtTipeo').focus();
-}else{sonidoError();$('salida').textContent+='\n❌ Se esperaba: '+ejercicio.espera;}
+}else{sonidoError();$('salida').textContent='❌ Salió: '+(salida.trim()||'(nada)')+' · Se esperaba: '+ejercicio.espera;}
 }catch(err){sonidoError();$('salida').textContent='❌ '+err.message.split('\n').slice(-2).join('\n');}
 }
 // Quita espacios pa comparar
