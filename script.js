@@ -5,7 +5,7 @@ const b=document.getElementById('estadoBienvenida');
 if(b)b.textContent='❌ Error: '+e.message;
 });
 const E=(mision,tokens,espera,solo)=>({mision,tokens,espera,solo:!!solo});
-const IMP=['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'ventas.csv'",')','⏎'];
+const IMP=['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'cacerias.csv'",')','⏎'];
 // Parte el código en tokens pa comer: palabras, números, textos y símbolos
 const T=s=>s.match(/'[^']*'|==|>=|<=|⏎|⇥|[A-Za-z_]\w*|\d+\.\d+|\d+|\S/g);
 const NIVELES=[
@@ -109,182 +109,49 @@ E('SOLO: 9.8 Trae pandas como pd, carga ventas.csv en df y muestra cuántas vent
 E('SOLO: 9.9 Trae pandas como pd, carga ventas.csv en df, filtra Mexico y muestra su promedio de ventas',[...IMP,...T("print(df[df.pais=='Mexico']['ventas'].mean())")],'200.0',true),
 E('SOLO: 9.10 Trae pandas como pd, carga ventas.csv en df, filtra Mexico y muestra la suma de sus ventas',[...IMP,...T("print(df[df.pais=='Mexico']['ventas'].sum())")],'400',true)]},
 {nombre:'10. Filtrar doble',ejercicios:[
-E('10.1 Trae pandas como pd, carga ventas.csv en df, con & entre paréntesis filtra Mexico y ventas > 100, muestra cuántas filas',[...IMP,...T("print(len(df[(df.pais=='Mexico')&(df.ventas>100)]))")],'1'),
-E('10.2 Trae pandas como pd, carga ventas.csv en df, con & filtra Mexico y ventas > 100, muestra cuánto suma',[...IMP,...T("print(df[(df.pais=='Mexico')&(df.ventas>100)]['ventas'].sum())")],'300'),
-E('10.3 Trae pandas como pd, carga ventas.csv en df, con | filtra Mexico o Peru, muestra cuántas filas',[...IMP,...T("print(len(df[(df.pais=='Mexico')|(df.pais=='Peru')]))")],'3'),
-E('10.4 Trae pandas como pd, carga ventas.csv en df y muestra cuántas ventas están entre 100 y 200',[...IMP,...T("print(len(df[(df.ventas>=100)&(df.ventas<=200)]))")],'3'),
-E('10.5 Trae pandas como pd, carga ventas.csv en df, filtra Mexico o Chile y muestra cuántas filas',[...IMP,...T("print(len(df[(df.pais=='Mexico')|(df.pais=='Chile')]))")],'3'),
-E('10.6 Trae pandas como pd, carga ventas.csv en df, filtra Peru y ventas > 100, muestra cuántas filas',[...IMP,...T("print(len(df[(df.pais=='Peru')&(df.ventas>100)]))")],'1'),
-E('10.7 Trae pandas como pd, carga ventas.csv en df y muestra cuántas ventas son > 100 y < 300',[...IMP,...T("print(len(df[(df.ventas>100)&(df.ventas<300)]))")],'2'),
-E('SOLO: 10.8 Trae pandas como pd, carga ventas.csv en df, filtra Mexico y ventas < 200, muestra cuánto suma',[...IMP,...T("print(df[(df.pais=='Mexico')&(df.ventas<200)]['ventas'].sum())")],'100',true),
-E('SOLO: 10.9 Trae pandas como pd, carga ventas.csv en df, filtra Peru o Chile y muestra cuánto suman',[...IMP,...T("print(df[(df.pais=='Peru')|(df.pais=='Chile')]['ventas'].sum())")],'350',true),
-E('SOLO: 10.10 Trae pandas como pd, carga ventas.csv en df, filtra Mexico y ventas > 100, muestra cuántas filas',[...IMP,...T("print(len(df[(df.pais=='Mexico')&(df.ventas>100)]))")],'1',true)]},
-{nombre:'11. Agrupar',ejercicios:[
-E('11.1 Trae pandas como pd, carga ventas.csv en df, con groupby pais muestra la suma de ventas de Mexico',[...IMP,...T("print(df.groupby('pais')['ventas'].sum()['Mexico'])")],'400'),
-E('11.2 Trae pandas como pd, carga ventas.csv en df, agrupando por pais con size muestra cuántas filas trae Mexico',[...IMP,...T("print(df.groupby('pais').size()['Mexico'])")],'2'),
-E('11.3 Trae pandas como pd, carga ventas.csv en df, agrupando por pais muestra el promedio de Mexico',[...IMP,...T("print(df.groupby('pais')['ventas'].mean()['Mexico'])")],'200.0'),
-E('11.4 Trae pandas como pd, carga ventas.csv en df, agrupando por pais muestra la venta mayor de Peru',[...IMP,...T("print(df.groupby('pais')['ventas'].max()['Peru'])")],'200'),
-E('11.5 Trae pandas como pd, carga ventas.csv en df, agrupando por pais muestra la suma de Chile',[...IMP,...T("print(df.groupby('pais')['ventas'].sum()['Chile'])")],'150'),
-E('11.6 Trae pandas como pd, carga ventas.csv en df, agrupando por pais muestra la suma de Peru',[...IMP,...T("print(df.groupby('pais')['ventas'].sum()['Peru'])")],'200'),
-E('11.7 Trae pandas como pd, carga ventas.csv en df, agrupando por pais muestra cuántas filas trae Chile',[...IMP,...T("print(df.groupby('pais').size()['Chile'])")],'1'),
-E('SOLO: 11.8 Trae pandas como pd, carga ventas.csv en df, agrupando por pais muestra la venta menor de Mexico',[...IMP,...T("print(df.groupby('pais')['ventas'].min()['Mexico'])")],'100',true),
-E('SOLO: 11.9 Trae pandas como pd, carga ventas.csv en df, agrupando por pais muestra el promedio de Chile',[...IMP,...T("print(df.groupby('pais')['ventas'].mean()['Chile'])")],'150.0',true),
-E('SOLO: 11.10 Trae pandas como pd, carga ventas.csv en df, agrupando por pais muestra la suma de Mexico',[...IMP,...T("print(df.groupby('pais')['ventas'].sum()['Mexico'])")],'400',true)]},
-{nombre:'12. Ordenar',ejercicios:[
-E('12.1 Trae pandas como pd, carga ventas.csv en df, con sort_values ventas muestra la primera venta',[...IMP,...T("print(df.sort_values('ventas')['ventas'].iloc[0])")],'100'),
-E('12.2 Trae pandas como pd, carga ventas.csv en df, con ascending=False muestra la primera venta al revés',[...IMP,...T("print(df.sort_values('ventas',ascending=False)['ventas'].iloc[0])")],'300'),
-E('12.3 Trae pandas como pd, carga ventas.csv en df, ordenando por pais muestra el primer país',[...IMP,...T("print(df.sort_values('pais')['pais'].iloc[0])")],'Chile'),
-E('12.4 Trae pandas como pd, carga ventas.csv en df, ordenando por ventas muestra la última venta',[...IMP,...T("print(df.sort_values('ventas')['ventas'].iloc[3])")],'300'),
-E('12.5 Trae pandas como pd, carga ventas.csv en df, ordenando por pais muestra el último país',[...IMP,...T("print(df.sort_values('pais')['pais'].iloc[3])")],'Peru'),
-E('12.6 Trae pandas como pd, carga ventas.csv en df, ventas al revés, muestra la última venta',[...IMP,...T("print(df.sort_values('ventas',ascending=False)['ventas'].iloc[3])")],'100'),
-E('12.7 Trae pandas como pd, carga ventas.csv en df, ordenando por ventas muestra la segunda venta',[...IMP,...T("print(df.sort_values('ventas')['ventas'].iloc[1])")],'150'),
-E('SOLO: 12.8 Trae pandas como pd, carga ventas.csv en df, ordenando ventas al revés muestra el país de la mayor',[...IMP,...T("print(df.sort_values('ventas',ascending=False)['pais'].iloc[0])")],'Mexico',true),
-E('SOLO: 12.9 Trae pandas como pd, carga ventas.csv en df, ordenando por ventas muestra el país de la menor',[...IMP,...T("print(df.sort_values('ventas')['pais'].iloc[0])")],'Mexico',true),
-E('SOLO: 12.10 Trae pandas como pd, carga ventas.csv en df, ordenando ventas al revés muestra la mayor',[...IMP,...T("print(df.sort_values('ventas',ascending=False)['ventas'].iloc[0])")],'300',true)]},
-{nombre:'13. Nulos',ejercicios:[
-E('13.1 Trae pandas como pd, carga nulos.csv en df, con isna muestra cuántos huecos trae df',T("import pandas as pd⏎df=pd.read_csv('nulos.csv')⏎print(df.isna().sum().sum())"),'1'),
-E('13.2 Trae pandas como pd, carga nulos.csv en df, con dropna quita huecos y muestra cuántas filas quedan',T("import pandas as pd⏎df=pd.read_csv('nulos.csv')⏎print(len(df.dropna()))"),'3'),
-E('13.3 Trae pandas como pd, carga nulos.csv en df, con fillna(0) rellena ventas y muestra la suma',T("import pandas as pd⏎df=pd.read_csv('nulos.csv')⏎print(df['ventas'].fillna(0).sum())"),'550.0'),
-E('13.4 Trae pandas como pd, carga nulos.csv en df, rellena ventas con 200 y muestra la suma',T("import pandas as pd⏎df=pd.read_csv('nulos.csv')⏎print(df['ventas'].fillna(200).sum())"),'750.0'),
-E('13.5 Trae pandas como pd, carga nulos.csv en df y muestra cuántas filas trae df',T("import pandas as pd⏎df=pd.read_csv('nulos.csv')⏎print(len(df))"),'4'),
-E('13.6 Trae pandas como pd, carga nulos.csv en df y muestra los huecos de la columna ventas',T("import pandas as pd⏎df=pd.read_csv('nulos.csv')⏎print(df['ventas'].isna().sum())"),'1'),
-E('13.7 Trae pandas como pd, carga nulos.csv en df, quita huecos y muestra la suma de ventas',T("import pandas as pd⏎df=pd.read_csv('nulos.csv')⏎print(df.dropna()['ventas'].sum())"),'550.0'),
-E('SOLO: 13.8 Trae pandas como pd, carga nulos.csv en df, rellena ventas con 100 y muestra la suma',T("import pandas as pd⏎df=pd.read_csv('nulos.csv')⏎print(df['ventas'].fillna(100).sum())"),'650.0',true),
-E('SOLO: 13.9 Trae pandas como pd, carga nulos.csv en df y muestra los huecos de la columna pais',T("import pandas as pd⏎df=pd.read_csv('nulos.csv')⏎print(df['pais'].isna().sum())"),'0',true),
-E('SOLO: 13.10 Trae pandas como pd, carga nulos.csv en df, quita huecos y muestra cuántas filas quedan',T("import pandas as pd⏎df=pd.read_csv('nulos.csv')⏎print(len(df.dropna()))"),'3',true)]},
-{nombre:'14. Columnas nuevas',ejercicios:[
-E('14.1 Trae pandas como pd, carga ventas.csv en df, crea la columna doble con ventas por 2 y muestra la suma de doble',[...IMP,...T("df['doble']=df['ventas']*2⏎print(df['doble'].sum())")],'1500'),
-E('14.2 Trae pandas como pd, carga ventas.csv en df, crea mas10 con ventas más 10 y muestra la suma de mas10',[...IMP,...T("df['mas10']=df['ventas']+10⏎print(df['mas10'].sum())")],'790'),
-E('14.3 Trae pandas como pd, carga ventas.csv en df, crea mitad con ventas entre 2 y muestra la suma de mitad',[...IMP,...T("df['mitad']=df['ventas']/2⏎print(df['mitad'].sum())")],'375.0'),
-E('14.4 Trae pandas como pd, carga ventas.csv en df, agrega la columna doble y muestra cuántas columnas trae df',[...IMP,...T("df['doble']=df['ventas']*2⏎print(len(df.columns))")],'3'),
-E('14.5 Trae pandas como pd, carga ventas.csv en df, crea triple y muestra la suma de triple',[...IMP,...T("df['triple']=df['ventas']*3⏎print(df['triple'].sum())")],'2250'),
-E('14.6 Trae pandas como pd, carga ventas.csv en df, crea menos10 y muestra la suma de menos10',[...IMP,...T("df['menos10']=df['ventas']-10⏎print(df['menos10'].sum())")],'710'),
-E('14.7 Trae pandas como pd, carga ventas.csv en df, crea doble y muestra el primer valor de doble',[...IMP,...T("df['doble']=df['ventas']*2⏎print(df['doble'].iloc[0])")],'200'),
-E('SOLO: 14.8 Trae pandas como pd, carga ventas.csv en df, crea doble y muestra el valor mayor de doble',[...IMP,...T("df['doble']=df['ventas']*2⏎print(df['doble'].max())")],'600',true),
-E('SOLO: 14.9 Trae pandas como pd, carga ventas.csv en df, crea mas10 y muestra el promedio de mas10',[...IMP,...T("df['mas10']=df['ventas']+10⏎print(df['mas10'].mean())")],'197.5',true),
-E('SOLO: 14.10 Trae pandas como pd, carga ventas.csv en df, crea doble y muestra la suma de doble',[...IMP,...T("df['doble']=df['ventas']*2⏎print(df['doble'].sum())")],'1500',true)]},
-{nombre:'15. Resumir',ejercicios:[
-E('15.1 Trae pandas como pd, carga ventas.csv en df, con value_counts muestra cuántas veces sale Mexico',[...IMP,...T("print(df['pais'].value_counts()['Mexico'])")],'2'),
-E('15.2 Trae pandas como pd, carga ventas.csv en df, con nunique muestra cuántos países distintos hay',[...IMP,...T("print(df['pais'].nunique())")],'3'),
-E('15.3 Trae pandas como pd, carga ventas.csv en df y muestra la mediana de ventas',[...IMP,...T("print(df['ventas'].median())")],'175.0'),
-E('15.4 Trae pandas como pd, carga ventas.csv en df, con agg muestra la suma de ventas',[...IMP,...T("print(df['ventas'].agg('sum'))")],'750'),
-E('15.5 Trae pandas como pd, carga ventas.csv en df y muestra cuántas veces sale Peru',[...IMP,...T("print(df['pais'].value_counts()['Peru'])")],'1'),
-E('15.6 Trae pandas como pd, carga ventas.csv en df y muestra cuántas veces sale Chile',[...IMP,...T("print(df['pais'].value_counts()['Chile'])")],'1'),
-E('15.7 Trae pandas como pd, carga ventas.csv en df y muestra el promedio de ventas usando agg',[...IMP,...T("print(df['ventas'].agg('mean'))")],'187.5'),
-E('SOLO: 15.8 Trae pandas como pd, carga ventas.csv en df y muestra la venta mayor usando agg',[...IMP,...T("print(df['ventas'].agg('max'))")],'300',true),
-E('SOLO: 15.9 Trae pandas como pd, carga ventas.csv en df y muestra cuántas ventas distintas hay',[...IMP,...T("print(df['ventas'].nunique())")],'4',true),
-E('SOLO: 15.10 Trae pandas como pd, carga ventas.csv en df y muestra cuántas veces sale Mexico',[...IMP,...T("print(df['pais'].value_counts()['Mexico'])")],'2',true)]},
-{nombre:'16. Unir tablas',ejercicios:[
-E('16.1 Trae pandas como pd, carga ventas.csv en df y paises.csv en p, con merge on pais une en m y muestra cuántas filas trae m',[...IMP,...T("p=pd.read_csv('paises.csv')⏎m=df.merge(p,on='pais')⏎print(len(m))")],'4'),
-E('16.2 Trae pandas como pd, carga ventas.csv en df y paises.csv en p, une por pais en m y muestra la capital de la primera fila',[...IMP,...T("p=pd.read_csv('paises.csv')⏎m=df.merge(p,on='pais')⏎print(m['capital'].iloc[0])")],'CDMX'),
-E('16.3 Trae pandas como pd, carga ventas.csv en df y paises.csv en p, une por pais en m y muestra cuántas columnas trae m',[...IMP,...T("p=pd.read_csv('paises.csv')⏎m=df.merge(p,on='pais')⏎print(len(m.columns))")],'3'),
-E('16.4 Trae pandas como pd, carga ventas.csv en df y paises.csv en p, une por pais en m y muestra cuántas capitales distintas hay',[...IMP,...T("p=pd.read_csv('paises.csv')⏎m=df.merge(p,on='pais')⏎print(m['capital'].nunique())")],'3'),
-E('16.5 Trae pandas como pd, carga ventas.csv en df y paises.csv en p, une por pais en m y muestra la capital de la segunda fila',[...IMP,...T("p=pd.read_csv('paises.csv')⏎m=df.merge(p,on='pais')⏎print(m['capital'].iloc[1])")],'Lima'),
-E('16.6 Trae pandas como pd, carga ventas.csv en df y paises.csv en p, une por pais en m y muestra la capital de la última fila',[...IMP,...T("p=pd.read_csv('paises.csv')⏎m=df.merge(p,on='pais')⏎print(m['capital'].iloc[3])")],'Santiago'),
-E('16.7 Trae pandas como pd, carga ventas.csv en df y paises.csv en p, une por pais en m y muestra la suma de ventas de m',[...IMP,...T("p=pd.read_csv('paises.csv')⏎m=df.merge(p,on='pais')⏎print(m['ventas'].sum())")],'750'),
-E('SOLO: 16.8 Trae pandas como pd, carga ventas.csv en df y paises.csv en p, une por pais en m y muestra cuántas veces sale CDMX',[...IMP,...T("p=pd.read_csv('paises.csv')⏎m=df.merge(p,on='pais')⏎print(m['capital'].value_counts()['CDMX'])")],'2',true),
-E('SOLO: 16.9 Trae pandas como pd, carga ventas.csv en df y paises.csv en p, une por pais en m y muestra el tamaño de m',[...IMP,...T("p=pd.read_csv('paises.csv')⏎m=df.merge(p,on='pais')⏎print(m.shape)")],'(4, 3)',true),
-E('SOLO: 16.10 Trae pandas como pd, carga ventas.csv en df y paises.csv en p, une por pais en m y muestra cuántas filas trae m',[...IMP,...T("p=pd.read_csv('paises.csv')⏎m=df.merge(p,on='pais')⏎print(len(m))")],'4',true)]},
-{nombre:'17. Pivote',ejercicios:[
-E('17.1 Trae pandas como pd, carga ventas.csv en df, con pivot_table por pais sumando ventas guarda en t y muestra Mexico',[...IMP,...T("t=df.pivot_table(index='pais',values='ventas',aggfunc='sum')⏎print(t['ventas']['Mexico'])")],'400'),
-E('17.2 Trae pandas como pd, carga ventas.csv en df, pivote por pais promediando ventas en t, muestra Mexico',[...IMP,...T("t=df.pivot_table(index='pais',values='ventas',aggfunc='mean')⏎print(t['ventas']['Mexico'])")],'200.0'),
-E('17.3 Trae pandas como pd, carga ventas.csv en df, pivote por pais sumando ventas en t, muestra cuántas filas trae t',[...IMP,...T("t=df.pivot_table(index='pais',values='ventas',aggfunc='sum')⏎print(len(t))")],'3'),
-E('17.4 Trae pandas como pd, carga ventas.csv en df, pivote por pais sumando ventas en t, muestra Chile',[...IMP,...T("t=df.pivot_table(index='pais',values='ventas',aggfunc='sum')⏎print(t['ventas']['Chile'])")],'150'),
-E('17.5 Trae pandas como pd, carga ventas.csv en df, pivote por pais sumando ventas en t, muestra Peru',[...IMP,...T("t=df.pivot_table(index='pais',values='ventas',aggfunc='sum')⏎print(t['ventas']['Peru'])")],'200'),
-E('17.6 Trae pandas como pd, carga ventas.csv en df, pivote por pais con la venta mayor en t, muestra Mexico',[...IMP,...T("t=df.pivot_table(index='pais',values='ventas',aggfunc='max')⏎print(t['ventas']['Mexico'])")],'300'),
-E('17.7 Trae pandas como pd, carga ventas.csv en df, pivote por pais contando ventas en t, muestra Mexico',[...IMP,...T("t=df.pivot_table(index='pais',values='ventas',aggfunc='count')⏎print(t['ventas']['Mexico'])")],'2'),
-E('SOLO: 17.8 Trae pandas como pd, carga ventas.csv en df, pivote por pais promediando ventas en t, muestra Chile',[...IMP,...T("t=df.pivot_table(index='pais',values='ventas',aggfunc='mean')⏎print(t['ventas']['Chile'])")],'150.0',true),
-E('SOLO: 17.9 Trae pandas como pd, carga ventas.csv en df, pivote por pais con la venta menor en t, muestra Mexico',[...IMP,...T("t=df.pivot_table(index='pais',values='ventas',aggfunc='min')⏎print(t['ventas']['Mexico'])")],'100',true),
-E('SOLO: 17.10 Trae pandas como pd, carga ventas.csv en df, pivote por pais sumando ventas en t, muestra Mexico',[...IMP,...T("t=df.pivot_table(index='pais',values='ventas',aggfunc='sum')⏎print(t['ventas']['Mexico'])")],'400',true)]},
-{nombre:'18. Fechas',ejercicios:[
-E('18.1 Trae pandas como pd, carga fechas.csv en df, con to_datetime convierte la columna fecha y muestra su tipo',T("import pandas as pd⏎df=pd.read_csv('fechas.csv')⏎df['fecha']=pd.to_datetime(df['fecha'])⏎print(df['fecha'].dtype)"),'datetime64[ns]'),
-E('18.2 Trae pandas como pd, carga fechas.csv en df, convierte fecha, con dt.month muestra el mes de la primera',T("import pandas as pd⏎df=pd.read_csv('fechas.csv')⏎df['fecha']=pd.to_datetime(df['fecha'])⏎print(df['fecha'].dt.month.iloc[0])"),'1'),
-E('18.3 Trae pandas como pd, carga fechas.csv en df, convierte fecha, con dt.year muestra el año de la última',T("import pandas as pd⏎df=pd.read_csv('fechas.csv')⏎df['fecha']=pd.to_datetime(df['fecha'])⏎print(df['fecha'].dt.year.iloc[2])"),'2026'),
-E('18.4 Trae pandas como pd, carga fechas.csv en df, convierte fecha, crea la columna mes, agrupa por mes y muestra la suma de enero',T("import pandas as pd⏎df=pd.read_csv('fechas.csv')⏎df['fecha']=pd.to_datetime(df['fecha'])⏎df['mes']=df['fecha'].dt.month⏎print(df.groupby('mes')['ventas'].sum()[1])"),'300'),
-E('18.5 Trae pandas como pd, carga fechas.csv en df, convierte fecha y muestra el mes de la última',T("import pandas as pd⏎df=pd.read_csv('fechas.csv')⏎df['fecha']=pd.to_datetime(df['fecha'])⏎print(df['fecha'].dt.month.iloc[2])"),'2'),
-E('18.6 Trae pandas como pd, carga fechas.csv en df, convierte fecha y muestra el año de la primera',T("import pandas as pd⏎df=pd.read_csv('fechas.csv')⏎df['fecha']=pd.to_datetime(df['fecha'])⏎print(df['fecha'].dt.year.iloc[0])"),'2026'),
-E('18.7 Trae pandas como pd, carga fechas.csv en df, convierte fecha, con dt.day muestra el día de la primera',T("import pandas as pd⏎df=pd.read_csv('fechas.csv')⏎df['fecha']=pd.to_datetime(df['fecha'])⏎print(df['fecha'].dt.day.iloc[0])"),'5'),
-E('SOLO: 18.8 Trae pandas como pd, carga fechas.csv en df y muestra cuántas filas trae df',T("import pandas as pd⏎df=pd.read_csv('fechas.csv')⏎print(len(df))"),'3',true),
-E('SOLO: 18.9 Trae pandas como pd, carga fechas.csv en df y muestra la suma de la columna ventas',T("import pandas as pd⏎df=pd.read_csv('fechas.csv')⏎print(df['ventas'].sum())"),'450',true),
-E('SOLO: 18.10 Trae pandas como pd, carga fechas.csv en df, convierte fecha y muestra el mes de la primera',T("import pandas as pd⏎df=pd.read_csv('fechas.csv')⏎df['fecha']=pd.to_datetime(df['fecha'])⏎print(df['fecha'].dt.month.iloc[0])"),'1',true)]},
-{nombre:'19. Texto',ejercicios:[
-E('19.1 Trae pandas como pd, carga ventas.csv en df, con str.upper muestra el primer país en mayúsculas',[...IMP,...T("print(df['pais'].str.upper().iloc[0])")],'MEXICO'),
-E('19.2 Trae pandas como pd, carga ventas.csv en df, con str.contains muestra cuántos países traen ex',[...IMP,...T("print(df['pais'].str.contains('ex').sum())")],'2'),
-E('19.3 Trae pandas como pd, carga ventas.csv en df, con str.len muestra cuántas letras trae el primer país',[...IMP,...T("print(df['pais'].str.len().iloc[0])")],'6'),
-E('19.4 Trae pandas como pd, carga ventas.csv en df, con str.lower muestra el segundo país en minúsculas',[...IMP,...T("print(df['pais'].str.lower().iloc[1])")],'peru'),
-E('19.5 Trae pandas como pd, carga ventas.csv en df y muestra cuántas letras trae el segundo país',[...IMP,...T("print(df['pais'].str.len().iloc[1])")],'4'),
-E('19.6 Trae pandas como pd, carga ventas.csv en df y muestra el último país en mayúsculas',[...IMP,...T("print(df['pais'].str.upper().iloc[3])")],'CHILE'),
-E('19.7 Trae pandas como pd, carga ventas.csv en df y muestra cuántos países traen la letra i',[...IMP,...T("print(df['pais'].str.contains('i').sum())")],'3'),
-E('SOLO: 19.8 Trae pandas como pd, carga ventas.csv en df y muestra el primer país en minúsculas',[...IMP,...T("print(df['pais'].str.lower().iloc[0])")],'mexico',true),
-E('SOLO: 19.9 Trae pandas como pd, carga ventas.csv en df y muestra cuántas letras trae el último país',[...IMP,...T("print(df['pais'].str.len().iloc[3])")],'5',true),
-E('SOLO: 19.10 Trae pandas como pd, carga ventas.csv en df y muestra el primer país en mayúsculas',[...IMP,...T("print(df['pais'].str.upper().iloc[0])")],'MEXICO',true)]},
-{nombre:'20. Apply',ejercicios:[
-E('20.1 Trae pandas como pd, carga ventas.csv en df, con apply y lambda dobla cada venta y muestra la suma',[...IMP,...T("print(df['ventas'].apply(lambda x:x*2).sum())")],'1500'),
-E('20.2 Trae pandas como pd, carga ventas.csv en df, con apply len cuenta letras de cada país y muestra el total',[...IMP,...T("print(df['pais'].apply(len).sum())")],'21'),
-E('20.3 Trae pandas como pd, carga ventas.csv en df, con map y lambda suma 10 a cada venta y muestra la suma',[...IMP,...T("print(df['ventas'].map(lambda x:x+10).sum())")],'790'),
-E('20.4 Trae pandas como pd, carga ventas.csv en df, parte cada venta a la mitad y muestra la suma',[...IMP,...T("print(df['ventas'].apply(lambda x:x/2).sum())")],'375.0'),
-E('20.5 Trae pandas como pd, carga ventas.csv en df, triplica cada venta y muestra la suma',[...IMP,...T("print(df['ventas'].apply(lambda x:x*3).sum())")],'2250'),
-E('20.6 Trae pandas como pd, carga ventas.csv en df, resta 10 a cada venta y muestra la suma',[...IMP,...T("print(df['ventas'].map(lambda x:x-10).sum())")],'710'),
-E('20.7 Trae pandas como pd, carga ventas.csv en df, dobla cada venta y muestra la primera',[...IMP,...T("print(df['ventas'].apply(lambda x:x*2).iloc[0])")],'200'),
-E('SOLO: 20.8 Trae pandas como pd, carga ventas.csv en df, dobla cada venta y muestra la mayor',[...IMP,...T("print(df['ventas'].apply(lambda x:x*2).max())")],'600',true),
-E('SOLO: 20.9 Trae pandas como pd, carga ventas.csv en df y muestra cuántas letras trae el primer país',[...IMP,...T("print(df['pais'].apply(len).iloc[0])")],'6',true),
-E('SOLO: 20.10 Trae pandas como pd, carga ventas.csv en df, dobla cada venta y muestra la suma',[...IMP,...T("print(df['ventas'].apply(lambda x:x*2).sum())")],'1500',true)]},
-{nombre:'21. Duplicados',ejercicios:[
-E('21.1 Trae pandas como pd, carga ventas.csv en df, con duplicated en pais muestra cuántos países se repiten',[...IMP,...T("print(df['pais'].duplicated().sum())")],'1'),
-E('21.2 Trae pandas como pd, carga ventas.csv en df, con drop_duplicates subset pais muestra cuántas filas quedan',[...IMP,...T("print(len(df.drop_duplicates(subset='pais')))")],'3'),
-E('21.3 Trae pandas como pd, carga ventas.csv en df y muestra cuántas filas completas se repiten',[...IMP,...T("print(df.duplicated().sum())")],'0'),
-E('21.4 Trae pandas como pd, carga ventas.csv en df, quita filas repetidas y muestra cuántas quedan',[...IMP,...T("print(len(df.drop_duplicates()))")],'4'),
-E('21.5 Trae pandas como pd, carga ventas.csv en df y muestra cuántas ventas se repiten',[...IMP,...T("print(df['ventas'].duplicated().sum())")],'0'),
-E('21.6 Trae pandas como pd, carga ventas.csv en df, un renglón por venta, muestra cuántas quedan',[...IMP,...T("print(len(df.drop_duplicates(subset='ventas')))")],'4'),
-E('21.7 Trae pandas como pd, carga ventas.csv en df, sin países repetidos muestra la suma de ventas',[...IMP,...T("print(df.drop_duplicates(subset='pais')['ventas'].sum())")],'450'),
-E('SOLO: 21.8 Trae pandas como pd, carga ventas.csv en df, sin países repetidos muestra cuántos países distintos quedan',[...IMP,...T("print(df.drop_duplicates(subset='pais')['pais'].nunique())")],'3',true),
-E('SOLO: 21.9 Trae pandas como pd, carga ventas.csv en df, sin países repetidos muestra la primera venta',[...IMP,...T("print(df.drop_duplicates(subset='pais')['ventas'].iloc[0])")],'100',true),
-E('SOLO: 21.10 Trae pandas como pd, carga ventas.csv en df y muestra cuántos países se repiten',[...IMP,...T("print(df['pais'].duplicated().sum())")],'1',true)]},
-{nombre:'22. Tipos',ejercicios:[
-E('22.1 Trae pandas como pd, carga ventas.csv en df, con astype float pasa ventas a decimal y muestra su tipo',[...IMP,...T("print(df['ventas'].astype(float).dtype)")],'float64'),
-E('22.2 Trae pandas como pd, carga ventas.csv en df, con astype str pasa ventas a texto y muestra la primera',[...IMP,...T("print(df['ventas'].astype(str).iloc[0])")],'100'),
-E('22.3 Trae pandas como pd, carga ventas.csv en df, con astype int pasa ventas a entero y muestra la suma',[...IMP,...T("print(df['ventas'].astype(int).sum())")],'750'),
-E('22.4 Trae pandas como pd, carga ventas.csv en df, pasa pais a texto y muestra su tipo',[...IMP,...T("print(df['pais'].astype(str).dtype)")],'object'),
-E('22.5 Trae pandas como pd, carga ventas.csv en df, pasa ventas a decimal y muestra la suma',[...IMP,...T("print(df['ventas'].astype(float).sum())")],'750.0'),
-E('22.6 Trae pandas como pd, carga ventas.csv en df, pasa ventas a texto y muestra la última',[...IMP,...T("print(df['ventas'].astype(str).iloc[3])")],'150'),
-E('22.7 Trae pandas como pd, carga ventas.csv en df, pasa ventas a decimal y muestra la primera',[...IMP,...T("print(df['ventas'].astype(float).iloc[0])")],'100.0'),
-E('SOLO: 22.8 Trae pandas como pd, carga ventas.csv en df y muestra el tipo de la columna ventas sin cambiarla',[...IMP,...T("print(df['ventas'].dtype)")],'int64',true),
-E('SOLO: 22.9 Trae pandas como pd, carga ventas.csv en df, pasa ventas a decimal y muestra el promedio',[...IMP,...T("print(df['ventas'].astype(float).mean())")],'187.5',true),
-E('SOLO: 22.10 Trae pandas como pd, carga ventas.csv en df, pasa ventas a decimal y muestra su tipo',[...IMP,...T("print(df['ventas'].astype(float).dtype)")],'float64',true)]},
-{nombre:'23. Ventanas',ejercicios:[
-E('23.1 Trae pandas como pd, carga ventas.csv en df, con rolling(2) promedio móvil, muestra el segundo valor',[...IMP,...T("print(df['ventas'].rolling(2).mean().iloc[1])")],'150.0'),
-E('23.2 Trae pandas como pd, carga ventas.csv en df, con rolling(2) suma móvil, muestra el último valor',[...IMP,...T("print(df['ventas'].rolling(2).sum().iloc[3])")],'450.0'),
-E('23.3 Trae pandas como pd, carga ventas.csv en df, con cumsum suma acumulada, muestra el último valor',[...IMP,...T("print(df['ventas'].cumsum().iloc[3])")],'750'),
-E('23.4 Trae pandas como pd, carga ventas.csv en df, con pct_change cambio porcentual, muestra el segundo valor',[...IMP,...T("print(df['ventas'].pct_change().iloc[1])")],'1.0'),
-E('23.5 Trae pandas como pd, carga ventas.csv en df, suma acumulada, muestra el segundo valor',[...IMP,...T("print(df['ventas'].cumsum().iloc[1])")],'300'),
-E('23.6 Trae pandas como pd, carga ventas.csv en df, promedio móvil de 2, muestra el último valor',[...IMP,...T("print(df['ventas'].rolling(2).mean().iloc[3])")],'225.0'),
-E('23.7 Trae pandas como pd, carga ventas.csv en df, suma móvil de 2, muestra el segundo valor',[...IMP,...T("print(df['ventas'].rolling(2).sum().iloc[1])")],'300.0'),
-E('SOLO: 23.8 Trae pandas como pd, carga ventas.csv en df, suma acumulada, muestra el primer valor',[...IMP,...T("print(df['ventas'].cumsum().iloc[0])")],'100',true),
-E('SOLO: 23.9 Trae pandas como pd, carga ventas.csv en df, cambio porcentual, muestra el último valor',[...IMP,...T("print(df['ventas'].pct_change().iloc[3])")],'-0.5',true),
-E('SOLO: 23.10 Trae pandas como pd, carga ventas.csv en df, suma acumulada, muestra el último valor',[...IMP,...T("print(df['ventas'].cumsum().iloc[3])")],'750',true)]},
-{nombre:'24. Exportar',ejercicios:[
-E('24.1 Trae pandas como pd, carga ventas.csv en df, con to_csv guarda df en salida.csv sin índice y muestra listo',[...IMP,...T("df.to_csv('salida.csv',index=False)⏎print('listo')")],'listo'),
-E('24.2 Trae pandas como pd, carga ventas.csv en df, guarda en salida.csv, vuelve a leer salida.csv y muestra cuántas filas trae',[...IMP,...T("df.to_csv('salida.csv',index=False)⏎print(len(pd.read_csv('salida.csv')))")],'4'),
-E('24.3 Trae pandas como pd, carga ventas.csv en df, guarda en salida.csv, vuelve a leerlo y muestra sus columnas',[...IMP,...T("df.to_csv('salida.csv',index=False)⏎print(list(pd.read_csv('salida.csv').columns))")],"['pais', 'ventas']"),
-E('24.4 Trae pandas como pd, carga ventas.csv en df, guarda en salida.csv, vuelve a leerlo y muestra la suma de ventas',[...IMP,...T("df.to_csv('salida.csv',index=False)⏎print(pd.read_csv('salida.csv')['ventas'].sum())")],'750'),
-E('24.5 Trae pandas como pd, carga ventas.csv en df, guarda en salida.csv, vuelve a leerlo y muestra el primer país',[...IMP,...T("df.to_csv('salida.csv',index=False)⏎print(pd.read_csv('salida.csv')['pais'].iloc[0])")],'Mexico'),
-E('24.6 Trae pandas como pd, carga ventas.csv en df, guarda en salida.csv, vuelve a leerlo y muestra su tamaño',[...IMP,...T("df.to_csv('salida.csv',index=False)⏎print(pd.read_csv('salida.csv').shape)")],'(4, 2)'),
-E('24.7 Trae pandas como pd, carga ventas.csv en df, guarda en salida.csv, vuelve a leerlo y muestra el promedio de ventas',[...IMP,...T("df.to_csv('salida.csv',index=False)⏎print(pd.read_csv('salida.csv')['ventas'].mean())")],'187.5'),
-E('SOLO: 24.8 Trae pandas como pd, carga ventas.csv en df, guarda en salida.csv, vuelve a leerlo y muestra la última venta',[...IMP,...T("df.to_csv('salida.csv',index=False)⏎print(pd.read_csv('salida.csv')['ventas'].iloc[3])")],'150',true),
-E('SOLO: 24.9 Trae pandas como pd, carga ventas.csv en df, guarda en salida.csv, vuelve a leerlo y muestra cuántas columnas trae',[...IMP,...T("df.to_csv('salida.csv',index=False)⏎print(len(pd.read_csv('salida.csv').columns))")],'2',true),
-E('SOLO: 24.10 Trae pandas como pd, carga ventas.csv en df, guarda en salida.csv, vuelve a leerlo y muestra cuántas filas trae',[...IMP,...T("df.to_csv('salida.csv',index=False)⏎print(len(pd.read_csv('salida.csv')))")],'4',true)]},
-{nombre:'25. Proyecto final',ejercicios:[
-E('25.1 Trae pandas como pd, carga sucio.csv en df y muestra cuántas filas trae df',T("import pandas as pd⏎df=pd.read_csv('sucio.csv')⏎print(len(df))"),'5'),
-E('25.2 Trae pandas como pd, carga sucio.csv en df, con isna muestra cuántos huecos trae df',T("import pandas as pd⏎df=pd.read_csv('sucio.csv')⏎print(df.isna().sum().sum())"),'1'),
-E('25.3 Trae pandas como pd, carga sucio.csv en df, con dropna quita huecos y muestra cuántas filas quedan',T("import pandas as pd⏎df=pd.read_csv('sucio.csv')⏎print(len(df.dropna()))"),'4'),
-E('25.4 Trae pandas como pd, carga sucio.csv en df, quita huecos y repetidos, muestra la suma de ventas',T("import pandas as pd⏎df=pd.read_csv('sucio.csv')⏎print(df.dropna().drop_duplicates()['ventas'].sum())"),'550.0'),
-E('25.5 Trae pandas como pd, carga sucio.csv en df y muestra cuántas filas completas se repiten',T("import pandas as pd⏎df=pd.read_csv('sucio.csv')⏎print(df.duplicated().sum())"),'1'),
-E('25.6 Trae pandas como pd, carga sucio.csv en df, quita repetidos y muestra cuántas filas quedan',T("import pandas as pd⏎df=pd.read_csv('sucio.csv')⏎print(len(df.drop_duplicates()))"),'4'),
-E('25.7 Trae pandas como pd, carga sucio.csv en df y muestra los nombres de las columnas',T("import pandas as pd⏎df=pd.read_csv('sucio.csv')⏎print(list(df.columns))"),"['pais', 'ventas']"),
-E('SOLO: 25.8 Trae pandas como pd, carga sucio.csv en df, quita huecos y repetidos, muestra cuántas filas quedan',T("import pandas as pd⏎df=pd.read_csv('sucio.csv')⏎print(len(df.dropna().drop_duplicates()))"),'3',true),
-E('SOLO: 25.9 Trae pandas como pd, carga sucio.csv en df, quita huecos y repetidos, muestra el promedio de ventas',T("import pandas as pd⏎df=pd.read_csv('sucio.csv')⏎print(df.dropna().drop_duplicates()['ventas'].mean())"),'183.33333333333334',true),
-E('SOLO: 25.10 Trae pandas como pd, carga sucio.csv en df, quita huecos y repetidos, muestra la suma de ventas',T("import pandas as pd⏎df=pd.read_csv('sucio.csv')⏎print(df.dropna().drop_duplicates()['ventas'].sum())"),'550.0',true)]}
-];
+E('10.1 Trae pandas como pd, carga cacerias.csv en df, con & entre paréntesis filtra rio y presas > 12, muestra cuántas filas',[...IMP,...T("print(len(df[(df.territorio=='rio')&(df.presas>12)]))")],'4'),
+E('10.2 Trae pandas como pd, carga cacerias.csv en df, con & filtra rio y presas > 12, muestra cuánto suma',[...IMP,...T("print(df[(df.territorio=='rio')&(df.presas>12)]['presas'].sum())")],'74'),
+E('10.3 Trae pandas como pd, carga cacerias.csv en df, con | filtra rio o selva, muestra cuántas filas',[...IMP,...T("print(len(df[(df.territorio=='rio')|(df.territorio=='selva')]))")],'13'),
+E('10.4 Trae pandas como pd, carga cacerias.csv en df y muestra cuántas cacerías están entre 10 y 20 presas',[...IMP,...T("print(len(df[(df.presas>=10)&(df.presas<=20)]))")],'13'),
+E('10.5 Trae pandas como pd, carga cacerias.csv en df, filtra rio o claro y muestra cuántas filas',[...IMP,...T("print(len(df[(df.territorio=='rio')|(df.territorio=='claro')]))")],'12'),
+E('10.6 Trae pandas como pd, carga cacerias.csv en df, filtra selva y presas > 12, muestra cuántas filas',[...IMP,...T("print(len(df[(df.territorio=='selva')&(df.presas>12)]))")],'2'),
+E('10.7 Trae pandas como pd, carga cacerias.csv en df y muestra cuántas cacerías son > 10 y < 20',[...IMP,...T("print(len(df[(df.presas>10)&(df.presas<20)]))")],'10'),
+E('SOLO: 10.8 Trae pandas como pd, carga cacerias.csv en df, filtra rio y presas < 12, muestra cuánto suma',[...IMP,...T("print(df[(df.territorio=='rio')&(df.presas<12)]['presas'].sum())")],'15',true),
+E('SOLO: 10.9 Trae pandas como pd, carga cacerias.csv en df, filtra selva o pantano y muestra cuánto suman',[...IMP,...T("print(df[(df.territorio=='selva')|(df.territorio=='pantano')]['presas'].sum())")],'152',true),
+E('SOLO: 10.10 Trae pandas como pd, carga cacerias.csv en df, filtra rio y presas > 12, muestra cuántas filas',[...IMP,...T("print(len(df[(df.territorio=='rio')&(df.presas>12)]))")],'4',true)]},
+{nombre:'11. Cruce del Mekong: WHERE',ejercicios:[
+E('11.1 Trae pandas y sqlite3, conecta a jungla.db en con, con read_sql_query trae todo de cacerias a df y muestra cuántas filas',T("import pandas as pd⏎import sqlite3⏎con=sqlite3.connect('jungla.db')⏎df=pd.read_sql_query('SELECT * FROM cacerias',con)⏎print(len(df))"),'24'),
+E('11.2 Conecta a jungla.db, trae de cacerias solo donde territorio es rio con WHERE y muestra cuántas filas',T("import pandas as pd⏎import sqlite3⏎con=sqlite3.connect('jungla.db')⏎df=pd.read_sql_query(\"SELECT * FROM cacerias WHERE territorio='rio'\",con)⏎print(len(df))"),'7'),
+E('11.3 Conecta a jungla.db, trae rio con presas > 12 usando WHERE y AND, muestra cuántas filas',T("import pandas as pd⏎import sqlite3⏎con=sqlite3.connect('jungla.db')⏎df=pd.read_sql_query(\"SELECT * FROM cacerias WHERE territorio='rio' AND presas>12\",con)⏎print(len(df))"),'4'),
+E('11.4 Conecta a jungla.db, trae rio con WHERE y muestra cuánto suman sus presas',T("import pandas as pd⏎import sqlite3⏎con=sqlite3.connect('jungla.db')⏎df=pd.read_sql_query(\"SELECT * FROM cacerias WHERE territorio='rio'\",con)⏎print(df['presas'].sum())"),'101'),
+E('11.5 Conecta a jungla.db, trae selva o pantano con WHERE y OR, muestra cuántas filas',T("import pandas as pd⏎import sqlite3⏎con=sqlite3.connect('jungla.db')⏎df=pd.read_sql_query(\"SELECT * FROM cacerias WHERE territorio='selva' OR territorio='pantano'\",con)⏎print(len(df))"),'12'),
+E('11.6 Conecta a jungla.db, trae cacerias con presas > 12 y muestra cuántas filas',T("import pandas as pd⏎import sqlite3⏎con=sqlite3.connect('jungla.db')⏎df=pd.read_sql_query('SELECT * FROM cacerias WHERE presas>12',con)⏎print(len(df))"),'12'),
+E('11.7 Conecta a jungla.db, trae todo esfuerzo y muestra cuántas filas',T("import pandas as pd⏎import sqlite3⏎con=sqlite3.connect('jungla.db')⏎df=pd.read_sql_query('SELECT * FROM esfuerzo',con)⏎print(len(df))"),'24'),
+E('SOLO: 11.8 Conecta a jungla.db, trae claro con WHERE y muestra cuánto suman sus presas',T("import pandas as pd⏎import sqlite3⏎con=sqlite3.connect('jungla.db')⏎df=pd.read_sql_query(\"SELECT * FROM cacerias WHERE territorio='claro'\",con)⏎print(df['presas'].sum())"),'59',true),
+E('SOLO: 11.9 Conecta a jungla.db, trae rio o claro con OR y muestra cuántas filas',T("import pandas as pd⏎import sqlite3⏎con=sqlite3.connect('jungla.db')⏎df=pd.read_sql_query(\"SELECT * FROM cacerias WHERE territorio='rio' OR territorio='claro'\",con)⏎print(len(df))"),'12',true),
+E('SOLO: 11.10 Conecta a jungla.db, trae rio con presas > 12 y muestra cuántas filas',T("import pandas as pd⏎import sqlite3⏎con=sqlite3.connect('jungla.db')⏎df=pd.read_sql_query(\"SELECT * FROM cacerias WHERE territorio='rio' AND presas>12\",con)⏎print(len(df))"),'4',true)]},
+{nombre:'12. Agrupar',ejercicios:[
+E('12.1 Trae pandas como pd, carga cacerias.csv en df, con groupby territorio muestra la suma de presas de rio',[...IMP,...T("print(df.groupby('territorio')['presas'].sum()['rio'])")],'101'),
+E('12.2 Trae pandas como pd, carga cacerias.csv en df, agrupando por territorio con size muestra cuántas filas trae rio',[...IMP,...T("print(df.groupby('territorio').size()['rio'])")],'7'),
+E('12.3 Trae pandas como pd, carga cacerias.csv en df, agrupando por territorio muestra el promedio de claro',[...IMP,...T("print(df.groupby('territorio')['presas'].mean()['claro'])")],'11.8'),
+E('12.4 Trae pandas como pd, carga cacerias.csv en df, agrupando por territorio muestra la cacería mayor de selva',[...IMP,...T("print(df.groupby('territorio')['presas'].max()['selva'])")],'18'),
+E('12.5 Trae pandas como pd, carga cacerias.csv en df, agrupando por territorio muestra la suma de pantano',[...IMP,...T("print(df.groupby('territorio')['presas'].sum()['pantano'])")],'85'),
+E('12.6 Trae pandas como pd, carga cacerias.csv en df, agrupando por territorio muestra la suma de selva',[...IMP,...T("print(df.groupby('territorio')['presas'].sum()['selva'])")],'67'),
+E('12.7 Trae pandas como pd, carga cacerias.csv en df, agrupando por territorio muestra cuántas filas trae claro',[...IMP,...T("print(df.groupby('territorio').size()['claro'])")],'5'),
+E('SOLO: 12.8 Trae pandas como pd, carga cacerias.csv en df, agrupando por territorio muestra la cacería menor de rio',[...IMP,...T("print(df.groupby('territorio')['presas'].min()['rio'])")],'5',true),
+E('SOLO: 12.9 Trae pandas como pd, carga cacerias.csv en df, agrupando por territorio muestra la suma de claro',[...IMP,...T("print(df.groupby('territorio')['presas'].sum()['claro'])")],'59',true),
+E('SOLO: 12.10 Trae pandas como pd, carga cacerias.csv en df, agrupando por territorio muestra la suma de rio',[...IMP,...T("print(df.groupby('territorio')['presas'].sum()['rio'])")],'101',true)]},
+{nombre:'13. Ordenar',ejercicios:[
+E('13.1 Trae pandas como pd, carga cacerias.csv en df, con sort_values presas muestra la primera',[...IMP,...T("print(df.sort_values('presas')['presas'].iloc[0])")],'5'),
+E('13.2 Trae pandas como pd, carga cacerias.csv en df, con ascending=False muestra la primera al revés',[...IMP,...T("print(df.sort_values('presas',ascending=False)['presas'].iloc[0])")],'23'),
+E('13.3 Trae pandas como pd, carga cacerias.csv en df, ordenando por territorio muestra el primero',[...IMP,...T("print(df.sort_values('territorio')['territorio'].iloc[0])")],'claro'),
+E('13.4 Trae pandas como pd, carga cacerias.csv en df, ordenando por presas muestra la última',[...IMP,...T("print(df.sort_values('presas')['presas'].iloc[23])")],'23'),
+E('13.5 Trae pandas como pd, carga cacerias.csv en df, ordenando por territorio muestra el último',[...IMP,...T("print(df.sort_values('territorio')['territorio'].iloc[23])")],'selva'),
+E('13.6 Trae pandas como pd, carga cacerias.csv en df, presas al revés, muestra la última',[...IMP,...T("print(df.sort_values('presas',ascending=False)['presas'].iloc[23])")],'5'),
+E('13.7 Trae pandas como pd, carga cacerias.csv en df, ordenando por presas muestra la segunda',[...IMP,...T("print(df.sort_values('presas')['presas'].iloc[1])")],'6'),
+E('SOLO: 13.8 Trae pandas como pd, carga cacerias.csv en df, ordenando presas al revés muestra el territorio de la mayor',[...IMP,...T("print(df.sort_values('presas',ascending=False)['territorio'].iloc[0])")],'rio',true),
+E('SOLO: 13.9 Trae pandas como pd, carga cacerias.csv en df, ordenando por presas muestra el territorio de la menor',[...IMP,...T("print(df.sort_values('presas')['territorio'].iloc[0])")],'rio',true),
+E('SOLO: 13.10 Trae pandas como pd, carga cacerias.csv en df, ordenando presas al revés muestra la mayor',[...IMP,...T("print(df.sort_values('presas',ascending=False)['presas'].iloc[0])")],'23',true)]},
 // Explicaciones de chamba: una línea por ejercicio, qué te pediría un jefe.
 const EXPL=[
 ['print muestra resultados en pantalla, es tu forma de ver qué hizo el código.','Las comillas dicen: esto es texto, no un número ni una orden.','Sin comillas es número y Python puede operar con él.','Otro número, misma idea: lo que no lleva comillas se calcula.','Texto guardado tal cual, así se escriben nombres y etiquetas.','Python calcula antes de imprimir, como una calculadora.','Sin ayuda: texto entre comillas dentro del print.'],
@@ -922,11 +789,13 @@ async function ejecutar(){
 if(indice<ejercicio.tokens.length){$('salida').textContent='Te faltan pedazos. Sigue comiendo.';return;}
 if(!pyodide){$('salida').textContent='Cargando Python...';await pyodideListo;}
 if(progreso.nivel>=5||presa)await cargarPandas();
-// Las tres tablas del terrario, se crean una sola vez
+// Las tres tablas del terrario y la base del río, se crean una sola vez
 if((progreso.nivel>=5||presa)&&!pyodide._tablas){
 pyodide.FS.writeFile('cacerias.csv','territorio,presas\nrio,12\nselva,8\npantano,15\nclaro,6\nrio,20\nselva,11\npantano,9\nrio,14\nclaro,7\nselva,18\npantano,22\nrio,5\nclaro,16\nselva,10\npantano,13\nrio,23\nclaro,9\nselva,14\npantano,7\nrio,17\nclaro,21\nselva,6\npantano,19\nrio,10\n');
 pyodide.FS.writeFile('esfuerzo.csv','territorio,esfuerzo\nrio,4\nselva,6\npantano,5\nclaro,3\nrio,7\nselva,5\npantano,4\nrio,6\nclaro,3\nselva,8\npantano,9\nrio,2\nclaro,6\nselva,4\npantano,5\nrio,8\nclaro,4\nselva,6\npantano,3\nrio,7\nclaro,8\nselva,3\npantano,7\nrio,4\n');
 pyodide.FS.writeFile('territorios.csv','territorio,madriguera,calor\nrio,orilla,28\nrio,tronco,27\nrio,piedra,29\nrio,raiz,26\nrio,arena,30\nrio,sombra,25\nrio,poza,27\nselva,helecho,24\nselva,liana,25\nselva,tronco,23\nselva,hojarasca,24\nselva,raiz,22\nselva,claro,26\npantano,lodo,27\npantano,junco,28\npantano,tronco,26\npantano,poza,27\npantano,raiz,25\npantano,sombra,24\nclaro,pasto,29\nclaro,piedra,30\nclaro,arbusto,28\nclaro,tronco,27\nclaro,arena,31\n');
+// El río: las mismas tres tablas, ahora como base de datos
+await pyodide.runPythonAsync("import sqlite3,pandas as pd\ncon=sqlite3.connect('jungla.db')\nfor t in ['cacerias','esfuerzo','territorios']:\n pd.read_csv(t+'.csv').to_sql(t,con,if_exists='replace',index=False)\ncon.close()");
 pyodide._tablas=true;
 }
 const codigo=codigoArmado();
@@ -934,7 +803,7 @@ const lineas=codigo.split('\n');
 if($('resultado'))$('resultado').innerHTML='';
 let salida='';pyodide.setStdout({batched:s=>salida+=s+'\n'});
 try{
-const esPandas=/pandas|read_csv|\bdf\b/.test(codigo);
+const esPandas=/pandas|read_csv|read_sql|sqlite3|\bdf\b/.test(codigo);
 let filasResultado,tablaResultado='';
 if(esPandas){
 // Camino rápido: sin rastreador, pandas se importa una vez y queda en caché
