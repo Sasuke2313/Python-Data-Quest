@@ -722,20 +722,31 @@ window.addEventListener('pagehide',guardar);
 // Cambia dirección sin reversa
 function girar(x,y){if(dir.x!==-x||dir.y!==-y)dirNueva={x,y};}
 document.addEventListener('keydown',e=>{
+const enPopup=$('tipeo').style.display==='flex';
+// Dentro del popup: espacio revisa, y ya revisado, espacio avanza
+if(enPopup){
+if((e.key===' '||e.code==='Space'||e.key==='Enter')&&avanzarPendiente){
+e.preventDefault();e.stopPropagation();
+$('btnSiguiente').click();
+return;
+}
+if(e.key===' '&&e.target.id==='txtTipeo'&&normalizar($('txtTipeo').value)===normalizar(codigoCompleto())){
+e.preventDefault();e.stopPropagation();
+$('btnRevisar').click();
+return;
+}
+return;
+}
 if(e.target.tagName==='TEXTAREA')return;
 const k=e.key.toLowerCase();
 if(k==='arrowup'||k==='w'){girar(0,-1);e.preventDefault();}
 if(k==='arrowdown'||k==='s'){girar(0,1);e.preventDefault();}
 if(k==='arrowleft'||k==='a'){girar(-1,0);e.preventDefault();}
 if(k==='arrowright'||k==='d'){girar(1,0);e.preventDefault();}
+// En el juego: espacio es pausa y play
 if(k===' '||k==='p'){alternarPausa();e.preventDefault();}
 if(k==='enter')ejecutar();
-});
-document.addEventListener('keydown',e=>{
-if(e.target.id==='txtTipeo'&&e.key===' '&&normalizar($('txtTipeo').value)===normalizar(codigoArmado())){
-e.preventDefault();$('btnRevisar').click();
-}
-});
+},true);
 let toque=null;
 cv.addEventListener('touchstart',e=>{toque=e.touches[0];e.preventDefault();},{passive:false});
 cv.addEventListener('touchmove',e=>{
@@ -840,6 +851,7 @@ sonidoAcierto();
 $('btnRevisar').style.display='none';
 $('btnSiguiente').style.display='inline-block';
 $('txtTipeo').disabled=true;
+$('txtTipeo').blur();
 avanzarPendiente=()=>{
 $('tipeo').style.display='none';
 $('btnRevisar').style.display='inline-block';
