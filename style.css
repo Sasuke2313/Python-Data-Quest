@@ -11,7 +11,7 @@ button{background:rgba(10,32,19,.85);color:#ffd600;border:2px solid #ffd600;bord
 button:active{background:#ffd600;color:#000}
 #menu{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:8px auto;max-width:640px;width:96vw;background:rgba(4,18,10,.7);border:2px solid rgba(255,214,0,.45);border-radius:14px;padding:6px}
 #menu button{padding:7px 9px;font-size:13px;flex:1}
-#juego{background:#1a1a2e;border:3px solid #ffd600;border-radius:12px;width:min(640px,96vw);height:auto;touch-action:none;box-shadow:0 0 32px rgba(124,252,0,.25),0 12px 30px rgba(0,0,0,.6)}
+#juego{background:#1a1a2e;border:3px solid #ffd600;border-radius:12px;width:min(1100px,96vw);height:auto;display:block;margin:0 auto;touch-action:none;box-shadow:0 0 32px rgba(124,252,0,.25),0 12px 30px rgba(0,0,0,.6)}
 #hud{display:flex;justify-content:space-between;max-width:640px;margin:4px auto;padding:0 6px;font-size:14px}
 #escudo{font-weight:bold}
 #tituloNivel{margin:10px auto 0;max-width:640px;width:96vw;font-size:17px;color:#000;background:#ffd600;border:3px solid #ffd600;border-bottom:none;border-radius:12px 12px 0 0;padding:7px 10px}
@@ -21,10 +21,11 @@ button:active{background:#ffd600;color:#000}
 #salida{background:rgba(0,0,0,.55);color:#00e5ff;text-align:left;max-width:640px;margin:8px auto;padding:10px;border-radius:10px;min-height:44px;white-space:pre-wrap;font-size:15px}
 #controles button{font-size:20px;margin:3px;padding:6px 16px}
 #tipeo{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center}
-#tipeo .caja{background:linear-gradient(180deg,#173d27,#0d2417);border:3px solid #ffd600;border-radius:16px;padding:16px;width:min(92vw,460px)}
+#tipeo .caja{background:linear-gradient(180deg,#173d27,#0d2417);border:3px solid #ffd600;border-radius:16px;padding:16px;width:min(92vw,460px);max-height:92vh;overflow-y:auto}
 #codigoGuia{background:#000;color:#7CFC00;text-align:left;margin:0 0 8px;padding:10px;border:2px solid #ffd600;border-radius:10px;font-size:15px;font-family:monospace;white-space:pre-wrap;word-break:break-all}
 #codigoGuia:empty{display:none}
 #txtTipeo{width:96%;background:#000;color:#7CFC00;font-size:16px;border:2px solid #ffd600;border-radius:10px;padding:10px;font-family:monospace}
+#txtTipeo:disabled{opacity:.6}
 footer{color:#9db8a6;font-size:12px;padding:12px}
 #barraFlotante{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;z-index:50;width:min(96vw,640px);background:rgba(4,18,10,.94);border:2px solid #ffd600;border-radius:14px;padding:5px;display:flex;align-items:center;gap:6px}
 #cajaCodigo{flex:1;background:#000;color:#7CFC00;text-align:left;margin:0;padding:6px 8px;border-radius:8px;font-size:11px;white-space:nowrap;overflow-x:auto;overflow-y:hidden}
@@ -105,8 +106,6 @@ button.nodo:disabled{cursor:default}
 .producto button{flex:none;min-width:86px}
 .producto button:disabled{opacity:.4;cursor:default}
 
-@media(min-width:800px){#controles{display:none}}
-#juego{width:min(1100px,96vw);height:auto;display:block;margin:0 auto;touch-action:none;}
 /* Resultado paso a paso: tabla de vueltas del for */
 #resultado{max-width:640px;width:96vw;margin:8px auto 16px;background:rgba(4,18,10,.85);border:3px solid #ffd600;border-radius:12px;padding:10px;overflow-x:auto}
 #resultado:empty{display:none}
@@ -118,3 +117,11 @@ button.nodo:disabled{cursor:default}
 .tablaVueltas td:first-child{color:#9db8a6;text-align:center;width:38px}
 .tablaVueltas td code{color:#7CFC00}
 .tablaVueltas td:last-child{color:#00e5ff;font-weight:bold;white-space:pre-wrap}
+
+/* Tabla adentro de la caja de tipeo y botón SIGUIENTE */
+#resultadoTipeo{max-height:34vh;overflow:auto;margin:0 0 10px;text-align:left;background:rgba(0,0,0,.35);border:2px solid #4a6b54;border-radius:10px;padding:8px}
+#resultadoTipeo:empty{display:none}
+#resultadoTipeo h3{color:#ffd600;margin:2px 0 8px;font-size:15px}
+#btnSiguiente{font-size:18px;padding:12px 30px;background:#ffd600;color:#000;margin-top:8px}
+
+@media(min-width:800px){#controles{display:none}}
