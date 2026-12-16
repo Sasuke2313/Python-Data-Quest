@@ -66,48 +66,48 @@ E('SOLO: 5.9 Guarda numeros 1, 2 y 3, muestra cada número por sí mismo',T("num
 E('SOLO: 5.10 Guarda numeros 5 y 6, muestra cada número',T("numeros=[5,6]⏎for n in numeros:⏎⇥print(n)"),'5\n6',true)]},
 {nombre:'6. Leer CSV',ejercicios:[
 E('6.1 Con import pandas as pd trae pandas y muestra listo',T("import pandas as pd⏎print('listo')"),'listo'),
-E('6.2 Trae pandas como pd, con pd.read_csv carga ventas.csv en df y muestra cuántos registros trae df',[...IMP,...T("print(len(df))")],'4'),
-E('6.3 Trae pandas como pd, carga ventas.csv en df, con iloc[0] muestra el primer país',[...IMP,...T("print(df['pais'].iloc[0])")],'Mexico'),
-E('6.4 Trae pandas como pd, carga ventas.csv en df, con df.columns muestra los nombres de las columnas',[...IMP,...T("print(list(df.columns))")],"['pais', 'ventas']"),
-E('6.5 Trae pandas como pd, carga ventas.csv en df y muestra la suma de la columna ventas',[...IMP,...T("print(df['ventas'].sum())")],'750'),
-E('6.6 Trae pandas como pd, carga ventas.csv en df y muestra la primera venta',[...IMP,...T("print(df['ventas'].iloc[0])")],'100'),
-E('6.7 Trae pandas como pd, carga ventas.csv en df y muestra cuántas columnas trae df',[...IMP,...T("print(len(df.columns))")],'2'),
-E('6.8 SOLO: Trae pandas como pd, carga ventas.csv en df y muestra el segundo país',[...IMP,...T("print(df['pais'].iloc[1])")],'Peru',true),
-E('6.9 SOLO: Trae pandas como pd, carga ventas.csv en df y muestra la última venta',[...IMP,...T("print(df['ventas'].iloc[3])")],'150',true),
-E('6.10 SOLO: Trae pandas como pd, carga ventas.csv en df y muestra el último país',[...IMP,...T("print(df['pais'].iloc[3])")],'Chile',true)]},
+E('6.2 Trae pandas como pd, con pd.read_csv carga cacerias.csv en df y muestra cuántos registros trae df',[...IMP,...T("print(len(df))")],'24'),
+E('6.3 Trae pandas como pd, carga cacerias.csv en df, con iloc[0] muestra el primer territorio',[...IMP,...T("print(df['territorio'].iloc[0])")],'rio'),
+E('6.4 Trae pandas como pd, carga cacerias.csv en df, con df.columns muestra los nombres de las columnas',[...IMP,...T("print(list(df.columns))")],"['territorio', 'presas']"),
+E('6.5 Trae pandas como pd, carga cacerias.csv en df y muestra la suma de la columna presas',[...IMP,...T("print(df['presas'].sum())")],'312'),
+E('6.6 Trae pandas como pd, carga cacerias.csv en df y muestra las presas de la primera cacería',[...IMP,...T("print(df['presas'].iloc[0])")],'12'),
+E('6.7 Trae pandas como pd, carga cacerias.csv en df y muestra cuántas columnas trae df',[...IMP,...T("print(len(df.columns))")],'2'),
+E('SOLO: 6.8 Trae pandas como pd, carga cacerias.csv en df y muestra el segundo territorio',[...IMP,...T("print(df['territorio'].iloc[1])")],'selva',true),
+E('SOLO: 6.9 Trae pandas como pd, carga cacerias.csv en df y muestra las presas de la última cacería',[...IMP,...T("print(df['presas'].iloc[23])")],'10',true),
+E('SOLO: 6.10 Trae pandas como pd, carga cacerias.csv en df y muestra el último territorio',[...IMP,...T("print(df['territorio'].iloc[23])")],'rio',true)]},
 {nombre:'7. Ver datos',ejercicios:[
-E('7.1 Trae pandas como pd, carga ventas.csv en df, con head(2) muestra cuántas filas son las primeras 2',[...IMP,...T("print(len(df.head(2)))")],'2'),
-E('7.2 Trae pandas como pd, carga ventas.csv en df, con tail(1) muestra el país de la última fila',[...IMP,...T("print(df.tail(1)['pais'].iloc[0])")],'Chile'),
-E('7.3 Trae pandas como pd, carga ventas.csv en df, con df.shape muestra el tamaño de df',[...IMP,...T("print(df.shape)")],'(4, 2)'),
-E('7.4 Trae pandas como pd, carga ventas.csv en df y muestra la venta más alta',[...IMP,...T("print(df['ventas'].max())")],'300'),
-E('7.5 Trae pandas como pd, carga ventas.csv en df, con min muestra la venta más baja',[...IMP,...T("print(df['ventas'].min())")],'100'),
-E('7.6 Trae pandas como pd, carga ventas.csv en df y muestra cuántas filas son las primeras 3',[...IMP,...T("print(len(df.head(3)))")],'3'),
-E('7.7 Trae pandas como pd, carga ventas.csv en df y muestra cuántas filas son las últimas 2',[...IMP,...T("print(len(df.tail(2)))")],'2'),
-E('SOLO: 7.8 Trae pandas como pd, carga ventas.csv en df y muestra la venta de la segunda fila',[...IMP,...T("print(df['ventas'].iloc[1])")],'200',true),
-E('SOLO: 7.9 Trae pandas como pd, carga ventas.csv en df y muestra el país de la segunda fila',[...IMP,...T("print(df['pais'].iloc[1])")],'Peru',true),
-E('SOLO: 7.10 Trae pandas como pd, carga ventas.csv en df y muestra el tamaño de df',[...IMP,...T("print(df.shape)")],'(4, 2)',true)]},
+E('7.1 Trae pandas como pd, carga cacerias.csv en df, con head(2) muestra cuántas filas son las primeras 2',[...IMP,...T("print(len(df.head(2)))")],'2'),
+E('7.2 Trae pandas como pd, carga cacerias.csv en df, con tail(1) muestra el territorio de la última fila',[...IMP,...T("print(df.tail(1)['territorio'].iloc[0])")],'rio'),
+E('7.3 Trae pandas como pd, carga cacerias.csv en df, con df.shape muestra el tamaño de df',[...IMP,...T("print(df.shape)")],'(24, 2)'),
+E('7.4 Trae pandas como pd, carga cacerias.csv en df y muestra la cacería más grande',[...IMP,...T("print(df['presas'].max())")],'23'),
+E('7.5 Trae pandas como pd, carga cacerias.csv en df, con min muestra la cacería más chica',[...IMP,...T("print(df['presas'].min())")],'5'),
+E('7.6 Trae pandas como pd, carga cacerias.csv en df y muestra cuántas filas son las primeras 3',[...IMP,...T("print(len(df.head(3)))")],'3'),
+E('7.7 Trae pandas como pd, carga cacerias.csv en df y muestra cuántas filas son las últimas 2',[...IMP,...T("print(len(df.tail(2)))")],'2'),
+E('SOLO: 7.8 Trae pandas como pd, carga cacerias.csv en df y muestra las presas de la segunda fila',[...IMP,...T("print(df['presas'].iloc[1])")],'8',true),
+E('SOLO: 7.9 Trae pandas como pd, carga cacerias.csv en df y muestra el territorio de la segunda fila',[...IMP,...T("print(df['territorio'].iloc[1])")],'selva',true),
+E('SOLO: 7.10 Trae pandas como pd, carga cacerias.csv en df y muestra el tamaño de df',[...IMP,...T("print(df.shape)")],'(24, 2)',true)]},
 {nombre:'8. Ver info',ejercicios:[
-E('8.1 Trae pandas como pd, carga ventas.csv en df, con dtype muestra el tipo de la columna ventas',[...IMP,...T("print(df['ventas'].dtype)")],'int64'),
-E('8.2 Trae pandas como pd, carga ventas.csv en df, con dtype muestra el tipo de la columna pais',[...IMP,...T("print(df['pais'].dtype)")],'object'),
-E('8.3 Trae pandas como pd, carga ventas.csv en df, con isna muestra cuántos huecos trae df',[...IMP,...T("print(df.isna().sum().sum())")],'0'),
-E('8.4 Trae pandas como pd, carga ventas.csv en df, con mean muestra el promedio de ventas',[...IMP,...T("print(df['ventas'].mean())")],'187.5'),
-E('8.5 Trae pandas como pd, carga ventas.csv en df y muestra los huecos de la columna ventas',[...IMP,...T("print(df['ventas'].isna().sum())")],'0'),
-E('8.6 Trae pandas como pd, carga ventas.csv en df, con count muestra cuántos datos trae la columna ventas',[...IMP,...T("print(df['ventas'].count())")],'4'),
-E('8.7 Trae pandas como pd, carga ventas.csv en df, con median muestra la mediana de ventas',[...IMP,...T("print(df['ventas'].median())")],'175.0'),
-E('SOLO: 8.8 Trae pandas como pd, carga ventas.csv en df y muestra los huecos de la columna pais',[...IMP,...T("print(df['pais'].isna().sum())")],'0',true),
-E('SOLO: 8.9 Trae pandas como pd, carga ventas.csv en df y muestra cuántos datos trae la columna pais',[...IMP,...T("print(df['pais'].count())")],'4',true),
-E('SOLO: 8.10 Trae pandas como pd, carga ventas.csv en df y muestra el promedio de ventas',[...IMP,...T("print(df['ventas'].mean())")],'187.5',true)]},
+E('8.1 Trae pandas como pd, carga cacerias.csv en df, con dtype muestra el tipo de la columna presas',[...IMP,...T("print(df['presas'].dtype)")],'int64'),
+E('8.2 Trae pandas como pd, carga cacerias.csv en df, con dtype muestra el tipo de la columna territorio',[...IMP,...T("print(df['territorio'].dtype)")],'object'),
+E('8.3 Trae pandas como pd, carga cacerias.csv en df, con isna muestra cuántos huecos trae df',[...IMP,...T("print(df.isna().sum().sum())")],'0'),
+E('8.4 Trae pandas como pd, carga cacerias.csv en df, con mean muestra el promedio de presas',[...IMP,...T("print(df['presas'].mean())")],'13.0'),
+E('8.5 Trae pandas como pd, carga cacerias.csv en df y muestra los huecos de la columna presas',[...IMP,...T("print(df['presas'].isna().sum())")],'0'),
+E('8.6 Trae pandas como pd, carga cacerias.csv en df, con count muestra cuántos datos trae la columna presas',[...IMP,...T("print(df['presas'].count())")],'24'),
+E('8.7 Trae pandas como pd, carga cacerias.csv en df, con median muestra la mediana de presas',[...IMP,...T("print(df['presas'].median())")],'12.5'),
+E('SOLO: 8.8 Trae pandas como pd, carga cacerias.csv en df y muestra los huecos de la columna territorio',[...IMP,...T("print(df['territorio'].isna().sum())")],'0',true),
+E('SOLO: 8.9 Trae pandas como pd, carga cacerias.csv en df y muestra cuántos datos trae la columna territorio',[...IMP,...T("print(df['territorio'].count())")],'24',true),
+E('SOLO: 8.10 Trae pandas como pd, carga cacerias.csv en df y muestra el promedio de presas',[...IMP,...T("print(df['presas'].mean())")],'13.0',true)]},
 {nombre:'9. Filtrar',ejercicios:[
-E('9.1 Trae pandas como pd, carga ventas.csv en df, con df[df.pais==...] filtra Mexico y muestra cuántas filas quedan',[...IMP,...T("print(len(df[df.pais=='Mexico']))")],'2'),
-E('9.2 Trae pandas como pd, carga ventas.csv en df, filtra Mexico y muestra la suma de sus ventas',[...IMP,...T("print(df[df.pais=='Mexico']['ventas'].sum())")],'400'),
-E('9.3 Trae pandas como pd, carga ventas.csv en df, filtra Peru y muestra su venta',[...IMP,...T("print(df[df.pais=='Peru']['ventas'].iloc[0])")],'200'),
-E('9.4 Trae pandas como pd, carga ventas.csv en df y muestra cuántas ventas pasan de 150',[...IMP,...T("print(len(df[df.ventas>150]))")],'2'),
-E('9.5 Trae pandas como pd, carga ventas.csv en df, filtra Chile y muestra cuántas filas quedan',[...IMP,...T("print(len(df[df.pais=='Chile']))")],'1'),
-E('9.6 Trae pandas como pd, carga ventas.csv en df, filtra Chile y muestra la suma de sus ventas',[...IMP,...T("print(df[df.pais=='Chile']['ventas'].sum())")],'150'),
-E('9.7 Trae pandas como pd, carga ventas.csv en df y muestra cuántas ventas bajan de 200',[...IMP,...T("print(len(df[df.ventas<200]))")],'2'),
-E('SOLO: 9.8 Trae pandas como pd, carga ventas.csv en df y muestra cuántas ventas son de 200 o más',[...IMP,...T("print(len(df[df.ventas>=200]))")],'2',true),
-E('SOLO: 9.9 Trae pandas como pd, carga ventas.csv en df, filtra Mexico y muestra su promedio de ventas',[...IMP,...T("print(df[df.pais=='Mexico']['ventas'].mean())")],'200.0',true),
-E('SOLO: 9.10 Trae pandas como pd, carga ventas.csv en df, filtra Mexico y muestra la suma de sus ventas',[...IMP,...T("print(df[df.pais=='Mexico']['ventas'].sum())")],'400',true)]},
+E('9.1 Trae pandas como pd, carga cacerias.csv en df, con df[df.territorio==...] filtra rio y muestra cuántas filas quedan',[...IMP,...T("print(len(df[df.territorio=='rio']))")],'7'),
+E('9.2 Trae pandas como pd, carga cacerias.csv en df, filtra rio y muestra la suma de sus presas',[...IMP,...T("print(df[df.territorio=='rio']['presas'].sum())")],'101'),
+E('9.3 Trae pandas como pd, carga cacerias.csv en df, filtra selva y muestra las presas de su primera cacería',[...IMP,...T("print(df[df.territorio=='selva']['presas'].iloc[0])")],'8'),
+E('9.4 Trae pandas como pd, carga cacerias.csv en df y muestra cuántas cacerías pasan de 15 presas',[...IMP,...T("print(len(df[df.presas>15]))")],'8'),
+E('9.5 Trae pandas como pd, carga cacerias.csv en df, filtra claro y muestra cuántas filas quedan',[...IMP,...T("print(len(df[df.territorio=='claro']))")],'5'),
+E('9.6 Trae pandas como pd, carga cacerias.csv en df, filtra claro y muestra la suma de sus presas',[...IMP,...T("print(df[df.territorio=='claro']['presas'].sum())")],'59'),
+E('9.7 Trae pandas como pd, carga cacerias.csv en df y muestra cuántas cacerías bajan de 10 presas',[...IMP,...T("print(len(df[df.presas<10]))")],'8'),
+E('SOLO: 9.8 Trae pandas como pd, carga cacerias.csv en df y muestra cuántas cacerías son de 20 presas o más',[...IMP,...T("print(len(df[df.presas>=20]))")],'4',true),
+E('SOLO: 9.9 Trae pandas como pd, carga cacerias.csv en df, filtra claro y muestra su promedio de presas',[...IMP,...T("print(df[df.territorio=='claro']['presas'].mean())")],'11.8',true),
+E('SOLO: 9.10 Trae pandas como pd, carga cacerias.csv en df, filtra rio y muestra la suma de sus presas',[...IMP,...T("print(df[df.territorio=='rio']['presas'].sum())")],'101',true)]},
 {nombre:'10. Filtrar doble',ejercicios:[
 E('10.1 Trae pandas como pd, carga cacerias.csv en df, con & entre paréntesis filtra rio y presas > 12, muestra cuántas filas',[...IMP,...T("print(len(df[(df.territorio=='rio')&(df.presas>12)]))")],'4'),
 E('10.2 Trae pandas como pd, carga cacerias.csv en df, con & filtra rio y presas > 12, muestra cuánto suma',[...IMP,...T("print(df[(df.territorio=='rio')&(df.presas>12)]['presas'].sum())")],'74'),
@@ -325,24 +325,15 @@ const EXPL=[
 ['to_csv guarda tu tabla limpia. index=False pa no guardar numeritos de más.','Guardar y volver a leer confirma que el archivo quedó bien.','Las columnas guardadas son las que recibirá quien siga.','La suma después de guardar debe coincidir: control de calidad.','Sin ayuda: to_csv, read_csv, len.'],
 ['Proyecto final: un dataset sucio como los de verdad. Primero, su tamaño.','Contar huecos antes de tocar nada.','Quitar huecos y ver cuántas filas sobreviven.','Limpiar completo y sumar: esto es una prueba técnica de contratación.','Sin ayuda: dropna, drop_duplicates, sum. Ya eres de los que saben.']
 ];
-// ===== 10 por nivel: 5 guiados + 5 solos =====
+// ===== 10 por nivel: tal como están escritos, 7 guiados + 3 solos =====
 NIVELES.forEach((n,idx)=>{
-const guiados=n.ejercicios.filter(e=>!e.solo);
-const soloViejo=n.ejercicios.find(e=>e.solo);
-let cinco=guiados.slice(0,5);
-if(cinco.length<5&&soloViejo)cinco.push({mision:soloViejo.mision.replace(/^SOLO: /,''),tokens:soloViejo.tokens,espera:soloViejo.espera,solo:false});
-let fuenteSolos;
-if(guiados.length>=6&&soloViejo)fuenteSolos=[guiados[5],soloViejo,guiados[2],guiados[3],guiados[4]];
-else fuenteSolos=cinco;
-const solos=fuenteSolos.map(e=>({mision:e.mision.startsWith('SOLO:')?e.mision:'SOLO: '+e.mision,tokens:e.tokens,espera:e.espera,solo:true}));
-n.ejercicios=[...cinco,...solos];
-EXPL[idx]=(EXPL[idx]||[]).slice(0,5);
+EXPL[idx]=(EXPL[idx]||[]).slice(0,10);
 while(EXPL[idx].length<10)EXPL[idx].push('Sin ayuda: tipealo de cero, nombres y valores como dice la misión.');
 });
-// Mini clases: disclaimer con historia, en su lugar
-EXPL[0][1]='🐍 Mini clase: acabas de salir del huevo en El Nido y tu primera herramienta es print, tu forma de asomarte al mundo y ver qué hiciste. Ojo con las comillas: lo que va entre comillas es texto, una etiqueta, como el nombre de una presa. Sin comillas es número y Python puede operar con él. Confundirlos es el primer golpe que se da todo el que empieza, así que apréndelo aquí, chiquito, antes de tragar cosas grandes.';
-EXPL[5][0]='🐼 Mini clase: saliste de El Nido y llegaste a tierra de pandas, empezando como mapache, que ni panda es. Aquí las presas ya no son ratones, son tablas: ventas, precios, países, todo revuelto en archivos que las empresas guardan sin limpiar. pandas es la herramienta pa tragarte esas tablas, como Excel pero con código, y se importa como pd, siempre. La tabla va a vivir en df, corto de DataFrame. Acuérdate de ese nombre, lo vas a ver en todo el mundo.';
-EXPL[5][1]='🐼 Anatomía de tu presa: df es la tabla ya tragada, con columnas con nombre, pais y ventas, y filas abajo, una por cada dato. df.columns te dice qué columnas trae y len(df) cuántas filas, como contarle las costillas antes de digerir. Y cuidado con los cuadros grises del tablero: son NaN, huecos donde falta un dato, presa podrida por dentro. Te quitan vida porque un NaN contamina cualquier cálculo. El dropna() verde es escupir lo podrido y quedarte con la tabla limpia.';
+// Explicaciones cortas de los ejercicios donde arranca cada mundo
+EXPL[0][1]='Las comillas dicen: esto es texto, una etiqueta, como el nombre de una presa. Sin comillas es número y Python puede operar con él. Confundirlos es el primer golpe que se da todo el que empieza.';
+EXPL[5][0]='pandas se importa como pd, siempre, y la tabla va a vivir en df, corto de DataFrame. Acuérdate de ese par de nombres, los vas a tipear en todo este mundo.';
+EXPL[5][1]='Anatomía de tu presa: df es la tabla ya tragada, con columnas con nombre, territorio y presas, y filas abajo, una por cada cacería. df.columns te dice qué columnas trae y len(df) cuántas filas, como contarle las costillas antes de digerir. Y cuidado con los cuadros grises del tablero: son NaN, huecos donde falta un dato, presa podrida por dentro. Te quitan vida porque un NaN contamina cualquier cálculo. El dropna() verde es escupir lo podrido y quedarte con la tabla limpia.';
 const MUNDOS=[
 {nombre:'🥚 Mundo 1 · El Nido',secciones:[{nombre:'Python base',desde:0,hasta:4}]},
 {nombre:'🐼 Mundo 2 · pandas',secciones:[
@@ -559,9 +550,9 @@ let historiaYaMostrada=-1;
 function vidasDelMundo(){
 return 3;
 }
-// Mini clases que salen como disclaimer, después del disclaimer del mundo
+/// Mini clases que salen como disclaimer, después del disclaimer del mundo
 const MINIS={
-5:{icono:'🐼',titulo:'Mini clase · 6.1',texto:'Empiezas comiendo mapaches, que aún no son pandas. Aquí las presas son tablas: ventas, precios, países. Pandas es la herramienta pa tragártelas, como Excel pero con código. Por convención se importa como pd, y la tabla va a vivir en \'df\', corto de DataFrame. Acuérdate de ese nombre, lo vas a ver en todo este mundo.'}
+5:{icono:'🐼',titulo:'Mini clase · 6.1',texto:'Empiezas comiendo mapaches, que aún no son pandas. Aquí las presas son tablas: cacerías, territorios, presas, todo revuelto en archivos que nadie limpió. Pandas es la herramienta pa tragártelas, como Excel pero con código. Por convención se importa como pd, y la tabla va a vivir en \'df\', corto de DataFrame. Acuérdate de ese nombre, lo vas a ver en todo este mundo.'}
 };
 let miniPendiente=null;
 // Muestra historia del mundo
@@ -1083,9 +1074,14 @@ alert('🎯 ¡Capturaste '+hoy.dataset.archivo+'!\n🪙 +10 tokens\nYa vive en t
 }else alert('💨 Se te escapó por hoy.\nAciertos: '+aciertos+' de 5. Mañana hay otra presa.');
 pintarSaldo();pintarBienvenida();guardar();iniciarEjercicio();
 }
+// Tablas base del terrario, las mismas de los niveles
+const TABLAS_TERRARIO={
+'cacerias.csv':{nombre:'territorio',numero:'presas',filas:[['rio',12],['selva',8],['pantano',15],['claro',6],['rio',20],['selva',11],['pantano',9],['rio',14],['claro',7],['selva',18],['pantano',22],['rio',5],['claro',16],['selva',10],['pantano',13],['rio',23],['claro',9],['selva',14],['pantano',7],['rio',17],['claro',21],['selva',6],['pantano',19],['rio',10]]},
+'esfuerzo.csv':{nombre:'territorio',numero:'esfuerzo',filas:[['rio',4],['selva',6],['pantano',5],['claro',3],['rio',7],['selva',5],['pantano',4],['rio',6],['claro',3],['selva',8],['pantano',9],['rio',2],['claro',6],['selva',4],['pantano',5],['rio',8],['claro',4],['selva',6],['pantano',3],['rio',7],['claro',8],['selva',3],['pantano',7],['rio',4]]}
+};
 // Datos reales del archivo
 function datosDeArchivo(archivo){
-if(archivo==='ventas.csv')return {nombre:'pais',numero:'ventas',filas:[['Mexico',100],['Peru',200],['Mexico',300],['Chile',150]]};
+if(TABLAS_TERRARIO[archivo])return TABLAS_TERRARIO[archivo];
 const d=DATASETS.find(x=>x.archivo===archivo);
 if(!d)return null;
 const csv=csvDataset(d,12345).trim().split('\n').slice(1);
@@ -1105,7 +1101,7 @@ return {clave:archivo+'-prom',pregunta:'¿Cuál es el promedio de '+info.numero+
 // Pinta terrario y ejemplos
 function pintarTerrario(){
 const sel=$('selDataset'),previo=sel.value;sel.innerHTML='';
-['ventas.csv',...progreso.datasets].forEach(a=>{
+[...Object.keys(TABLAS_TERRARIO),...progreso.datasets.filter(a=>!TABLAS_TERRARIO[a])].forEach(a=>{
 const o=document.createElement('option');o.value=a;o.textContent=a;sel.appendChild(o);
 });
 if(previo&&[...sel.options].some(o=>o.value===previo))sel.value=previo;
@@ -1150,6 +1146,10 @@ pintarReto();
 $('btnEjecutarTerrario').onclick=async()=>{
 const salida=$('salidaTerrario');salida.textContent='🐍 Ejecutando...';
 await cargarPandas();
+Object.keys(TABLAS_TERRARIO).forEach(a=>{
+const t=TABLAS_TERRARIO[a];
+pyodide.FS.writeFile(a,t.nombre+','+t.numero+'\n'+t.filas.map(f=>f.join(',')).join('\n')+'\n');
+});
 let texto='';pyodide.setStdout({batched:s=>texto+=s+'\n'});
 try{
 await pyodide.runPythonAsync($('codigoTerrario').value);
@@ -1303,4 +1303,3 @@ if(Math.abs(dx)>Math.abs(dy))girar(dx>0?1:-1,0);
 else girar(0,dy>0?1:-1);
 toqueGlobal=e.touches[0];
 },{passive:false});
-
