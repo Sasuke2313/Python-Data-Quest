@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0a2013">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=11">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -56,11 +56,13 @@
 </div>
 <div id="tipeo">
 <div class="caja">
+<div id="resultadoTipeo"></div>
 <pre id="codigoGuia"></pre>
 <p>✍️ Ahora tipealo tú, igualito:</p>
 <textarea id="txtTipeo" rows="4" placeholder="escribe el código aquí"></textarea>
 <br>
 <button id="btnRevisar">REVISAR</button>
+<button id="btnSiguiente" style="display:none">SIGUIENTE ▶</button>
 </div>
 </div>
 <pre id="salida"></pre>
@@ -169,7 +171,7 @@ b.textContent='🔎 script corrió: '+(window.__pdqArranco?'sí':'NO')
 +' · loadPyodide: '+typeof loadPyodide;
 },8000);
 </script>
-<script src="script.js?v=9"></script>
+<script src="script.js?v=11"></script>
 <script>
 // Service worker apagado mientras probamos
 // if ('serviceWorker' in navigator) {
