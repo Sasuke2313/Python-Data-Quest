@@ -292,7 +292,7 @@ const EXPL=[
 ['Una lista guarda muchos datos en orden, como una columna de Excel.','Python cuenta desde 0: el primer elemento es el [0].','El [1] es el segundo. Este detalle tumba a medio mundo en entrevistas.','len cuenta elementos: ¿cuántos registros traigo?','sum suma la lista entera sin que sumes a mano.','Las listas también guardan texto: países, clientes, productos.','Sin ayuda: corchetes, comas, y a imprimir.'],
 ['if decide: si se cumple la condición, hace algo. Así se ponen alertas.','Comparar contra un umbral es lo que hace un reporte diario.','Ojo: == compara, = guarda. Confundirlos es error clásico.','Mezclas lista con condición: revisar el primer dato contra una meta.','>= es mayor o igual: la meta se cumple también empatando.','Detectar ventas bajas a tiempo es literalmente una chamba.','Sin ayuda: condición, dos puntos, sangría.'],
 ['for repite una orden por cada elemento: adiós copiar y pegar.','range(3) cuenta 0, 1, 2. Sirve pa repetir algo n veces.','Recorrer nombres es lo mismo que recorrer ventas.','Dentro del ciclo puedes operar cada elemento, como subir precios 100%.','range(1,4) empieza en 1 y se detiene antes del 4.','Tres ventas, tres vueltas, cero esfuerzo extra.','Sin ayuda: for, variable, in, lista, dos puntos.'],
-['pandas es la herramienta de tablas en Python. Se importa como pd, siempre.','read_csv abre el archivo que te mandó tu jefe. len dice cuántas filas trae.','Antes de trabajar, revisa qué columnas trae el archivo. Nunca asumas.','Sumar una columna entera: esto en Excel es una fórmula, aquí es una línea.','Sin ayuda: importar, leer, contar filas. El ritual de cada mañana.'],
+['Importar es traer la herramienta antes de usarla. Sin import, Python no conoce pandas.','read_csv abre el archivo que te mandó tu jefe y lo deja en df. len dice cuántas filas trae.','iloc[0] es la primera fila. Python cuenta desde 0, también en tablas.','Antes de trabajar, revisa qué columnas trae el archivo. Nunca asumas.','Sumar una columna entera: esto en Excel es una fórmula, aquí es una línea.','La primera venta es iloc[0] sobre la columna ventas.','len(df.columns) cuenta columnas: el ancho de tu tabla.','Sin ayuda: segundo país, iloc[1].','Sin ayuda: última venta, iloc[3].','Sin ayuda: último país, iloc[3].'],
 ['head te enseña las primeras filas pa ver si el archivo viene bien.','tail es el final del archivo, ahí se esconden los totales raros.','shape es filas por columnas: el tamaño real de tu base.','max encuentra la venta más alta sin ordenar nada.','Sin ayuda: shape, con paréntesis.'],
 ['dtype dice qué tipo de dato es la columna. Si ventas sale object, viene sucia.','object es texto. Los nombres de país siempre son object.','isna marca huecos. Contarlos es el primer paso de limpiar.','mean es el promedio de la columna, directo.','Sin ayuda: columna, punto, mean.'],
 ['Filtrar es quedarte solo con las filas que cumplen algo, como en Excel pero en código.','Filtras México y sumas: la pregunta más común de cualquier jefe.','iloc[0] agarra la primera fila del resultado.','Filtrar por monto: ventas grandes, clientes VIP, lo que te pidan.','Sin ayuda: filtro entre corchetes y luego sum.'],
@@ -547,12 +547,18 @@ let historiaYaMostrada=-1;
 function vidasDelMundo(){
 return 3;
 }
+// Mini clases que salen como disclaimer, después del disclaimer del mundo
+const MINIS={
+5:{icono:'🐼',titulo:'Mini clase · 6.1',texto:'Empiezas comiendo mapaches, que aún no son pandas. Aquí las presas son tablas: ventas, precios, países. Pandas es la herramienta pa tragártelas, como Excel pero con código. Por convención se importa como pd, y la tabla va a vivir en \'df\', corto de DataFrame. Acuérdate de ese nombre, lo vas a ver en todo este mundo.'}
+};
+let miniPendiente=null;
 // Muestra historia del mundo
 function quizaHistoria(){
 if(presa||!empezado||progreso.ejercicio!==0)return;
 const h=HISTORIAS[progreso.nivel];
 if(!h||historiaYaMostrada===progreso.nivel)return;
 historiaYaMostrada=progreso.nivel;
+miniPendiente=MINIS[progreso.nivel]||null;
 $('iconoHistoria').textContent=h.icono;
 $('tituloHistoria').textContent=h.titulo;
 $('textoHistoria').textContent=h.texto;
@@ -560,26 +566,16 @@ $('historia').style.display='flex';
 pausado=true;$('btnPausa').textContent='▶';
 }
 $('btnSaltar').onclick=()=>{
+if(miniPendiente){
+const m=miniPendiente;miniPendiente=null;
+$('iconoHistoria').textContent=m.icono;
+$('tituloHistoria').textContent=m.titulo;
+$('textoHistoria').textContent=m.texto;
+return;
+}
 $('historia').style.display='none';
-if(!ejercicio.solo){pausado=false;$('btnPausa').textContent='⏸';}
+pausado=false;$('btnPausa').textContent='⏸';
 };
-// Reparte piezas sin esquinas
-function celdaLibre(){
-const prohibidas=new Set();
-for(let i=0;i<=4;i++)prohibidas.add((serpiente[0].x+dir.x*i)+','+(serpiente[0].y+dir.y*i));
-let intentos=0;
-while(true){
-intentos++;
-const c={x:1+Math.floor(Math.random()*(COLS-2)),y:1+Math.floor(Math.random()*(FILAS-2))};
-const lejos=comidas.every(s=>Math.abs(s.x-c.x)+Math.abs(s.y-c.y)>=3);
-if(!serpiente.some(s=>s.x===c.x&&s.y===c.y)
-&&!comidas.some(s=>s.x===c.x&&s.y===c.y)
-&&!poderes.some(s=>s.x===c.x&&s.y===c.y)
-&&!obstaculos.some(s=>s.x===c.x&&s.y===c.y)
-&&!prohibidas.has(c.x+','+c.y)
-&&(lejos||intentos>80))return c;
-}
-}
 // Reinicia velocidad serpiente
 function reiniciarTimer(){const n=progreso.nivel;const base=n<5?240:n<10?200:n<17?180:160;clearInterval(timer);timer=setInterval(mover,Date.now()<lentoHasta?440:base);}
 // Actualiza pantalla bienvenida
@@ -590,9 +586,8 @@ $('textoBienvenida').textContent='Vas en el nivel '+NIVELES[progreso.nivel].nomb
 }
 $('btnJugar').onclick=()=>{
 empezado=true;$('bienvenida').style.display='none';
-if(!ejercicio.solo){pausado=false;$('btnPausa').textContent='⏸';}
-else $('txtTipeo').focus();
 quizaHistoria();
+if($('historia').style.display!=='flex'){pausado=false;$('btnPausa').textContent='⏸';}
 };
 // Cola de pedazos que esperan fuera del tablero (máximo 8 en pantalla)
 let colaTokens=[];
