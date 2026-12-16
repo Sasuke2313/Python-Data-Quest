@@ -398,7 +398,10 @@ pyodide._pandas=true;
 })();
 return pyodide._cargandoPandas;
 }
-const cv=$('juego'),ctx=cv.getContext('2d'),COLS=16,FILAS=12,CELDA=40;
+const cv=$('juego'),ctx=cv.getContext('2d'),CELDA=40;
+const esAncha=innerWidth>900;
+const COLS=esAncha?22:16,FILAS=esAncha?10:12;
+cv.width=COLS*CELDA;cv.height=FILAS*CELDA;
 let serpiente,dir,dirNueva,comidas,indice,vidas,timer,ejercicio,pausado=true;
 let poderes=[],pasos=0,pandaEnPaso=-1,derivadaEnPaso=-1;
 let escudoActivo=false,escudoPendiente=false,lentoHasta=0;
@@ -979,3 +982,24 @@ document.querySelectorAll('button.cerrar').forEach(b=>b.onclick=()=>cerrarPanel(
 pintarSaldo();
 pintarBienvenida();
 iniciarEjercicio();
+
+if(matchMedia('(pointer:coarse)').matches){
+document.querySelectorAll('button').forEach(b=>{
+if(/[⬆⬇⬅➡↑↓←→]/.test(b.textContent))b.style.display='none';
+});
+}
+let toqueGlobal=null;
+document.addEventListener('touchstart',e=>{
+toqueGlobal=e.touches[0];
+},{passive:true});
+document.addEventListener('touchmove',e=>{
+if(!toqueGlobal||pausado)return;
+e.preventDefault();
+const dx=e.touches[0].clientX-toqueGlobal.clientX;
+const dy=e.touches[0].clientY-toqueGlobal.clientY;
+if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+if(Math.abs(dx)>Math.abs(dy))girar(dx>0?1:-1,0);
+else girar(0,dy>0?1:-1);
+toqueGlobal=e.touches[0];
+},{passive:false});
+
