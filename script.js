@@ -711,13 +711,20 @@ document.querySelectorAll('#controles button').forEach(b=>b.onclick=()=>{
 // Tabla de resultado: paso a paso, como en SQL
 function escaparHTML(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function pintarResultado(filas,lineas){
-const caja=$('resultado');if(!caja)return;
-if(!filas.length){caja.innerHTML='';return;}
+const caja=$('resultado');
+const caja2=$('resultadoTipeo');
+if(!filas.length){
+if(caja)caja.innerHTML='';
+if(caja2)caja2.innerHTML='';
+return;
+}
 let h='<h3>📋 Resultado paso a paso</h3><table class="tablaVueltas"><tr><th>Paso</th><th>Línea</th><th>Variables</th><th>Imprimió</th></tr>';
 filas.forEach((f,i)=>{
 h+='<tr><td>'+(i+1)+'</td><td><code>'+escaparHTML((lineas[f.linea-1]||'').trim())+'</code></td><td>'+escaparHTML(f.vars||'—')+'</td><td>'+escaparHTML(f.imprimio||'')+'</td></tr>';
 });
-caja.innerHTML=h+'</table>';
+h+='</table>';
+if(caja)caja.innerHTML=h;
+if(caja2)caja2.innerHTML=h;
 }
 
 // Ejecuta código en Python
@@ -777,11 +784,20 @@ $('tipeo').style.display='flex';$('txtTipeo').value='';$('txtTipeo').focus();
 }
 // Quita espacios pa comparar
 function normalizar(s){return s.replace(/\s+/g,'');}
+let avanzarPendiente=null;
 $('btnRevisar').onclick=()=>{
 if(normalizar($('txtTipeo').value)!==normalizar(codigoArmado())){
-sonidoError();rondaConError=true;$('salida').textContent='❌ Casi. Compáralo con el código de arriba.';return;
+sonidoError();rondaConError=true;alert('❌ Casi. Compáralo con el código de arriba.');return;
 }
-sonidoAcierto();$('tipeo').style.display='none';
+sonidoAcierto();
+$('btnRevisar').style.display='none';
+$('btnSiguiente').style.display='inline-block';
+$('txtTipeo').disabled=true;
+avanzarPendiente=()=>{
+$('tipeo').style.display='none';
+$('btnRevisar').style.display='inline-block';
+$('btnSiguiente').style.display='none';
+$('txtTipeo').disabled=false;
 progreso.stats.tipeados++;
 if(presa){terminarRonda(!rondaConError);return;}
 escudoPendiente=vidas>=1;
@@ -801,6 +817,10 @@ alert('¡Nivel pasado! 🐍'+(ganados?'\n🪙 +'+ganados+' tokens':'')+'\n'+espe
 if(ganados)mensajePendiente='🪙 +'+ganados+(ganados>1?' tokens':' token');
 ganarTokens(ganados);
 pintarSaldo();pintarBienvenida();guardar();iniciarEjercicio();
+};
+};
+$('btnSiguiente').onclick=()=>{
+if(avanzarPendiente){const f=avanzarPendiente;avanzarPendiente=null;f();}
 };
 // Muestra presa de hoy
 function pintarPresa(){
