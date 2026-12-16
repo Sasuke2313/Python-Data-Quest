@@ -521,6 +521,7 @@ if(pyodide._cargandoPandas)return pyodide._cargandoPandas;
 if(!silencioso)$('salida').textContent='🐼 Cargando pandas...';
 pyodide._cargandoPandas=(async()=>{
 await pyodide.loadPackage('pandas');
+await pyodide.runPythonAsync('import pandas as pd');
 pyodide.FS.writeFile('ventas.csv','pais,ventas\nMexico,100\nPeru,200\nMexico,300\nChile,150\n');
 pyodide.FS.writeFile('nulos.csv','pais,ventas\nMexico,100\nPeru,\nMexico,300\nChile,150\n');
 pyodide.FS.writeFile('paises.csv','pais,capital\nMexico,CDMX\nPeru,Lima\nChile,Santiago\n');
