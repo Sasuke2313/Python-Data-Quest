@@ -72,9 +72,9 @@ E('6.4 Trae pandas como pd, carga ventas.csv en df, con df.columns muestra los n
 E('6.5 Trae pandas como pd, carga ventas.csv en df y muestra la suma de la columna ventas',[...IMP,...T("print(df['ventas'].sum())")],'750'),
 E('6.6 Trae pandas como pd, carga ventas.csv en df y muestra la primera venta',[...IMP,...T("print(df['ventas'].iloc[0])")],'100'),
 E('6.7 Trae pandas como pd, carga ventas.csv en df y muestra cuántas columnas trae df',[...IMP,...T("print(len(df.columns))")],'2'),
-E('SOLO: 6.8 Trae pandas como pd, carga ventas.csv en df y muestra el segundo país',[...IMP,...T("print(df['pais'].iloc[1])")],'Peru',true),
-E('SOLO: 6.9 Trae pandas como pd, carga ventas.csv en df y muestra la última venta',[...IMP,...T("print(df['ventas'].iloc[3])")],'150',true),
-E('SOLO: 6.10 Trae pandas como pd, carga ventas.csv en df y muestra el último país',[...IMP,...T("print(df['pais'].iloc[3])")],'Chile',true)]},
+E('6.8 SOLO: Trae pandas como pd, carga ventas.csv en df y muestra el segundo país',[...IMP,...T("print(df['pais'].iloc[1])")],'Peru',true),
+E('6.9 SOLO: Trae pandas como pd, carga ventas.csv en df y muestra la última venta',[...IMP,...T("print(df['ventas'].iloc[3])")],'150',true),
+E('6.10 SOLO: Trae pandas como pd, carga ventas.csv en df y muestra el último país',[...IMP,...T("print(df['pais'].iloc[3])")],'Chile',true)]},
 {nombre:'7. Ver datos',ejercicios:[
 E('7.1 Trae pandas como pd, carga ventas.csv en df, con head(2) muestra cuántas filas son las primeras 2',[...IMP,...T("print(len(df.head(2)))")],'2'),
 E('7.2 Trae pandas como pd, carga ventas.csv en df, con tail(1) muestra el país de la última fila',[...IMP,...T("print(df.tail(1)['pais'].iloc[0])")],'Chile'),
@@ -611,7 +611,11 @@ ejercicio=NIVELES[progreso.nivel].ejercicios[progreso.ejercicio];
 }
 serpiente=[{x:8,y:6},{x:7,y:6},{x:6,y:6}];dir=dirNueva={x:1,y:0};
 vidas=vidasDelMundo();comidas=[];poderes=[];obstaculos=[];crecerPendiente=0;pasos=0;lentoHasta=0;rondaConError=false;
-dropnaEnPaso=25+Math.floor(Math.random()*30);
+// Dropna con dado de 6: 1-2 al cuarto, 3-4 a la mitad, 5-6 a los tres cuartos
+const dadoDropna=1+Math.floor(Math.random()*6);
+dropnaEnFraccion=dadoDropna<=2?0.25:dadoDropna<=4?0.5:0.75;
+dropnaSalio=false;
+dropnaEnPaso=-1;
 escudoActivo=escudoPendiente;escudoPendiente=false;
 pandaEnPaso=15+Math.floor(Math.random()*45);
 const dado=1+Math.floor(Math.random()*20);
@@ -660,7 +664,6 @@ if(pausado)return;
 dir=dirNueva;pasos++;
 if(pasos===pandaEnPaso){const c=celdaLibre();poderes.push({x:c.x,y:c.y,tipo:'panda',expira:Date.now()+8000});}
 if(pasos===derivadaEnPaso){const c=celdaLibre();poderes.push({x:c.x,y:c.y,tipo:'derivada',expira:Date.now()+8000});}
-if(pasos===dropnaEnPaso&&obstaculos.length){const c=celdaLibre();poderes.push({x:c.x,y:c.y,tipo:'dropna',expira:Date.now()+10000});}
 poderes=poderes.filter(p=>Date.now()<p.expira);
 if(lentoHasta&&Date.now()>=lentoHasta){lentoHasta=0;reiniciarTimer();}
 const cabeza={x:serpiente[0].x+dir.x,y:serpiente[0].y+dir.y};
@@ -686,7 +689,10 @@ pintarCaja();
 }
 const i=comidas.findIndex(c=>c.x===cabeza.x&&c.y===cabeza.y);
 if(i>=0){
-if(comidas[i].orden===indice){indice++;comidas.splice(i,1);soltarComida();sonidoComer();crecio=true;if(progreso.nivel>=5)crecerPendiente++;if(indice>=ejercicio.tokens.length)setTimeout(ejecutar,350);}
+if(comidas[i].orden===indice){indice++;comidas.splice(i,1);soltarComida();sonidoComer();crecio=true;if(progreso.nivel>=5)crecerPendiente++;
+// Dropna según el dado de 6: al cuarto, a la mitad o a los tres cuartos de los pedazos
+if(!dropnaSalio&&obstaculos.length&&indice>=Math.ceil(ejercicio.tokens.length*dropnaEnFraccion)){dropnaSalio=true;const c=celdaLibre();poderes.push({x:c.x,y:c.y,tipo:'dropna',expira:Date.now()+10000});}
+if(indice>=ejercicio.tokens.length)setTimeout(ejecutar,350);}
 else{
 // Encierro del tablero no castiga
 const salidas=[[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dy])=>{
@@ -910,13 +916,13 @@ if($('resultado'))$('resultado').innerHTML='';
 let salida='';pyodide.setStdout({batched:s=>salida+=s+'\n'});
 try{
 const esPandas=/pandas|read_csv|\bdf\b/.test(codigo);
+let filasResultado,tablaResultado='';
 if(esPandas){
 // Camino rápido: sin rastreador, pandas se importa una vez y queda en caché
 await pyodide.runPythonAsync('import pandas as pd');
 await pyodide.runPythonAsync(codigo);
-let tabla='';
-try{tabla=await pyodide.runPythonAsync("'df' in globals() and df.to_string() or ''");}catch(e){}
-pintarResultado(lineas.map((l,i)=>({linea:i+1,vars:'',imprimio:i===lineas.length-1?salida.trim():''})),lineas,tabla);
+try{tablaResultado=await pyodide.runPythonAsync("'df' in globals() and df.to_string() or ''");}catch(e){}
+filasResultado=lineas.map((l,i)=>({linea:i+1,vars:'',imprimio:i===lineas.length-1?salida.trim():''}));
 }else{
 // Corre el código con rastreador: anota cada línea y sus variables
 pyodide.globals.set('__codigoPDQ',codigo);
@@ -950,19 +956,22 @@ json.dumps({'filas':__filas,'salida':__buf.getvalue()})
 `);
 const datos=JSON.parse(json);
 salida=datos.salida;
-pintarResultado(datos.filas,lineas);
+filasResultado=datos.filas;
 }
 if(salida.trim()===ejercicio.espera){
-sonidoAcierto();$('salida').textContent='✅ ¡Correcto! Ahora tiéalo tú.';
+sonidoAcierto();$('salida').textContent='✅ ¡Correcto! Ahora tiéalo tú. Al darle REVISAR sale el paso a paso.';
 pausado=true;$('btnPausa').textContent='▶';
 $('codigoGuia').textContent='';
 $('tipeo').style.display='flex';$('txtTipeo').value='';$('txtTipeo').focus();
-}else{sonidoError();$('salida').textContent='❌ Salió: '+(salida.trim()||'(nada)')+' · Se esperaba: '+ejercicio.espera;}
+// El paso a paso y la tabla quedan guardados, no se pintan hasta que el REVISAR salga bien
+resultadoPendiente=()=>pintarResultado(filasResultado,lineas,tablaResultado);
+}else{sonidoError();pintarResultado(filasResultado,lineas,tablaResultado);$('salida').textContent='❌ Salió: '+(salida.trim()||'(nada)')+' · Se esperaba: '+ejercicio.espera;}
 }catch(err){sonidoError();$('salida').textContent='❌ '+err.message.split('\n').slice(-2).join('\n');}
 }
 // Quita espacios pa comparar
 function normalizar(s){return s.replace(/\s+/g,'');}
 let avanzarPendiente=null;
+let resultadoPendiente=null;
 $('btnRevisar').onclick=()=>{
 if(normalizar($('txtTipeo').value)!==normalizar(codigoCompleto())){
 sonidoError();rondaConError=true;alert('❌ Casi. Compáralo con la misión, nombres incluidos.');return;
@@ -972,6 +981,8 @@ $('btnRevisar').style.display='none';
 $('btnSiguiente').style.display='inline-block';
 $('txtTipeo').disabled=true;
 $('txtTipeo').blur();
+// Ahora sí: sale el paso a paso y la tabla de lo que acabas de tipear
+if(resultadoPendiente){resultadoPendiente();resultadoPendiente=null;}
 avanzarPendiente=()=>{
 $('tipeo').style.display='none';
 $('btnRevisar').style.display='inline-block';
