@@ -749,6 +749,24 @@ toque=e.touches[0];
 document.querySelectorAll('#controles button').forEach(b=>b.onclick=()=>{
 ({up:()=>girar(0,-1),down:()=>girar(0,1),left:()=>girar(-1,0),right:()=>girar(1,0)})[b.dataset.dir]();
 });
+// Pinta el resultado como terminal: línea por línea, variables y lo que imprimió
+function pintarResultado(filas,lineas){
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+let html='';
+if(filas&&filas.length){
+html='<div class="terminal"><div class="termBarra">🐍 Python · paso a paso</div><pre>';
+filas.forEach(f=>{
+const codigo=(lineas&&lineas[f.linea-1])?lineas[f.linea-1].trim():'';
+if(codigo)html+='<span class="termPrompt">&gt;&gt;&gt;</span> '+esc(codigo)+'\n';
+if(f.vars)html+='<span class="termVars">    '+esc(f.vars)+'</span>\n';
+if(f.imprimio)html+='<span class="termSalida">'+esc(f.imprimio)+'</span>\n';
+});
+html+='</pre></div>';
+}
+if($('resultado'))$('resultado').innerHTML=html;
+if($('resultadoTipeo'))$('resultadoTipeo').innerHTML=html;
+}
+
 // Ejecuta código en Python
 async function ejecutar(){
 if(ejercicio.solo){$('salida').textContent='Este es solo tipeo, pica REVISAR.';return;}
