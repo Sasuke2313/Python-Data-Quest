@@ -26,7 +26,29 @@
 <meta name="theme-color" content="#0a2013">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
+<style>
+/* Login discreto en la esquina, sin renglón propio */
+header{position:relative;}
+#btnLogin{
+position:absolute;
+top:10px;
+right:14px;
+padding:6px 14px;
+font-size:13px;
+border-radius:999px;
+opacity:.92;
+z-index:5;
+}
+@media (max-width:700px){
+#btnLogin{
+top:6px;
+right:8px;
+padding:4px 10px;
+font-size:12px;
+}
+}
+</style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -35,7 +57,7 @@
 <body>
 <header>
 <h1>🐍 PYTHON DATA QUEST</h1>
-<button id="btnLogin">🔑 ENTRAR CON GOOGLE</button>
+<button id="btnLogin">🔑 Entrar</button>
 <div id="menu">
 <button id="btnMapa">🗺️ MAPA</button>
 <button id="btnTerrario">🌿 TERRARIO</button>
@@ -171,14 +193,14 @@ b.textContent='🔎 script corrió: '+(window.__pdqArranco?'sí':'NO')
 +' · loadPyodide: '+typeof loadPyodide;
 },8000);
 </script>
-<script src="script.js?v=11"></script>
+<script src="script.js?v=12"></script>
 <script>
 // Service worker apagado mientras probamos
 // if ('serviceWorker' in navigator) {
 //   navigator.serviceWorker.register('sw.js');
 // }
 function pintarConexion(){
-  if (!navigator.onLine) document.getElementById('btnLogin').textContent = '📴 SIN CONEXIÓN';
+  if (!navigator.onLine) document.getElementById('btnLogin').textContent = '📴 Sin conexión';
 }
 window.addEventListener('offline', pintarConexion);
 window.addEventListener('online', () => location.reload());
