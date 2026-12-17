@@ -21,7 +21,10 @@ button:active{background:#ffd600;color:#000}
 #escudo{font-weight:bold}
 #tituloNivel{margin:10px auto 0;max-width:640px;width:96vw;font-size:17px;color:#000;background:#ffd600;border:3px solid #ffd600;border-bottom:none;border-radius:12px 12px 0 0;padding:7px 10px}
 #mision{margin:0 auto;max-width:640px;width:96vw;background:rgba(4,18,10,.85);border:3px solid #ffd600;border-top:none;border-bottom:none;padding:8px 10px 2px;font-size:16px}
-#explicacion{margin:0 auto 8px;max-width:640px;width:96vw;background:rgba(4,18,10,.85);border:3px solid #ffd600;border-top:none;border-radius:0 0 12px 12px;padding:2px 10px 8px;font-size:14px;color:#b7e4c7}
+/* Anotación de trabajo: máximo 3 renglones, se despliega al tocarla */
+#explicacion{margin:0 auto 8px;max-width:640px;width:96vw;background:rgba(4,18,10,.85);border:3px solid #ffd600;border-top:none;border-radius:0 0 12px 12px;padding:2px 10px 8px;font-size:14px;line-height:1.45;color:#b7e4c7;
+display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+#explicacion.abierto{-webkit-line-clamp:unset}
 #explicacion:empty{display:none}
 #salida{background:rgba(0,0,0,.55);color:#00e5ff;text-align:left;max-width:640px;margin:8px auto;padding:10px;border-radius:10px;min-height:44px;white-space:pre-wrap;font-size:15px}
 #controles button{font-size:20px;margin:3px;padding:6px 16px}
