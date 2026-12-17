@@ -926,7 +926,15 @@ if($('resultadoTipeo'))$('resultadoTipeo').innerHTML=html;
 if(html&&$('codigoGuia'))$('codigoGuia').style.display='none';
 }
 // Corre el código y devuelve el resultado, sin pintar nada
-async function correrCodigo(codigo){
+// Las ejecuciones se forman en fila: si corren dos a la vez,
+// comparten el setStdout y la salida sale duplicada
+let colaPython=Promise.resolve();
+function correrCodigo(codigo){
+const p=colaPython.then(()=>correrCodigoReal(codigo));
+colaPython=p.catch(()=>{});
+return p;
+}
+async function correrCodigoReal(codigo){
 if(!pyodide)await pyodideListo;
 if(progreso.nivel>=5||presa)await cargarPandas(true);
 // Las tres tablas y la base del río, se crean una sola vez
@@ -1360,8 +1368,8 @@ toqueGlobal=e.touches[0];
     return a;
   }
 
-  function preparar(){
-    const codigo=guia.textContent.trim();
+function preparar(){
+    const codigo=(typeof codigoCompleto==='function'?codigoCompleto():guia.textContent).trim();
     if(!codigo||codigo===codigoPreparado) return;
     codigoPreparado=codigo;
     banco.innerHTML=''; respuesta.innerHTML=''; txt.value='';
@@ -1410,13 +1418,14 @@ toqueGlobal=e.touches[0];
     txt.value=unir(puestos);
   }, true);
 
-  /* Cada que se abre el popup con código nuevo, se prepara el banco */
+  /* Cada que se abre el popup, se prepara el banco de nuevo */
   new MutationObserver(()=>{
-    if(guia.textContent.trim()!==codigoPreparado){
+    const t=document.getElementById('tipeo');
+    if(t.style.display==='flex'&&modoBloques){
       codigoPreparado='';
-      if(modoBloques) preparar();
+      preparar();
     }
-  }).observe(guia,{childList:true,characterData:true,subtree:true});
+  }).observe(document.getElementById('tipeo'),{attributes:true,attributeFilter:['style']});
 
   pintarModo();
 })();
