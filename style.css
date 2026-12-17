@@ -125,3 +125,34 @@ button.nodo:disabled{cursor:default}
 #btnSiguiente{font-size:18px;padding:12px 30px;background:#ffd600;color:#000;margin-top:8px}
 
 @media(min-width:800px){#controles{display:none}}
+#respuestaBloques{
+min-height:52px;
+border:2px dashed #3f7a4d;
+border-radius:10px;
+padding:8px;
+margin:8px 0;
+display:flex;
+flex-wrap:wrap;
+gap:6px;
+align-content:flex-start;
+}
+#bancoBloques{
+display:flex;
+flex-wrap:wrap;
+gap:6px;
+justify-content:center;
+padding:8px 0;
+}
+.bloqueCodigo{
+background:#173d24;
+color:#c8f7d4;
+border:1px solid #3f7a4d;
+border-radius:8px;
+padding:8px 12px;
+font-family:monospace;
+font-size:15px;
+cursor:pointer;
+}
+.bloqueCodigo.usado{opacity:.25;pointer-events:none;}
+#respuestaBloques .bloqueCodigo{background:#2e6b3e;}
+#btnModoBloques{margin:6px 0;font-size:13px;opacity:.9;}
