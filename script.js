@@ -1323,23 +1323,20 @@ else girar(0,dy>0?1:-1);
 toqueGlobal=e.touches[0];
 },{passive:false});
 
-/* ===== Modo bloques: armar el código picando tokens ===== */
+/* ===== Cierre: tipeo, bloques o IA ===== */
 (function(){
-  const zona=document.getElementById('zonaBloques');
-  const banco=document.getElementById('bancoBloques');
-  const respuesta=document.getElementById('respuestaBloques');
-  const txt=document.getElementById('txtTipeo');
-  const btnModo=document.getElementById('btnModoBloques');
-  const btnRevisar=document.getElementById('btnRevisar');
-  const guia=document.getElementById('codigoGuia');
-  if(!zona||!banco||!respuesta||!txt||!btnModo) return;
+  const $id=id=>document.getElementById(id);
+  const zona=$id('zonaBloques'), banco=$id('bancoBloques'),
+    respuesta=$id('respuestaBloques'), txt=$id('txtTipeo'),
+    btnRevisar=$id('btnRevisar'), guia=$id('codigoGuia');
+  if(!zona||!banco||!respuesta||!txt) return;
 
-  let modoBloques = localStorage.getItem('pdqModoBloques')==='1';
-  let codigoPreparado='';
+  let modo='tipeo', codigoPreparado='', iaBien=true;
 
   const DISTRACTORES=['df','pd','print','sum','mean','count','groupby',
     'head','sort_values','[',']','(',')',"'rio'","'presas'","'territorio'",'=','+','>'];
 
+  // Parte código en tokens
   function tokenizar(codigo){
     const tokens=[];
     codigo.split('\n').forEach((linea,i,arr)=>{
@@ -1350,6 +1347,7 @@ toqueGlobal=e.touches[0];
     return tokens;
   }
 
+  // Une tokens en código
   function unir(tokens){
     let s='';
     tokens.forEach(t=>{
@@ -1361,6 +1359,7 @@ toqueGlobal=e.touches[0];
     return s;
   }
 
+  // Revuelve arreglo al azar
   function revolver(a){
     for(let i=a.length-1;i>0;i--){
       const j=Math.floor(Math.random()*(i+1));
@@ -1369,20 +1368,18 @@ toqueGlobal=e.touches[0];
     return a;
   }
 
-function preparar(){
-    const codigo=(typeof codigoCompleto==='function'?codigoCompleto():guia.textContent).trim();
+  // Prepara banco de bloques
+  function preparar(){
+    const codigo=codigoCompleto().trim();
     if(!codigo||codigo===codigoPreparado) return;
     codigoPreparado=codigo;
     banco.innerHTML=''; respuesta.innerHTML=''; txt.value='';
-
     const correctos=tokenizar(codigo);
     const extras=revolver(DISTRACTORES.filter(d=>!correctos.includes(d))).slice(0,3);
-    const todos=revolver(correctos.concat(extras).map((t,i)=>({t,i})));
-
-    todos.forEach(({t})=>{
+    revolver(correctos.concat(extras)).forEach(t=>{
       const b=document.createElement('button');
       b.className='bloqueCodigo';
-      b.textContent = t==='\n' ? '↵' : t;
+      b.textContent=t==='\n'?'↵':t;
       b.dataset.token=t;
       b.onclick=()=>{
         if(b.classList.contains('usado')) return;
@@ -1391,42 +1388,83 @@ function preparar(){
         copia.className='bloqueCodigo';
         copia.textContent=b.textContent;
         copia.dataset.token=t;
-        copia.onclick=()=>{ copia.remove(); b.classList.remove('usado'); };
+        copia.onclick=()=>{copia.remove();b.classList.remove('usado');};
         respuesta.appendChild(copia);
       };
       banco.appendChild(b);
     });
   }
 
-  function pintarModo(){
-    zona.style.display = modoBloques ? 'block' : 'none';
-    txt.style.display  = modoBloques ? 'none'  : '';
-    btnModo.textContent = modoBloques ? '⌨️ Mejor lo tipeo' : '🧩 No puedo escribir ahora';
-    if(modoBloques) preparar();
+  // Mete error tipo IA
+  function codigoIA(){
+    const codigo=codigoCompleto().trim();
+    const cambios=[
+      [/>=/,'>'],[/<=/,'<'],[/==/,'='],[/\.mean\(\)/,'.sum()'],
+      [/\.sum\(\)/,'.mean()'],[/iloc\[0\]/,'iloc[1]'],
+      [/\.head\(\)/,'.tail()'],[/ascending=False/,'ascending=True'],
+      [/'presas'/,"'rio'"],[/'rio'/,"'presas'"]
+    ].filter(([re])=>re.test(codigo));
+    iaBien=!cambios.length||Math.random()<1/3;
+    if(iaBien) return codigo;
+    const [re,mal]=cambios[Math.floor(Math.random()*cambios.length)];
+    return codigo.replace(re,mal);
   }
 
-  btnModo.onclick=()=>{
-    modoBloques=!modoBloques;
-    localStorage.setItem('pdqModoBloques', modoBloques?'1':'0');
-    pintarModo();
+  // Muestra modo escogido
+  function pintarModo(){
+    $id('cierreEleccion').style.display='none';
+    $id('cierreTrabajo').style.display='';
+    $id('zonaTipeo').style.display=modo==='tipeo'?'':'none';
+    zona.style.display=modo==='bloques'?'block':'none';
+    $id('zonaIA').style.display=modo==='ia'?'':'none';
+    $id('tituloCierre').textContent=
+      modo==='ia'?'🤖 Revisa lo que hizo la IA':
+      modo==='bloques'?'🧱 Ármalo con bloques':'⌨️ Ahora tipealo tú';
+    if(modo==='bloques'){codigoPreparado='';preparar();}
+    if(modo==='ia'){
+      $id('iaCodigo').textContent=codigoIA();
+      $id('iaCorreccion').style.display='none';
+      $id('txtIA').value='';
+    }
+    if(modo==='tipeo') txt.focus();
+  }
+
+  $id('btnModoTipeo').onclick=()=>{modo='tipeo';pintarModo();};
+  $id('btnModoBloques').onclick=()=>{modo='bloques';pintarModo();};
+  $id('btnModoIA').onclick=()=>{modo='ia';pintarModo();};
+
+  $id('btnIABien').onclick=()=>{
+    if(!iaBien){alert('❌ Traía error y se te fue. Revísalo otra vez.');return;}
+    txt.value=codigoCompleto();
+    btnRevisar.click();
+  };
+  $id('btnIAMal').onclick=()=>{
+    if(iaBien){alert('❌ Ese estaba bien. No corrijas lo que no está mal.');return;}
+    $id('iaCorreccion').style.display='';
+    $id('txtIA').focus();
   };
 
-  /* Al revisar en modo bloques, se rellena el textarea
-     y tu revisión de siempre hace el resto */
+  /* Antes de tu revisión de siempre, se rellena
+     el textarea según el modo y se pinta la salida */
   btnRevisar.addEventListener('click',()=>{
-    if(!modoBloques) return;
-    const puestos=[...respuesta.children].map(b=>b.dataset.token);
-    txt.value=unir(puestos);
-  }, true);
+    if(modo==='bloques')
+      txt.value=unir([...respuesta.children].map(b=>b.dataset.token));
+    if(modo==='ia'&&$id('iaCorreccion').style.display!=='none')
+      txt.value=$id('txtIA').value;
+    const bien=normalizar(txt.value)===normalizar(codigoCompleto());
+    $id('salidaCierre').textContent=bien?ejercicio.espera:
+      'Todavía no sale eso. Compara con lo de arriba 🎯';
+  },true);
 
-  /* Cada que se abre el popup, se prepara el banco de nuevo */
+  /* Cada que se abre el popup: elección primero,
+     resultado esperado visible todo el rato */
   new MutationObserver(()=>{
-    const t=document.getElementById('tipeo');
-    if(t.style.display==='flex'&&modoBloques){
-      codigoPreparado='';
-      preparar();
-    }
-  }).observe(document.getElementById('tipeo'),{attributes:true,attributeFilter:['style']});
-
-  pintarModo();
+    if($id('tipeo').style.display!=='flex') return;
+    $id('tituloCierre').textContent='¿Cómo lo cerramos?';
+    $id('cierreEleccion').style.display='';
+    $id('cierreTrabajo').style.display='none';
+    $id('resultadoEsperado').textContent=ejercicio.espera;
+    $id('salidaCierre').textContent='(todavía nada)';
+    guia.style.display=ejercicio.solo?'none':'';
+  }).observe($id('tipeo'),{attributes:true,attributeFilter:['style']});
 })();
