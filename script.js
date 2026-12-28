@@ -1405,9 +1405,19 @@ toqueGlobal=e.touches[0];
       [/'presas'/,"'rio'"],[/'rio'/,"'presas'"],
       [/\+/,'-'],[/-/,'+'],[/\*/,'/'],[/\//,'*'],
       [/\bTrue\b/,'False'],[/\bFalse\b/,'True'],
-      [/\d+/n=>String(+n+1)]
+      [/\d+/,n=>String(+n+1)]
     ].filter(([re])=>re.test(codigo));
 
+    // De cada tres, uno bien
+    let bolsa=JSON.parse(localStorage.getItem('pdqBolsaIA')||'[]');
+    if(!bolsa.length) bolsa=revolver([true,false,false]);
+    iaBien=bolsa.pop()||!cambios.length;
+    localStorage.setItem('pdqBolsaIA',JSON.stringify(bolsa));
+
+    if(iaBien) return codigo;
+    const [re,mal]=cambios[Math.floor(Math.random()*cambios.length)];
+    return codigo.replace(re,mal);
+  }
     // De cada tres, uno bien
     let bolsa=JSON.parse(localStorage.getItem('pdqBolsaIA')||'[]');
     if(!bolsa.length) bolsa=revolver([true,false,false]);
