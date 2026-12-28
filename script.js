@@ -1418,16 +1418,7 @@ toqueGlobal=e.touches[0];
     const [re,mal]=cambios[Math.floor(Math.random()*cambios.length)];
     return codigo.replace(re,mal);
   }
-    // De cada tres, uno bien
-    let bolsa=JSON.parse(localStorage.getItem('pdqBolsaIA')||'[]');
-    if(!bolsa.length) bolsa=revolver([true,false,false]);
-    iaBien=bolsa.pop()||!cambios.length;
-    localStorage.setItem('pdqBolsaIA',JSON.stringify(bolsa));
 
-    if(iaBien) return codigo;
-    const [re,mal]=cambios[Math.floor(Math.random()*cambios.length)];
-    return codigo.replace(re,mal);
-  }
   // Muestra modo escogido
   function pintarModo(){
     $id('cierreEleccion').style.display='none';
@@ -1461,7 +1452,6 @@ toqueGlobal=e.touches[0];
     $id('iaCorreccion').style.display='';
     $id('txtIA').focus();
   };
-
   /* Antes de tu revisión de siempre, se rellena
      el textarea según el modo y se pinta la salida */
   btnRevisar.addEventListener('click',()=>{
