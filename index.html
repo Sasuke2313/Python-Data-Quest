@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0a2013">
 <link rel="icon" type="image/png" href="icon.png?v=2">
 <link rel="apple-touch-icon" href="icon.png?v=2">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 <style>
 /* Login discreto en la esquina, sin renglón propio */
 header{position:relative;}
@@ -89,23 +89,77 @@ border-radius:22px;
 <button data-dir="up">⬆️</button>
 <div><button data-dir="left">⬅️</button><button data-dir="down">⬇️</button><button data-dir="right">➡️</button></div>
 </div>
+
+<!-- Cierre del nivel: escoges modo y el resultado
+     esperado se queda visible pa no perderte -->
 <div id="tipeo">
 <div class="caja">
-<div id="resultadoTipeo"></div>
+<h2 id="tituloCierre">¿Cómo lo cerramos?</h2>
+
+<div id="cierreEleccion">
+<p>La clásica te enseña a escribirlo. La IA te enseña a revisarlo.</p>
+<div class="modoClasica">
+<strong>✍️ Clásica</strong>
+<span>Ármalo tú, como prefieras</span>
+<div class="modoMitades">
+<button id="btnModoTipeo">
+<strong>⌨️ Tipeo</strong>
+<span>Tipéalo, sin copiar</span>
+</button>
+<button id="btnModoBloques">
+<strong>🧱 Bloques</strong>
+<span>Pícalos en orden</span>
+</button>
+</div>
+</div>
+<button id="btnModoIA" class="modoIA">
+<strong>🤖 IA</strong>
+<span>La IA lo hizo. Revisa si está bien</span>
+</button>
+</div>
+
+<div id="cierreTrabajo" style="display:none">
+<p class="etiquetaCierre">🎯 Esto tiene que salir</p>
+<pre id="resultadoEsperado"></pre>
 <pre id="codigoGuia"></pre>
+
+<div id="zonaTipeo">
 <p>✍️ Ahora tipealo tú, igualito:</p>
 <textarea id="txtTipeo" rows="4" placeholder="escribe el código aquí"></textarea>
+</div>
+
 <div id="zonaBloques" style="display:none">
+<p class="etiquetaCierre">🧱 Tu código</p>
 <div id="respuestaBloques"></div>
+<p class="etiquetaCierre">Charola</p>
 <div id="bancoBloques"></div>
 </div>
-<br>
-<button id="btnModoBloques">🧩 No puedo escribir ahora</button>
+
+<div id="zonaIA" style="display:none">
+<p id="iaRonda"></p>
+<p>La IA dice que ya quedó. ¿Está bien o algo está mal?</p>
+<pre id="iaCodigo"></pre>
+<p>
+<button id="btnIABien">✅ Está bien</button>
+<button id="btnIAMal">✏️ Hay que corregirlo</button>
+</p>
+<div id="iaCorreccion" style="display:none">
+<p>✏️ Escríbelo bien:</p>
+<textarea id="txtIA" rows="4" placeholder="escribe el código corregido"></textarea>
+</div>
+</div>
+
+<p class="etiquetaCierre">👀 Así va saliendo</p>
+<pre id="salidaCierre"></pre>
+<div id="resultadoTipeo"></div>
 <br>
 <button id="btnRevisar">REVISAR</button>
 <button id="btnSiguiente" style="display:none">SIGUIENTE ▶</button>
 </div>
+
 </div>
+</div>
+
 <pre id="salida"></pre>
 <div id="resultado"></div>
 </main>
@@ -212,7 +266,7 @@ b.textContent='🔎 script corrió: '+(window.__pdqArranco?'sí':'NO')
 +' · loadPyodide: '+typeof loadPyodide;
 },8000);
 </script>
-<script src="script.js?v=16"></script>
+<script src="script.js?v=17"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
