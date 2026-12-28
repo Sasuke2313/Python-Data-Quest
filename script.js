@@ -1402,14 +1402,22 @@ toqueGlobal=e.touches[0];
       [/>=/,'>'],[/<=/,'<'],[/==/,'='],[/\.mean\(\)/,'.sum()'],
       [/\.sum\(\)/,'.mean()'],[/iloc\[0\]/,'iloc[1]'],
       [/\.head\(\)/,'.tail()'],[/ascending=False/,'ascending=True'],
-      [/'presas'/,"'rio'"],[/'rio'/,"'presas'"]
+      [/'presas'/,"'rio'"],[/'rio'/,"'presas'"],
+      [/\+/,'-'],[/-/,'+'],[/\*/,'/'],[/\//,'*'],
+      [/\bTrue\b/,'False'],[/\bFalse\b/,'True'],
+      [/\d+/n=>String(+n+1)]
     ].filter(([re])=>re.test(codigo));
-    iaBien=!cambios.length||Math.random()<1/3;
+
+    // De cada tres, uno bien
+    let bolsa=JSON.parse(localStorage.getItem('pdqBolsaIA')||'[]');
+    if(!bolsa.length) bolsa=revolver([true,false,false]);
+    iaBien=bolsa.pop()||!cambios.length;
+    localStorage.setItem('pdqBolsaIA',JSON.stringify(bolsa));
+
     if(iaBien) return codigo;
     const [re,mal]=cambios[Math.floor(Math.random()*cambios.length)];
     return codigo.replace(re,mal);
   }
-
   // Muestra modo escogido
   function pintarModo(){
     $id('cierreEleccion').style.display='none';
