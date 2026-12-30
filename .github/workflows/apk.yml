@@ -72,7 +72,13 @@ jobs:
 
       - name: Llave de firma fija
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > pythondq.keystore
+          if [ -n "${{ secrets.KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > pythondq.keystore
+            echo "Llave del secreto"
+          else
+            keytool -genkeypair -v -keystore pythondq.keystore -alias pythondq -keyalg RSA -keysize 2048 -validity 10000 -storepass pythondq123 -keypass pythondq123 -dname "CN=Python Data Quest, O=ChrisLC, C=MX"
+            echo "Llave nueva generada, guardala como secreto"
+          fi
           keytool -list -v -keystore pythondq.keystore -alias pythondq -storepass pythondq123 | grep SHA1
 
       - name: Compilar
@@ -88,4 +94,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: python-data-quest
-          path: PythonDataQuest.apk
+          path: |
+            PythonDataQuest.apk
+            pythondq.keystore
