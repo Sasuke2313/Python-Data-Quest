@@ -172,7 +172,7 @@ return pyodide._cargandoPandas;
 }
 const cv=$('juego'),ctx=cv.getContext('2d'),CELDA=40;
 const esAncha=innerWidth>900;
-const COLS=esAncha?22:16,FILAS=esAncha?10:12;
+const COLS=esAncha?22:16,FILAS=esAncha?10:16;
 cv.width=COLS*CELDA;cv.height=FILAS*CELDA;
 let serpiente,dir,dirNueva,comidas,indice,vidas,timer,ejercicio,pausado=true;
 let poderes=[],pasos=0,pandaEnPaso=-1,derivadaEnPaso=-1;
