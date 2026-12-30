@@ -45,7 +45,7 @@ jobs:
             }
           }
           EOF
-          java Resize.java img/icono-512.png assets/icon.png
+          java Resize.java icon.png assets/icon.png
           npx -y @capacitor/assets generate --android
           if [ -f google-services.json ]; then
             cp google-services.json android/app/
