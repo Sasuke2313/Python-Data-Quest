@@ -4,10 +4,6 @@ window.addEventListener('error',e=>{
 const b=document.getElementById('estadoBienvenida');
 if(b)b.textContent='❌ Error: '+e.message;
 });
-const E=(mision,tokens,espera,solo)=>({mision,tokens,espera,solo:!!solo});
-const IMP=['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'cacerias.csv'",')','⏎'];
-// Parte el código en tokens pa comer: palabras, números, textos y símbolos
-const T=s=>s.match(/'[^']*'|==|>=|<=|⏎|⇥|[A-Za-z_]\w*|\d+\.\d+|\d+|\S/g);
 
 // ===== 10 por nivel: tal como están escritos, 7 guiados + 3 solos =====
 NIVELES.forEach((n,idx)=>{
