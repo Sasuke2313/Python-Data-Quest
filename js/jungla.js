@@ -79,8 +79,12 @@ function empezarProyecto(i){
   cerrarPanel('jungla');
   $('duelo').style.display='flex';
   $('ladoJugador').insertBefore($('juego'),$('ladoJugador').querySelector('.barraDuelo'));
+  $('rival').width=$('juego').width;
+  $('rival').height=$('juego').height;
   alert('🌴 '+PROYECTOS_BAJA[i].nombre+'\n'+PROYECTOS_BAJA[i].cliente);
   empezarRonda();
+  pausado=true;$('btnPausa').textContent='▶';
+  $('duelo').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 function empezarRonda(){
@@ -112,8 +116,6 @@ function soltarComidaRival(){
 
 function moverRival(){
   if(!rival||pausado)return;
-  // ¿Ya terminaste tú? Ganas la ronda
-  if(ejercicio&&indice>=ejercicio.tokens.length){terminarRondaJungla(true);return;}
   const meta=rival.comidas.find(c=>c.orden===rival.indice);
   const cabeza=rival.serpiente[0];
   let opciones=[[1,0],[-1,0],[0,1],[0,-1]]
@@ -184,6 +186,15 @@ function terminarRondaJungla(gane){
     ganarTokens(20);guardar();pintarSaldo();
     alert('🌴 ¡Proyecto ganado! La prueba técnica es tuya. +20 tokens');
   }else alert('🤖 La máquina se quedó el proyecto. Otra vez, pitón.');
+  junglaActiva=null;rival=null;
+  $('duelo').style.display='none';
+  document.querySelector('main').insertBefore($('juego'),$('controles'));
+  iniciarEjercicio();
+}
+// Salir de la jungla: la máquina desaparece y tu tablero vuelve a su lugar
+function salirJungla(){
+  if(!junglaActiva)return;
+  clearInterval(timerRival);timerRival=null;
   junglaActiva=null;rival=null;
   $('duelo').style.display='none';
   document.querySelector('main').insertBefore($('juego'),$('controles'));
