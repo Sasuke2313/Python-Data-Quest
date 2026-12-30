@@ -159,3 +159,23 @@ cursor:pointer;
 .bloqueCodigo.usado{opacity:.25;pointer-events:none;}
 #respuestaBloques .bloqueCodigo{background:#2e6b3e;}
 #btnModoBloques{margin:6px 0;font-size:13px;opacity:.9;}
+/* 🌴 Jungla: duelo contra la máquina */
+#duelo{display:flex;flex-direction:column;gap:8px;max-width:640px;width:96vw;margin:8px auto}
+.ladoDuelo{flex:1;min-width:0}
+.nombreDuelo{margin:2px 0;font-weight:bold;font-size:14px;color:#ffd600}
+#ladoRival .nombreDuelo{color:#e040fb}
+#rival{background:#f5f0e1;border:3px solid #e040fb;border-radius:12px;width:100%;height:auto;display:block}
+#duelo #juego{width:100%}
+.barraDuelo{height:12px;background:rgba(0,0,0,.55);border:2px solid #4a6b54;border-radius:999px;overflow:hidden;margin-top:5px}
+#barraRival,#barraJugador{height:100%;width:0;transition:width .25s}
+#barraRival{background:#e040fb}
+#barraJugador{background:#7CFC00}
+button.misionJungla{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;font-size:14px;line-height:1.45}
+button.misionJungla small{color:#b7e4c7;font-weight:normal}
+button.misionJungla:disabled{opacity:.4;cursor:default}
+#junglaInfo h3{color:#ffd600;text-align:left;margin:14px 0 4px}
+
+/* Laptop: tableros de lado */
+@media(min-width:900px){
+#duelo{flex-direction:row;max-width:1100px}
+}
