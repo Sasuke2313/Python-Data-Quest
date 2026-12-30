@@ -77,6 +77,17 @@ function pintarJungla(){
 function empezarProyecto(i){
   junglaActiva={i,ronda:0,ganadas:0,perdidas:0};
   cerrarPanel('jungla');
+  document.body.classList.add('enJungla');
+  let barra=$('btnMapa');while(barra.parentElement&&barra.parentElement.children.length<6)barra=barra.parentElement;
+  barra.id='barraMenu';barra.style.display='none';
+  let titulo=document.querySelector('h1');
+  if(titulo){while(titulo.parentElement&&titulo.parentElement.children.length<4)titulo=titulo.parentElement;titulo.id='barraTitulo';titulo.style.display='none';}
+  if(!$('btnSalirJungla')){
+    const b=document.createElement('button');
+    b.id='btnSalirJungla';b.textContent='🌴 SALIR DE LA JUNGLA';
+    b.onclick=salirJungla;$('duelo').prepend(b);
+  }
+  if(innerWidth<900){$('ladoRival').style.width='88vw';$('ladoJugador').style.width='88vw';}
   $('duelo').style.display='flex';
   $('ladoJugador').insertBefore($('juego'),$('ladoJugador').querySelector('.barraDuelo'));
   $('rival').width=$('juego').width;
@@ -196,6 +207,10 @@ function salirJungla(){
   if(!junglaActiva)return;
   clearInterval(timerRival);timerRival=null;
   junglaActiva=null;rival=null;
+  document.body.classList.remove('enJungla');
+  if($('barraMenu'))$('barraMenu').style.display='';
+  if($('barraTitulo'))$('barraTitulo').style.display='';
+  $('ladoRival').style.width='';$('ladoJugador').style.width='';
   $('duelo').style.display='none';
   document.querySelector('main').insertBefore($('juego'),$('controles'));
   iniciarEjercicio();
