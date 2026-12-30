@@ -179,3 +179,14 @@ button.misionJungla:disabled{opacity:.4;cursor:default}
 @media(min-width:900px){
 #duelo{flex-direction:row;max-width:1100px}
 }
+/* Duelo jungla: salir + celular máquina en mini, tú grande */
+#btnSalirJungla{align-self:flex-start;font-size:13px;padding:7px 14px;border-color:#e040fb;color:#e040fb}
+@media(min-width:900px){
+#duelo{flex-wrap:wrap}
+#btnSalirJungla{flex-basis:100%}
+}
+@media(max-width:899px){
+#ladoRival{width:60vw;margin:0 auto}
+#ladoRival .nombreDuelo{font-size:12px}
+#duelo{gap:4px;margin:4px auto}
+}
