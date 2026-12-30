@@ -26,41 +26,13 @@
 <meta name="theme-color" content="#0a2013">
 <link rel="icon" type="image/png" href="icon.png?v=2">
 <link rel="apple-touch-icon" href="icon.png?v=2">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 <style>
-/* Login discreto en la esquina, sin renglón propio */
 header{position:relative;}
-#btnLogin{
-position:absolute;
-top:10px;
-right:14px;
-padding:6px 14px;
-font-size:13px;
-border-radius:999px;
-opacity:.92;
-z-index:5;
-}
-@media (max-width:700px){
-#btnLogin{
-top:6px;
-right:8px;
-padding:4px 10px;
-font-size:12px;
-}
-}
-/* Logo del juego: el icon.png en vez del emoji */
-.logoJuego{
-width:38px;
-height:38px;
-vertical-align:middle;
-border-radius:9px;
-margin-right:6px;
-}
-#iconoBienvenida img{
-width:96px;
-height:96px;
-border-radius:22px;
-}
+#btnLogin{position:absolute;top:10px;right:14px;padding:6px 14px;font-size:13px;border-radius:999px;opacity:.92;z-index:5;}
+@media (max-width:700px){#btnLogin{top:6px;right:8px;padding:4px 10px;font-size:12px;}}
+.logoJuego{width:38px;height:38px;vertical-align:middle;border-radius:9px;margin-right:6px;}
+#iconoBienvenida img{width:96px;height:96px;border-radius:22px;}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -84,57 +56,56 @@ border-radius:22px;
 <p id="mision"></p>
 <p id="explicacion"></p>
 <div id="hud"><span id="vidas"></span><span id="escudo"></span><span id="siguiente"></span></div>
+
+<!-- 🌴 DUELO JUNGLA: máquina arriba en celular, de lado en laptop -->
+<div id="duelo" style="display:none">
+<div class="ladoDuelo" id="ladoRival">
+<p class="nombreDuelo">🤖 LA MÁQUINA</p>
+<canvas id="rival" width="640" height="480"></canvas>
+<div class="barraDuelo"><div id="barraRival"></div></div>
+</div>
+<div class="ladoDuelo" id="ladoJugador">
+<p class="nombreDuelo">🐍 TÚ</p>
+<!-- aquí jungla.js mete el canvas #juego cuando empieza el duelo -->
+<div class="barraDuelo"><div id="barraJugador"></div></div>
+</div>
+</div>
+
 <canvas id="juego" width="640" height="480"></canvas>
 <div id="controles">
 <button data-dir="up">⬆️</button>
 <div><button data-dir="left">⬅️</button><button data-dir="down">⬇️</button><button data-dir="right">➡️</button></div>
 </div>
 
-<!-- Cierre del nivel: escoges modo y el resultado
-     esperado se queda visible pa no perderte -->
 <div id="tipeo">
 <div class="caja">
 <h2 id="tituloCierre">¿Cómo lo cerramos?</h2>
-
 <div id="cierreEleccion">
 <p>La clásica te enseña a escribirlo. La IA te enseña a revisarlo.</p>
 <div class="modoClasica">
 <strong>✍️ Clásica</strong>
 <span>Ármalo tú, como prefieras</span>
 <div class="modoMitades">
-<button id="btnModoTipeo">
-<strong>⌨️ Tipeo</strong>
-<span>Tipéalo, sin copiar</span>
-</button>
-<button id="btnModoBloques">
-<strong>🧱 Bloques</strong>
-<span>Pícalos en orden</span>
-</button>
+<button id="btnModoTipeo"><strong>⌨️ Tipeo</strong><span>Tipéalo, sin copiar</span></button>
+<button id="btnModoBloques"><strong>🧱 Bloques</strong><span>Pícalos en orden</span></button>
 </div>
 </div>
-<button id="btnModoIA" class="modoIA">
-<strong>🤖 IA</strong>
-<span>La IA lo hizo. Revisa si está bien</span>
-</button>
+<button id="btnModoIA" class="modoIA"><strong>🤖 IA</strong><span>La IA lo hizo. Revisa si está bien</span></button>
 </div>
-
 <div id="cierreTrabajo" style="display:none">
 <p class="etiquetaCierre">🎯 Esto tiene que salir</p>
 <pre id="resultadoEsperado"></pre>
 <pre id="codigoGuia"></pre>
-
 <div id="zonaTipeo">
 <p>✍️ Ahora tipealo tú, igualito:</p>
 <textarea id="txtTipeo" rows="4" placeholder="escribe el código aquí"></textarea>
 </div>
-
 <div id="zonaBloques" style="display:none">
 <p class="etiquetaCierre">🧱 Tu código</p>
 <div id="respuestaBloques"></div>
 <p class="etiquetaCierre">Charola</p>
 <div id="bancoBloques"></div>
 </div>
-
 <div id="zonaIA" style="display:none">
 <p id="iaRonda"></p>
 <p>La IA dice que ya quedó. ¿Está bien o algo está mal?</p>
@@ -148,7 +119,6 @@ border-radius:22px;
 <textarea id="txtIA" rows="4" placeholder="escribe el código corregido"></textarea>
 </div>
 </div>
-
 <p class="etiquetaCierre">👀 Así va saliendo</p>
 <pre id="salidaCierre"></pre>
 <div id="resultadoTipeo"></div>
@@ -156,7 +126,6 @@ border-radius:22px;
 <button id="btnRevisar">REVISAR</button>
 <button id="btnSiguiente" style="display:none">SIGUIENTE ▶</button>
 </div>
-
 </div>
 </div>
 
@@ -266,7 +235,8 @@ b.textContent='🔎 script corrió: '+(window.__pdqArranco?'sí':'NO')
 +' · loadPyodide: '+typeof loadPyodide;
 },8000);
 </script>
-<script src="script.js?v=17"></script>
+<script src="js/script.js?v=18"></script>
+<script src="js/jungla.js?v=1"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
