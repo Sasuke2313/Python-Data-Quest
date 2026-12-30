@@ -1,12 +1,15 @@
 // PYTHON DATA QUEST - service worker con modo sin conexión
 // La primera vez sí ocupas conexión, y pa que pandas quede guardado
 // hay que jugar un nivel de pandas (del 6 pa arriba) una vez con datos.
-const CACHE = 'pdq-v3';
+const CACHE = 'pdq-v4';
 const ARCHIVOS = [
   './',
   './index.html',
   './style.css',
-  './script.js',
+  './js/niveles.js',
+  './js/datos.js',
+  './js/script.js',
+  './js/jungla.js',
   './icon.png',
   './manifest.json'
 ];
