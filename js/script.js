@@ -910,6 +910,7 @@ lista('tiendaFondos',FONDOS,progreso.compradosFondo,progreso.fondo,k=>progreso.f
 let pausadoPorPanel=false;
 // Abre panel y pausa
 function abrirPanel(id){
+if(id!=='jungla'&&typeof salirJungla!=='undefined')salirJungla();
 if(id==='mapa')pintarMapa();
 if(id==='miHistoria')pintarMiHistoria();
 if(id==='tienda')pintarTienda();
