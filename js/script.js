@@ -89,7 +89,7 @@ const avanceNube=(nube.nivel||0)*100+(nube.ejercicio||0);
 if(avanceNube>avanceLocal){progreso.nivel=nube.nivel;progreso.ejercicio=nube.ejercicio||0;}
 aplicarDefaults();
 }
-const firebaseConfig={apiKey:"AIzaSyDLoXuNOGleHk6xwMpGMAkzBIL3H6qS6oc",authDomain:"sql-journey-7b207.firebaseapp.com",projectId:"sql-journey-7b207",storageBucket:"sql-journey-7b207.firebasestorage.app",messagingSenderId:"871790996919",appId:"1:871790996919:web:97392da49ca11b9e60cc32"};
+const firebaseConfig={apiKey:"AIzaSyAea2pdtWhN1UW-FwuAbhKONLl7ByOatWo",authDomain:"python-data-quest.firebaseapp.com",projectId:"python-data-quest",storageBucket:"python-data-quest.firebasestorage.app",messagingSenderId:"638754296804",appId:"1:638754296804:web:a551eda77a090e83922df1"};
 let auth=null,db=null,usuario=null;
 try{
 firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();
@@ -100,11 +100,19 @@ if(u){const d=await db.collection('progreso').doc(u.uid).get();
 if(d.exists&&d.data().pythonDataQuest){fusionarProgreso(d.data().pythonDataQuest);pintarSaldo();pintarBienvenida();iniciarEjercicio();guardar();}}
 });
 }catch(e){}
-$('btnLogin').onclick=()=>{
+$('btnLogin').onclick=async()=>{
 if(!navigator.onLine)return alert('Sin conexión. Tu progreso se guarda en el celular.');
 if(!auth)return alert('Espera 2 seg...');
 if(usuario){if(confirm('¿Cerrar sesión?'))auth.signOut();return;}
-auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>alert(e.message));
+try{
+if(window.Capacitor&&Capacitor.isNativePlatform()){
+const r=await Capacitor.Plugins.FirebaseAuthentication.signInWithGoogle();
+const cred=firebase.auth.GoogleAuthProvider.credential(r.credential.idToken);
+await auth.signInWithCredential(cred);
+}else{
+await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+}
+}catch(e){alert(e.message);}
 };
 // Guarda local y nube
 function guardar(){
