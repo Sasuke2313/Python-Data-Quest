@@ -623,7 +623,7 @@ comidas.push({x:c.x,y:c.y,token:item.token,orden:item.orden});
 
 // Prepara ejercicio actual
 function iniciarEjercicio(){
-if(!presa){
+if(!presa&&!(typeof junglaActiva!=='undefined'&&junglaActiva)){
 if(progreso.ejercicio>=NIVELES[progreso.nivel].ejercicios.length)progreso.ejercicio=0;
 ejercicio=NIVELES[progreso.nivel].ejercicios[progreso.ejercicio];
 }
@@ -640,7 +640,7 @@ const dado=1+Math.floor(Math.random()*20);
 derivadaEnPaso=dado>=10?15+Math.floor(Math.random()*45):-1;
 $('tituloNivel').textContent=presa?'🎯 Presa del día · ronda '+(presa.ronda+1)+'/5 · aciertos '+presa.aciertos:NIVELES[progreso.nivel].nombre+' ('+(progreso.ejercicio+1)+'/'+NIVELES[progreso.nivel].ejercicios.length+')';
 $('mision').textContent='🎯 '+ejercicio.mision;
-$('explicacion').textContent=(presa||ejercicio.solo)?'':('💼 '+((EXPL[progreso.nivel]||[])[progreso.ejercicio]||''));
+$('explicacion').textContent=(presa||ejercicio.solo||(typeof junglaActiva!=='undefined'&&junglaActiva))?'':('💼 '+((EXPL[progreso.nivel]||[])[progreso.ejercicio]||''));
 $('salida').textContent=mensajePendiente;mensajePendiente='';
 // SOLO también se juega: nomás sin explicación, sin guía y sin decirte el siguiente pedazo
 indice=0;pausado=!empezado;$('tipeo').style.display='none';
@@ -998,6 +998,14 @@ return {salida,lineas,filasResultado,tablaResultado};
 async function ejecutar(){
 pausado=true;$('btnPausa').textContent='▶';
 if(indice<ejercicio.tokens.length){$('salida').textContent='Te faltan pedazos. Sigue comiendo.';pausado=false;$('btnPausa').textContent='⏸';return;}
+if(typeof junglaActiva!=='undefined'&&junglaActiva){
+clearInterval(timerRival);timerRival=null;
+sonidoAcierto();$('salida').textContent='🌴 ¡Le ganaste comiendo! Ahora ármalo con bloques.';
+$('codigoGuia').textContent=codigoCompleto();
+$('tipeo').style.display='flex';
+resultadoPendiente=null;
+return;
+}
 if($('resultado'))$('resultado').innerHTML='';
 try{
 const r=await (ejecucionPrevia||correrCodigo(codigoArmado()));
@@ -1033,6 +1041,7 @@ $('btnSiguiente').style.display='none';
 $('txtTipeo').disabled=false;
 pintarResultado([],[]);
 progreso.stats.tipeados++;
+if(typeof junglaActiva!=='undefined'&&junglaActiva){terminarRondaJungla(true);return;}
 if(presa){terminarRonda(!rondaConError);return;}
 escudoPendiente=vidas>=1;
 let ganados=0;
@@ -1464,14 +1473,15 @@ toqueGlobal=e.touches[0];
       'Todavía no sale eso. Compara con lo de arriba 🎯';
   },true);
 
-  /* Cada que se abre el popup: elección primero,
+   /* Cada que se abre el popup: elección primero,
      resultado esperado visible todo el rato */
   new MutationObserver(()=>{
     if($id('tipeo').style.display!=='flex') return;
     $id('tituloCierre').textContent='¿Cómo lo cerramos?';
     $id('cierreEleccion').style.display='';
     $id('cierreTrabajo').style.display='none';
-    $id('resultadoEsperado').textContent=ejercicio.espera;
+    $id('resultadoEsperado').textContent=ejercicio.espera||'🌴 Ronda de jungla';
+    if(typeof junglaActiva!=='undefined'&&junglaActiva){modo='bloques';pintarModo();}
     $id('salidaCierre').textContent='(todavía nada)';
     guia.style.display=ejercicio.solo?'none':'';
   }).observe($id('tipeo'),{attributes:true,attributeFilter:['style']});
