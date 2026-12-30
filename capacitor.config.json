@@ -1,0 +1,11 @@
+{
+  "appId": "com.chrislc.pythondq",
+  "appName": "Python Data Quest",
+  "webDir": "www",
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": ["google.com"]
+    }
+  }
+}
