@@ -1,3 +1,8 @@
+const E=(mision,tokens,espera,solo)=>({mision,tokens,espera,solo:!!solo});
+const IMP=['import','pandas','as','pd','⏎','df','=','pd','.','read_csv','(',"'cacerias.csv'",')','⏎'];
+// Parte el código en tokens pa comer: palabras, números, textos y símbolos
+const T=s=>s.match(/'[^']*'|==|>=|<=|⏎|⇥|[A-Za-z_]\w*|\d+\.\d+|\d+|\S/g);
+
 const NIVELES=[
 {nombre:'1. Hola Mundo',ejercicios:[
 E('1.1 Con print, muestra Hola Mundo entre comillas',T("print('Hola Mundo')"),'Hola Mundo'),
